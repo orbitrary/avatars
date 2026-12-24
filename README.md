@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/header-dark.svg">
+  <img src="docs/images/header-light.svg" alt="Avatars. Same ID, same cat." width="1200">
+</picture>
+
 # Avatars
 
 Generate a Comet portrait from a stable ID. The same input produces the same 768 × 768 SVG on every run. Rendering happens locally in PHP, with no network requests, database or external packages.
