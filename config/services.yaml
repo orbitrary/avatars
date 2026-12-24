@@ -3,6 +3,14 @@ services:
         autowire: true
         autoconfigure: true
 
+    Orbitrary\Comet\Version: ~
+
+    Orbitrary\Comet\Update\UpdateFeed:
+        arguments:
+            $cache: '@cache.app'
+            $url: '%env(AVATAR_UPDATE_URL)%'
+            $channel: '%env(AVATAR_UPDATE_CHANNEL)%'
+
     Orbitrary\Comet\Web\:
         resource: '../src/Web/'
         exclude: '../src/Web/AvatarQuery.php'

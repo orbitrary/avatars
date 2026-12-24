@@ -1,0 +1,29 @@
+{% set notice = updates.notice %}
+<div class="shell updates" id="updates" tabindex="-1">
+    {% if manual_check %}
+        <p class="update-feedback" role="status">
+            {% if updates.checkedAt is null %}
+                {{ (notice ? 'updates.stale' : 'updates.failed')|trans }}
+            {% else %}
+                {{ (notice ? 'updates.checked' : 'updates.current')|trans({'%time%': updates.checkedAt|date('H:i:s', 'UTC')}) }}
+            {% endif %}
+        </p>
+    {% endif %}
+    {% if notice %}
+        <section class="update-notice" aria-labelledby="update-title">
+            <div class="release">
+                <div>
+                    <h2 id="update-title">{{ 'updates.available'|trans({'%version%': notice.version}) }}</h2>
+                    <p>{{ 'updates.installed'|trans({'%version%': avatar_version}) }}</p>
+                </div>
+                {% if notice.download %}
+                    <a class="button button--outline" href="{{ notice.download }}" rel="noreferrer">{{ 'updates.download'|trans }} <span aria-hidden="true">↗</span></a>
+                {% endif %}
+            </div>
+            <details>
+                <summary>{{ 'updates.changes'|trans }}</summary>
+                <p class="release-notes">{{ notice.changelog ?: 'updates.empty'|trans }}</p>
+            </details>
+        </section>
+    {% endif %}
+</div>

@@ -6,6 +6,7 @@ namespace Orbitrary\Comet\Web;
 
 use Orbitrary\Comet\Account\AccountSession;
 use Orbitrary\Comet\Account\OidcProvider;
+use Orbitrary\Comet\Update\UpdateFeed;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -24,12 +25,14 @@ final readonly class HomeController
         private OidcProvider $oidc,
         private AccountSession $account,
         private string $publicUrl,
+        private UpdateFeed $updates,
     ) {
     }
 
-    #[Route('/', name: 'home', methods: ['GET'])]
+    #[Route('/', name: 'home', methods: ['GET', 'POST'])]
     public function __invoke(Request $request): Response
     {
+        $manual = $request->isMethod('POST') && ($request->request->all()['check'] ?? null) === 'updates';
         $query = $request->query->all();
         if (($query['surprise'] ?? null) === '1') {
             return $this->randomAvatar($query['size'] ?? null);
@@ -39,6 +42,8 @@ final readonly class HomeController
         $imagePath = $this->urls->generate('avatar_png', ['seed' => $avatar->seed, 'size' => $avatar->size]);
         $session = $request->hasPreviousSession() ? $request->getSession() : null;
         $html = $this->twig->render('home.html.twig', [
+            'updates' => $this->updates->enabled() ? $this->updates->check($manual) : null,
+            'manual_check' => $manual,
             'seed' => $avatar->seed,
             'size' => $avatar->size,
             'image_url' => $imagePath,

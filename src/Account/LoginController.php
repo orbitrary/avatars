@@ -32,7 +32,7 @@ final class LoginController extends AbstractController
         try {
             $url = $this->provider->authorizationUrl($attempt);
         } catch (OidcException) {
-            return $this->error('Sign-in is temporarily unavailable. Please try again later.', 502);
+            return $this->error('error.login_unavailable', 502);
         }
 
         $this->account->startAttempt($request, $attempt);
@@ -51,7 +51,7 @@ final class LoginController extends AbstractController
         $parameters = $request->query->all();
         $state = $parameters['state'] ?? null;
         if ($attempt === null || !is_string($state) || !$attempt->accepts($state)) {
-            return $this->error('The sign-in request expired or is invalid. Please try again.', 400);
+            return $this->error('error.login_expired', 400);
         }
 
         return $this->finish($request, $attempt, $parameters);
@@ -61,19 +61,19 @@ final class LoginController extends AbstractController
     private function finish(Request $request, LoginAttempt $attempt, array $parameters): Response
     {
         if (isset($parameters['error'])) {
-            return $this->error('Sign-in was cancelled or declined. You can try again.', 400);
+            return $this->error('error.login_cancelled', 400);
         }
 
         $code = $parameters['code'] ?? null;
         $issuer = $parameters['iss'] ?? null;
         if (!is_string($code) || $code === '' || strlen($code) > 4096 || ($issuer !== null && !is_string($issuer))) {
-            return $this->error('The provider did not return valid sign-in details. Please try again.', 400);
+            return $this->error('error.login_invalid', 400);
         }
 
         try {
             $hash = $this->provider->authenticatedEmailHash($code, $attempt, $issuer);
         } catch (OidcException) {
-            return $this->error('Sign-in could not be completed. Check your account settings and try again.', 401);
+            return $this->error('error.login_failed', 401);
         }
 
         $this->account->signIn($request, $hash);
@@ -90,7 +90,7 @@ final class LoginController extends AbstractController
 
     private function unavailable(): Response
     {
-        return $this->error('Account sign-in is currently unavailable.', 503);
+        return $this->error('error.login_disabled', 503);
     }
 
     private function error(string $message, int $status): Response

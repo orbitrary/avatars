@@ -6,6 +6,7 @@
 }
 .hero { padding-block: clamp(2.75rem, 5.2vw, 4.65rem); }
 .hero h1 { font-size: clamp(3.55rem, 7vw, 6.35rem); }
+.hero h1:lang(de) { font-size: min(5.8vw, 4.65rem); }
 .hero h1 em { font-style: normal; color: var(--display-accent); }
 .hero .lead { margin-block: 1.3rem 1.7rem; }
 .generator-fields { display: grid; grid-template-columns: minmax(0, 1fr) 6.6rem; gap: .7rem; }
@@ -136,6 +137,7 @@
     .hero, .account-layout { grid-template-columns: 1fr; }
     .hero-copy { max-width: 38rem; }
     .hero h1 { font-size: clamp(3.3rem, 10.1vw, 5rem); }
+    .hero h1:lang(de) { font-size: min(13.5vw, 5rem); }
     .stage, .stage--account { aspect-ratio: 1.48; }
     .portrait-image--main { width: 52%; }
 }

@@ -13,6 +13,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Csrf\CsrfToken;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 final class AccountController extends AbstractController
 {
@@ -22,6 +23,7 @@ final class AccountController extends AbstractController
         private readonly CsrfTokenManagerInterface $tokens,
         private readonly PngRenderer $renderer,
         private readonly string $publicUrl,
+        private readonly TranslatorInterface $translator,
     ) {
     }
 
@@ -93,7 +95,7 @@ final class AccountController extends AbstractController
         try {
             $choices = AvatarSelection::fromForm($request->query->all());
         } catch (InvalidArgumentException) {
-            return new Response('Invalid avatar choice.', 400, ['Cache-Control' => 'no-store']);
+            return new Response($this->translator->trans('error.choice'), 400, ['Cache-Control' => 'no-store']);
         }
 
         $svg = AvatarCatalog::svg(EmailAvatar::seed($emailHash), $choices);
@@ -139,7 +141,7 @@ final class AccountController extends AbstractController
 
     private function forbidden(): Response
     {
-        return new Response('A signed-in session and a valid request are required.', 403, [
+        return new Response($this->translator->trans('error.forbidden'), 403, [
             'Cache-Control' => 'no-store',
         ]);
     }

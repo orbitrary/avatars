@@ -2,7 +2,17 @@
 
 ## [Unreleased]
 
-### Added
+### v0.1.1
+
+#### Added
+
+- English and German website translations with a language switcher and automatic discovery of YAML catalogues.
+- Automatic and manual release checks with a configurable update channel and feed URL.
+- Installed version in the website footer.
+
+### v0.1.0
+
+#### Added
 
 - Initial deterministic SVG avatar generator written in PHP.
 - Reproducible Comet portraits generated from arbitrary input strings.
@@ -18,9 +28,15 @@
 - Random seed selection in the playground and a configurable filesystem cache location.
 - PHPUnit, PHPStan and PHP_CodeSniffer checks.
 
-### Changed
+#### Changed
 
 - Separated avatar generation from the Comet theme into an independent project.
 - Moved the standalone SVG renderer and the web service to one catalogue.
+
+### v0.0.0
+
+#### Added
+
+- Initial preview
 
 ## Releases

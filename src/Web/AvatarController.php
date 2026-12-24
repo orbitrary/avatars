@@ -12,6 +12,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Cache\CacheInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[AsController]
 final readonly class AvatarController
@@ -20,6 +21,7 @@ final readonly class AvatarController
         private AvatarPreferences $preferences,
         private PngRenderer $renderer,
         private CacheInterface $pngCache,
+        private TranslatorInterface $translator,
     ) {
     }
 
@@ -29,7 +31,7 @@ final readonly class AvatarController
         try {
             $image = AvatarQuery::forImage($request->query->all());
         } catch (InvalidArgumentException $exception) {
-            return new Response($exception->getMessage() . "\n", Response::HTTP_BAD_REQUEST, [
+            return new Response($this->translator->trans($exception->getMessage()) . "\n", Response::HTTP_BAD_REQUEST, [
                 'Content-Type' => 'text/plain; charset=UTF-8',
                 'Cache-Control' => 'no-store',
             ]);

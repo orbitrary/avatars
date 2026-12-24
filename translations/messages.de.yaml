@@ -1,0 +1,194 @@
+language:
+    name: Deutsch
+    label: Sprache wechseln
+
+site:
+    title: Avatare · Orbitrary
+    description: Erstelle aus einem Namen oder einer ID einen Comet-Avatar, lade ihn als PNG herunter oder binde ihn auf deiner Website ein.
+    skip: Zum Inhalt springen
+    navigation: Hauptnavigation
+    api: Bild-API
+    source: Quellcode
+
+updates:
+    hint: Klicke hier, um nach Updates zu suchen
+    check: Nach Updates suchen
+    current: Keine Updates verfügbar. Geprüft um %time% UTC.
+    checked: Um %time% UTC nach Updates gesucht.
+    failed: Die Update-Prüfung ist nicht verfügbar. Versuche es später erneut.
+    stale: Die Update-Prüfung ist nicht verfügbar. Du siehst die letzte bekannte Version.
+    available: Avatars v%version% ist verfügbar
+    installed: Du verwendest v%version%.
+    download: Herunterladen
+    changes: Was ist neu?
+    empty: Für diese Version liegen keine Hinweise vor.
+
+generator:
+    headline: Gleiche ID,
+    accent: gleiche Katze.
+    introduction: Mach aus einem Namen oder einer ID ein Porträt von Comet. Lade das PNG herunter oder nutze den Link für dein Profilbild.
+    seed: Avatar-ID
+    size: Größe (px)
+    hint: Nutze einen öffentlichen Namen oder eine ID. Leerzeichen sowie Groß- und Kleinschreibung zählen.
+    seed_error: Die ID darf höchstens 256 UTF-8-Bytes lang sein.
+    generate: Avatar erstellen
+    random: Zufalls-ID
+    examples: Beispiele
+    download: PNG herunterladen
+
+preview:
+    title: Avatar-Vorschau
+    generated_alt: Generierter Comet-Avatar
+    account_alt: Vorschau deines Comet-Avatars
+    dimensions: '%size% × %size% PNG'
+    failed: Der Avatar konnte nicht erstellt werden. Bitte versuche es erneut.
+    updated: Avatar-Vorschau aktualisiert.
+
+explainer:
+    title: So funktioniert’s
+    seed_title: Eine feste ID wählen
+    seed_text: Aus demselben Text entsteht immer dasselbe Comet-Porträt. Dafür eignen sich ein öffentlicher Benutzername oder eine feste ID.
+    png_title: Das PNG überall nutzen
+    png_text: Du kannst Avatare ohne Konto erstellen und einbinden. Wir erzeugen die Bilder bei Bedarf und speichern sie vorübergehend im Cache.
+    personal_title: Den Avatar anpassen
+    personal_text: Wähle das Porträt für deine E-Mail-Adresse.
+    edit: Avatar bearbeiten
+    disabled: Auf Websites mit Single Sign-on kannst du den Avatar für deine E-Mail-Adresse anpassen.
+
+integration:
+    title: PNG einbinden
+    introduction: Nutze die PNG-URL in Profilen, die Bildlinks unterstützen, oder kopiere den HTML-Code für deine Website. Die Größe ist von 32 bis 768 Pixeln frei wählbar.
+    email: Für einen Avatar zu einer E-Mail-Adresse entfernst du Leerzeichen am Anfang und Ende und wandelst die Adresse in Kleinbuchstaben um. Verwende dann ihren kleingeschriebenen SHA-256-Hash als %hash% anstelle von %seed%.
+    url: PNG-URL
+    html: HTML
+    alt: Comet-Avatar
+
+copy:
+    url: URL kopieren
+    html: HTML kopieren
+    url_done: URL kopiert
+    html_done: HTML kopiert
+    link_done: Link kopiert
+    fallback: Text markiert. Kopiere ihn über deinen Browser.
+
+login:
+    title: Anmelden · Orbitrary Avatare
+    sign_in: Anmelden
+    retry: Erneut anmelden
+    back: Zurück zu den Avataren
+
+account:
+    title: Dein Avatar · Orbitrary
+    avatar: Dein Avatar
+    introduction: Lege fest, wie Comet überall dort aussieht, wo die Avatar-URL deiner E-Mail-Adresse verwendet wird.
+    sign_out: Abmelden
+    saved: Dein Avatar wurde gespeichert.
+    reset_done: Dein Avatar wurde auf das generierte Motiv zurückgesetzt.
+    appearance: Aussehen
+    automatic: Automatisch
+    hint: Speichere deine Auswahl, damit sie unter deiner öffentlichen Avatar-URL erscheint.
+    save: Avatar speichern
+    reset: Generierten Avatar wiederherstellen
+    url: Deine Avatar-URL
+    share: Binde diesen Link auf einer Website oder in einem Profil als Bild ein. Änderungen, die du hier speicherst, erscheinen unter derselben URL.
+
+catalog:
+    face:
+        label: Gesicht
+        face-0: Zwinkern
+        face-1: Überrascht
+        face-2: Wachsam
+        face-3: Seitenblick
+        face-4: Begeistert
+        face-5: Gelangweilt
+        face-6: Große Augen
+        face-7: Lachend
+        face-8: Sternenaugen
+        face-9: Entschlossen
+        face-10: Ruhig
+        face-11: Zufrieden
+        face-12: Verliebt
+        face-13: Neugierig
+        face-14: Schläfrig
+        face-15: Sternengucker
+        face-16: Wild
+        face-17: Fragend
+        face-18: Geblendet
+        face-19: Navigator
+        face-20: Tagträumer
+    palette:
+        label: Farbpalette
+        peach: Pfirsich
+        sky: Himmelblau
+        aqua: Aquamarin
+        lilac: Flieder
+        rose: Rosa
+        apple: Apfelgrün
+        coral: Koralle
+        honey: Honig
+        periwinkle: Immergrünblau
+        apricot: Aprikose
+        mist: Nebel
+        ice: Eis
+        sea: Meerblau
+        petal: Blütenrosa
+        paper: Papierweiß
+        sand: Sand
+        glacier: Gletscher
+        orchid: Orchidee
+        ember: Glut
+        lagoon: Lagune
+        slate: Schiefer
+        midnight: Mitternacht
+    pattern:
+        label: Muster
+        halo: Lichthof
+        slope: Schräge
+        beam: Lichtstrahl
+        horizon: Horizont
+        split: Zweiteilung
+        ring: Ring
+        eclipse: Finsternis
+        orbits: Umlaufbahnen
+        aurora: Polarlicht
+        constellation: Sternbild
+        dunes: Dünen
+        rays: Strahlen
+    symbol:
+        label: Symbol
+        spark: Funke
+        moon: Mond
+        planet: Planet
+        arrow: Pfeil
+        star: Stern
+        moons: Zwillingsmonde
+        comet: Kometenschweif
+        satellite: Satellit
+        nova: Nova
+        compass: Kompass
+        rocket: Rakete
+        eclipse: Finsternis
+    scarf:
+        label: Schal
+        classic: Klassisch
+        short: Kurz
+        knotted: Geknotet
+        trailing: Wehend
+        flight: Fliegerschal
+        striped: Gestreift
+        patched: Mit Flicken
+        ribbon: Schleife
+
+error:
+    identifier: Gib entweder seed oder email_hash an.
+    email_hash: Verwende den SHA-256-Hash der E-Mail-Adresse mit 64 hexadezimalen Zeichen in Kleinbuchstaben.
+    seed: Gib eine Avatar-ID mit 1 bis 256 UTF-8-Bytes ohne Steuerzeichen ein.
+    size: Gib eine ganze Zahl zwischen 32 und 768 Pixeln ein.
+    choice: Wähle für jedes Merkmal eine der verfügbaren Optionen aus.
+    forbidden: Du musst angemeldet sein und eine gültige Anfrage senden.
+    login_unavailable: Die Anmeldung ist vorübergehend nicht verfügbar. Bitte versuche es später erneut.
+    login_expired: Die Anmeldeanfrage ist abgelaufen oder ungültig. Bitte versuche es erneut.
+    login_cancelled: Die Anmeldung wurde abgebrochen oder abgelehnt. Du kannst es erneut versuchen.
+    login_invalid: Der Anbieter hat ungültige Anmeldedaten zurückgegeben. Bitte versuche es erneut.
+    login_failed: Die Anmeldung ist fehlgeschlagen. Prüfe deine Kontoeinstellungen und versuche es erneut.
+    login_disabled: Die Anmeldung ist derzeit nicht verfügbar.

@@ -23,7 +23,7 @@ final class AvatarSelection
                 continue;
             }
             if (!is_string($value) || !isset($labels[$value])) {
-                throw new InvalidArgumentException('Choose an available option for each feature.');
+                throw new InvalidArgumentException('error.choice');
             }
             $selection[$name] = $value;
         }

@@ -1,11 +1,13 @@
+{% set avatar_version = avatar_build.number %}
 {% set asset_base = app.request.basePath ~ '/assets' %}
+{% set route = app.request.attributes.get('_route') %}
 <!doctype html>
-<html lang="en">
+<html lang="{{ app.request.locale|replace({'_': '-'}) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Create a reproducible Comet avatar from a name or ID, then download it or embed it as a PNG.">
-    <title>{% block title %}Avatars · Orbitrary{% endblock %}</title>
+    <meta name="description" content="{{ 'site.description'|trans }}">
+    <title>{% block title %}{{ 'site.title'|trans }}{% endblock %}</title>
     <link rel="icon" href="{{ asset_base }}/brandkit/mark-small-light.svg" type="image/svg+xml">
     <link rel="icon" href="{{ asset_base }}/brandkit/mark-small-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
     <link rel="stylesheet" href="{{ asset_base }}/brandkit/fonts.css">
@@ -14,7 +16,7 @@
     <script type="module" src="{{ asset_base }}/avatars.js"></script>
 </head>
 <body>
-    <a class="skip-link" href="#content">Skip to content</a>
+    <a class="skip-link" href="#content">{{ 'site.skip'|trans }}</a>
     <header class="site-header">
         <div class="shell header-layout">
             <a class="brand" href="{{ path('home') }}">
@@ -26,13 +28,25 @@
                 </picture>
                 <span>Avatars</span>
             </a>
-            <nav class="site-nav" aria-label="Main navigation">
-                <a href="{{ app.request.attributes.get('_route') == 'home' ? '#integration' : path('home') ~ '#integration' }}">Image API</a>
+            <nav class="site-nav" aria-label="{{ 'site.navigation'|trans }}">
+                <a href="{{ route == 'home' ? '#integration' : path('home') ~ '#integration' }}">{{ 'site.api'|trans }}</a>
                 {% if signed_in|default(false) %}
-                    <a class="button button--outline" href="{{ path('account_editor') }}">Your avatar</a>
+                    <a class="button button--outline" href="{{ path('account_editor') }}">{{ 'account.avatar'|trans }}</a>
                 {% elseif sso_enabled|default(false) %}
-                    <a class="button button--outline" href="{{ path('account_login') }}">Sign in</a>
+                    <a class="button button--outline" href="{{ path('account_login') }}">{{ 'login.sign_in'|trans }}</a>
                 {% endif %}
+                <details class="language-switch">
+                    <summary><span class="sr-only">{{ 'language.label'|trans }} </span>{{ app.request.locale|replace({'_': '-'})|upper }}</summary>
+                    <div>
+                        {% set target = route in ['account_editor', 'account_save'] ? 'account_editor' : 'home' %}
+                        {% set params = route == 'home' ? {seed: seed, size: size} : {} %}
+                        {% for locale in app.enabled_locales %}
+                            {% set tag = locale|replace({'_': '-'}) %}
+                            <a data-language="{{ locale }}" lang="{{ tag }}" hreflang="{{ tag }}"
+                                href="{{ path(target, params|merge({lang: locale})) }}"{% if locale == app.request.locale %} aria-current="true"{% endif %}>{{ 'language.name'|trans({}, 'messages', locale) }}</a>
+                        {% endfor %}
+                    </div>
+                </details>
             </nav>
         </div>
     </header>
@@ -41,12 +55,15 @@
             <div class="shell notices">
                 {% for type, messages in flashes %}
                     {% for message in messages %}
-                        <p class="notice notice--{{ type }}" role="{{ type == 'error' ? 'alert' : 'status' }}">{{ message }}</p>
+                        <p class="notice notice--{{ type }}" role="{{ type == 'error' ? 'alert' : 'status' }}">{{ message|trans }}</p>
                     {% endfor %}
                 {% endfor %}
             </div>
         {% endif %}
         {% block content %}{% endblock %}
+        {% if updates|default(null) and (manual_check or updates.notice) %}
+            {% include '_updates.html.twig' %}
+        {% endif %}
     </main>
     <footer class="site-footer">
         <div class="shell footer-layout">
@@ -56,9 +73,18 @@
                     <img src="{{ asset_base }}/brandkit/wordmark-light.svg" alt="Orbitrary" width="481" height="62">
                 </picture>
             </a>
-            <a href="https://github.com/orbitrary/avatars">Source code</a>
+            <a href="https://github.com/orbitrary/avatars">{{ 'site.source'|trans }}</a>
+            {% set version = 'Avatars v' ~ avatar_version %}
+            {% if updates|default(null) %}
+                <form method="post" action="{{ path('home', {seed: seed, size: size, _fragment: 'updates'}) }}" data-update-form>
+                    <button class="footer-version" type="submit" name="check" value="updates"
+                        title="{{ 'updates.hint'|trans }}" aria-label="{{ version }} ({{ 'updates.check'|trans }})">{{ version }}</button>
+                </form>
+            {% else %}
+                <span class="footer-version">{{ version }}</span>
+            {% endif %}
         </div>
     </footer>
-    <span class="sr-only" data-copy-status role="status"></span>
+    <span class="sr-only" data-copy-status data-fallback="{{ 'copy.fallback'|trans }}" role="status"></span>
 </body>
 </html>

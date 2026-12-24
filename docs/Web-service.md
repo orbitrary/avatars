@@ -47,6 +47,43 @@ curl -G --data-urlencode 'seed=Moon base / 42' --data 'size=128' \
 
 The command saves the downloaded response to your local temporary directory. The server uses pipes for image conversion and retains the output only in its expiring PNG cache.
 
+## Check for updates
+
+The generator shows the numeric version from `composer.json` in the footer. The first visit checks for newer releases. Click the version to check again. The result appears above the footer. Expand the release notes or follow the optional HTTPS download link to review a release. Installation is manual.
+
+Use the environment or `.env.local` to change the defaults shipped in `.env`:
+
+~~~dotenv
+AVATAR_UPDATE_CHANNEL=dev
+AVATAR_UPDATE_URL=https://docs.aavion.dev/versions.json
+~~~
+
+For this build the server appends `?check=Avatars__v0.1.1-dev` to the URL. The query contains only the project name, installed version and channel. The PNG endpoint and standalone generator work independently of the feed.
+
+- Set `AVATAR_UPDATE_CHANNEL=stable` or leave the value empty to query `Avatars__v0.1.1` and read the stable release. The channel is independent of `APP_ENV`.
+- Set `AVATAR_UPDATE_URL` to the new HTTPS endpoint without the `check` parameter when it is ready. An empty value disables checks. Use the same schema 1 format as Asterism. The feed must identify the project as `Avatars`.
+- Automatic checks share a result for eight hours. Manual checks share a result for 30 seconds. On failure, the site keeps the last known release and retries automatically on the next visit after five minutes. An unknown project is a failed check.
+
+Keep `composer.json` in the deployment. Set its numeric `version` for each release, refresh the lock file with `composer update --lock --no-install --no-scripts` and run `composer validate --strict --no-check-version`.
+
+## Add a language
+
+The website uses the browser's preferred supported language and falls back to English. Choosing a language in the header or visiting `/?lang=de` saves the choice in the `AVATAR_LANG` cookie for one year. The generator keeps the current seed and size when you switch languages. Public PNG URLs and cache keys are language independent.
+
+Copy the English catalogue using a two- or three-letter lowercase language code and an optional uppercase region, such as `fr` or `pt_BR`.
+
+~~~sh
+cp translations/messages.en.yaml translations/messages.fr.yaml
+~~~
+
+Translate the values, including the language's own name in `language.name` (for example, `Français`). Keep keys, option IDs and placeholders such as `%size%` intact. The website discovers catalogues when Symfony builds the container. Clear the cache in the target environment after adding or editing a catalogue.
+
+~~~sh
+php bin/console cache:clear
+php bin/console lint:yaml translations
+php vendor/bin/phpunit tests/TranslationCatalogTest.php
+~~~
+
 ## Enable email-linked accounts
 
 Register a confidential OpenID Connect web client with your identity provider. The provider needs discovery, Authorization Code flow with S256 PKCE, ID tokens signed with RS256, ES256 or ES384, and the `openid email` scopes. By default, the email address must have `email_verified: true`. Avatars reads the address from the ID token or from the same subject's UserInfo response. Supported token endpoint authentication methods are `client_secret_basic` and `client_secret_post`.
@@ -108,7 +145,7 @@ A single PHP-FPM pool can serve the site and the image API. Set the pool's worke
 composer check
 php bin/console lint:container --resolve-env-vars
 php bin/console lint:twig templates
-php bin/console lint:yaml config .github/workflows
+php bin/console lint:yaml config translations .github/workflows
 node --check public/assets/avatars.js
 ~~~
 
