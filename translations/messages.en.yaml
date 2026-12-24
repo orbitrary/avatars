@@ -1,0 +1,181 @@
+language:
+    name: English
+    label: Change language
+
+site:
+    title: Avatars · Orbitrary
+    description: Create a reproducible Comet avatar from a name or ID, then download it or embed it as a PNG.
+    skip: Skip to content
+    navigation: Main navigation
+    api: Image API
+    source: Source code
+
+generator:
+    headline: Same ID,
+    accent: same cat.
+    introduction: Turn a name or ID into a Comet portrait. Download the PNG or use its link wherever you need a profile picture.
+    seed: Avatar seed
+    size: Size (px)
+    hint: Use a public handle or ID. Spaces and letter case matter.
+    seed_error: Use a seed no longer than 256 UTF-8 bytes.
+    generate: Generate avatar
+    random: Random seed
+    examples: Try a seed
+    download: Download PNG
+
+preview:
+    title: Avatar preview
+    generated_alt: Generated Comet avatar
+    account_alt: Preview of your Comet avatar
+    dimensions: '%size% × %size% PNG'
+    failed: The avatar could not be rendered. Please try again.
+    updated: Avatar preview updated.
+
+explainer:
+    title: How it works
+    seed_title: Choose a stable seed
+    seed_text: A seed is a piece of text. Use a public username or a stable ID to get the same Comet portrait each time.
+    png_title: Use the PNG anywhere
+    png_text: Anyone can generate and embed a portrait without an account. Images are rendered on demand and held in a temporary cache.
+    personal_title: Make it personal
+    personal_text: Choose the portrait linked to your email address.
+    edit: Edit your avatar
+    disabled: Email avatar editing is available on installations with single sign-on enabled.
+
+integration:
+    title: Embed a PNG
+    introduction: Use the PNG URL wherever a profile accepts an image link, or copy the HTML for a web page. Sizes range from 32 to 768 pixels.
+    email: For a profile linked to an email address, trim and lowercase the address, then use its lowercase SHA-256 digest as %hash% in place of %seed%.
+    url: PNG URL
+    html: HTML
+    alt: Comet avatar
+
+copy:
+    url: Copy URL
+    html: Copy HTML
+    url_done: URL copied
+    html_done: HTML copied
+    link_done: Link copied
+    fallback: Text selected. Copy it using your browser.
+
+login:
+    title: Sign in · Orbitrary Avatars
+    sign_in: Sign in
+    retry: Try signing in again
+    back: Back to Avatars
+
+account:
+    title: Your avatar · Orbitrary
+    avatar: Your avatar
+    introduction: Choose how Comet appears wherever your email’s avatar URL is used.
+    sign_out: Sign out
+    saved: Your avatar has been saved.
+    reset_done: Your avatar has been reset to its generated design.
+    appearance: Appearance
+    automatic: Automatic
+    hint: Save to apply these choices to your public avatar URL.
+    save: Save avatar
+    reset: Reset to generated avatar
+    url: Your avatar URL
+    share: Use this link in an image tag or wherever a site accepts an image URL. It follows changes you save here.
+
+catalog:
+    face:
+        label: Face
+        face-0: Wink
+        face-1: Surprised
+        face-2: Alert
+        face-3: Side glance
+        face-4: Delighted
+        face-5: Unamused
+        face-6: Wide-eyed
+        face-7: Laughing
+        face-8: Starry
+        face-9: Determined
+        face-10: Quiet
+        face-11: Content
+        face-12: Smitten
+        face-13: Curious
+        face-14: Sleepy
+        face-15: Stargazer
+        face-16: Fierce
+        face-17: Quizzical
+        face-18: Dazzled
+        face-19: Navigator
+        face-20: Daydreamer
+    palette:
+        label: Palette
+        peach: Peach
+        sky: Sky blue
+        aqua: Aqua
+        lilac: Lilac
+        rose: Rose
+        apple: Apple green
+        coral: Coral
+        honey: Honey
+        periwinkle: Periwinkle
+        apricot: Apricot
+        mist: Mist
+        ice: Ice
+        sea: Sea blue
+        petal: Petal
+        paper: Paper
+        sand: Sand
+        glacier: Glacier
+        orchid: Orchid
+        ember: Ember
+        lagoon: Lagoon
+        slate: Slate
+        midnight: Midnight
+    pattern:
+        label: Pattern
+        halo: Halo
+        slope: Slope
+        beam: Beam
+        horizon: Horizon
+        split: Split
+        ring: Ring
+        eclipse: Eclipse
+        orbits: Orbits
+        aurora: Aurora
+        constellation: Constellation
+        dunes: Dunes
+        rays: Rays
+    symbol:
+        label: Symbol
+        spark: Spark
+        moon: Moon
+        planet: Planet
+        arrow: Arrow
+        star: Star
+        moons: Twin moons
+        comet: Comet trail
+        satellite: Satellite
+        nova: Nova
+        compass: Compass
+        rocket: Rocket
+        eclipse: Eclipse
+    scarf:
+        label: Scarf
+        classic: Classic
+        short: Short
+        knotted: Knotted
+        trailing: Trailing
+        flight: Flight
+        striped: Striped
+        patched: Patched
+        ribbon: Ribbon
+
+error:
+    identifier: Use exactly one of seed and email_hash.
+    email_hash: Use a lowercase SHA-256 email hash with 64 hexadecimal characters.
+    seed: Use a nonempty seed of up to 256 UTF-8 bytes without control characters.
+    size: Use a whole-number size from 32 to 768 pixels.
+    choice: Choose an available option for each feature.
+    forbidden: A signed-in session and a valid request are required.
+    login_unavailable: Sign-in is temporarily unavailable. Please try again later.
+    login_expired: The sign-in request expired or is invalid. Please try again.
+    login_cancelled: Sign-in was cancelled or declined. You can try again.
+    login_invalid: The provider did not return valid sign-in details. Please try again.
+    login_failed: Sign-in could not be completed. Check your account settings and try again.
+    login_disabled: Account sign-in is currently unavailable.

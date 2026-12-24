@@ -27,7 +27,9 @@ composer install
 symfony serve
 ~~~
 
-Open the address printed by Symfony CLI. Enter a seed or use **Random seed** to try a portrait. The image URL takes a URL-encoded seed and an optional size:
+Open the address printed by Symfony CLI. The website supports English and German. Use the language menu to switch languages or [add a YAML translation](docs/Web-service.md#add-a-language).
+
+Enter a seed or use **Random seed** to try a portrait. The image URL takes a URL-encoded seed and an optional size:
 
 ~~~html
 <img src="https://avatars.orbitrary.app/avatar.png?seed=person-0042&amp;size=128" alt="Profile avatar" width="128" height="128">

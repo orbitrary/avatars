@@ -4,6 +4,7 @@
 
 ### Added
 
+- English and German website translations with a language switcher and automatic discovery of YAML catalogues.
 - Initial deterministic SVG avatar generator written in PHP.
 - Reproducible Comet portraits generated from arbitrary input strings.
 - Configurable visual combinations based on predefined mascot artwork.

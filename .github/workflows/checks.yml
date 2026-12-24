@@ -36,6 +36,6 @@ jobs:
               run: |
                   php bin/console lint:container --resolve-env-vars
                   php bin/console lint:twig templates
-                  php bin/console lint:yaml config .github/workflows
+                  php bin/console lint:yaml config translations .github/workflows
                   node --check public/assets/avatars.js
             - run: composer check

@@ -52,23 +52,44 @@ final class AccountControllerTest extends WebTestCase
         self::assertResponseStatusCodeSame(403);
     }
 
+    public function testLanguageChoiceSurvivesSignInAndUsesStableOptionIds(): void
+    {
+        $client = self::createClient();
+        $state = $this->startLogin($client, new OidcFixture(), 'de');
+        $client->request('GET', '/login/callback?code=mock-code&state=' . $state);
+        $client->followRedirect();
+        self::assertSelectorTextContains('h1', 'Dein Avatar');
+        self::assertSelectorTextContains('option[value="midnight"]', 'Mitternacht');
+
+        $form = $client->getCrawler()->selectButton('Avatar speichern')->form();
+        $client->submit($form, ['palette' => 'midnight']);
+        $client->followRedirect();
+        self::assertSelectorTextContains('.notice--success', 'Dein Avatar wurde gespeichert.');
+        $client->click($client->getCrawler()->filter('a[hreflang="en"]')->link());
+        self::assertSelectorTextContains('h1', 'Your avatar');
+        self::assertSelectorTextContains('option[selected][value="midnight"]', 'Midnight');
+    }
+
     public function testInvalidStateIsRejectedAndCannotBeReused(): void
     {
         $client = self::createClient();
         $provider = new OidcFixture();
-        $state = $this->startLogin($client, $provider);
+        $state = $this->startLogin($client, $provider, 'de');
 
         $client->request('GET', '/login/callback?code=mock-code&state=invalid-state');
         self::assertResponseStatusCodeSame(400);
+        self::assertSelectorTextContains('[role="alert"]', 'Die Anmeldeanfrage ist abgelaufen');
+        self::assertSelectorNotExists('a[href*="mock-code"], a[href*="invalid-state"]');
         $client->request('GET', '/login/callback?code=mock-code&state=' . $state);
         self::assertResponseStatusCodeSame(400);
         self::assertSame(0, $provider->exchanges);
     }
 
-    private function startLogin(KernelBrowser $client, OidcFixture $fixture): string
+    private function startLogin(KernelBrowser $client, OidcFixture $fixture, string $locale = 'en'): string
     {
         $client->disableReboot();
         self::getContainer()->set(OidcProvider::class, $fixture->provider());
+        $client->request('GET', '/?lang=' . $locale);
         $client->request('GET', '/login');
         self::assertResponseStatusCodeSame(302);
         $location = $client->getResponse()->headers->get('Location');

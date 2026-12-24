@@ -13,7 +13,7 @@ function previewUpdater(figure, image, error, status) {
             await candidate.decode();
         } catch {
             if (request === revision) {
-                error.textContent = 'The avatar could not be rendered. Please try again.';
+                error.textContent = figure.dataset.failed;
                 error.hidden = false;
             }
             return;
@@ -26,7 +26,7 @@ function previewUpdater(figure, image, error, status) {
         if (request === revision) {
             image.src = url.href;
             onSuccess();
-            status.textContent = 'Avatar preview updated.';
+            status.textContent = figure.dataset.updated;
         }
     };
 }
@@ -60,7 +60,7 @@ function setupGenerator(form) {
         }
 
         const seedBytes = new TextEncoder().encode(seed.value).length;
-        const seedError = seedBytes > 256 ? 'Use a seed no longer than 256 UTF-8 bytes.' : '';
+        const seedError = seedBytes > 256 ? form.dataset.seedError : '';
         seed.setCustomValidity(seedError);
 
         if (!form.reportValidity()) {
@@ -80,14 +80,19 @@ function setupGenerator(form) {
             }
             image.width = pixels;
             image.height = pixels;
-            imageSize.textContent = `${pixels} × ${pixels} PNG`;
+            imageSize.textContent = imageSize.dataset.sizeTemplate.replaceAll('%size%', String(pixels));
             download.href = previewUrl.href;
             pngUrl.textContent = embedUrl.href;
-            embed.textContent = `<img src="${embedUrl.href.replaceAll('&', '&amp;')}" alt="Comet avatar" width="${pixels}" height="${pixels}">`;
+            embed.textContent = `<img src="${embedUrl.href.replaceAll('&', '&amp;')}" alt="${embed.dataset.embedAlt}" width="${pixels}" height="${pixels}">`;
 
             const pageUrl = new URL(location.href);
             pageUrl.search = params;
             history.replaceState(null, '', pageUrl);
+            for (const link of document.querySelectorAll('[data-language]')) {
+                const languageUrl = new URL(pageUrl);
+                languageUrl.searchParams.set('lang', link.dataset.language);
+                link.href = languageUrl.href;
+            }
         });
     });
 
@@ -148,7 +153,7 @@ function setupCopyButton(button) {
             const selection = window.getSelection();
             selection.removeAllRanges();
             selection.addRange(range);
-            status.textContent = 'Text selected. Copy it using your browser.';
+            status.textContent = status.dataset.fallback;
         }
     });
 }

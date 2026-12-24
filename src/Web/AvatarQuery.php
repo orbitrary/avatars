@@ -27,7 +27,7 @@ final readonly class AvatarQuery
         $hasSeed = array_key_exists('seed', $query);
         $hasEmailHash = array_key_exists('email_hash', $query);
         if ($hasSeed === $hasEmailHash) {
-            throw new InvalidArgumentException('Use exactly one of seed and email_hash.');
+            throw new InvalidArgumentException('error.identifier');
         }
 
         $size = self::size($query['size'] ?? (string) self::DEFAULT_SIZE);
@@ -37,7 +37,7 @@ final readonly class AvatarQuery
 
         $hash = $query['email_hash'];
         if (!is_string($hash) || !EmailAvatar::isHash($hash)) {
-            throw new InvalidArgumentException('Use a lowercase SHA-256 email hash with 64 hexadecimal characters.');
+            throw new InvalidArgumentException('error.email_hash');
         }
 
         return new self(EmailAvatar::seed($hash), $size, $hash);
@@ -76,9 +76,7 @@ final readonly class AvatarQuery
             !is_string($value) || $value === '' || strlen($value) > 256
             || preg_match('/[\x00-\x1f\x7f]/u', $value) !== 0
         ) {
-            throw new InvalidArgumentException(
-                'Use a nonempty seed of up to 256 UTF-8 bytes without control characters.',
-            );
+            throw new InvalidArgumentException('error.seed');
         }
 
         return $value;
@@ -90,7 +88,7 @@ final readonly class AvatarQuery
             !is_string($value) || preg_match('/\A[0-9]{2,3}\z/', $value) !== 1
             || (int) $value < self::MIN_SIZE || (int) $value > self::MAX_SIZE
         ) {
-            throw new InvalidArgumentException('Use a whole-number size from 32 to 768 pixels.');
+            throw new InvalidArgumentException('error.size');
         }
 
         return (int) $value;
