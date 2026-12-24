@@ -33,4 +33,10 @@
 - Separated avatar generation from the Comet theme into an independent project.
 - Moved the standalone SVG renderer and the web service to one catalogue.
 
+### v0.0.0
+
+#### Added
+
+- Initial preview
+
 ## Releases
