@@ -1,0 +1,90 @@
+{% extends 'base.html.twig' %}
+{% set signed_in = true %}
+
+{% block title %}Your avatar · Orbitrary{% endblock %}
+
+{% block content %}
+    <section class="shell account" aria-labelledby="account-title">
+        <div class="account-intro">
+            <div>
+                <h1 id="account-title">Your avatar</h1>
+                <p class="lead">Choose how Comet appears wherever your email’s avatar URL is used.</p>
+            </div>
+            <form action="{{ path('account_logout') }}" method="post">
+                <input type="hidden" name="_token" value="{{ csrfLogout }}">
+                <button class="button button--outline" type="submit">Sign out</button>
+            </form>
+        </div>
+        {% if error %}
+            <p class="notice notice--error" role="alert">{{ error }}</p>
+        {% elseif status == 'saved' %}
+            <p class="notice notice--success" role="status">Your avatar has been saved.</p>
+        {% elseif status == 'reset' %}
+            <p class="notice notice--success" role="status">Your avatar has been reset to its generated design.</p>
+        {% endif %}
+        <div class="account-layout">
+            <figure class="portrait" data-account-result>
+                <div class="stage stage--account">
+                    <span class="orbit orbit--wide" aria-hidden="true"></span>
+                    <span class="orbit orbit--dotted" aria-hidden="true"></span>
+                    <span class="spark spark--red" aria-hidden="true"></span>
+                    <span class="spark spark--blue" aria-hidden="true"></span>
+                    <span class="satellite" aria-hidden="true"></span>
+                    <img class="portrait-image portrait-image--main" src="{{ path('account_preview', choices) }}"
+                        data-account-image alt="Preview of your Comet avatar" width="256" height="256">
+                </div>
+                <figcaption class="portrait-caption">
+                    <strong>Avatar preview</strong>
+                    <span class="image-meta">256 × 256 PNG</span>
+                </figcaption>
+            </figure>
+
+            <div class="editor">
+                <form action="{{ path('account_save') }}" method="post" data-account-editor
+                    data-preview-endpoint="{{ path('account_preview') }}">
+                    <input type="hidden" name="_token" value="{{ csrfSave }}">
+                    <fieldset>
+                        <legend>Appearance</legend>
+                        <div class="editor-fields">
+                            {% for name, entries in options %}
+                                <div class="field">
+                                    <label for="appearance-{{ name }}">{{ name|capitalize }}</label>
+                                    <select id="appearance-{{ name }}" name="{{ name }}">
+                                        <option value="">Automatic</option>
+                                        {% for id, label in entries %}
+                                            <option value="{{ id }}"{% if choices[name]|default('') is same as(id) %} selected{% endif %}>{{ label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </fieldset>
+                    <p class="field-hint">Save to apply these choices to your public avatar URL.</p>
+                    <p class="notice notice--error" data-account-error role="alert" hidden></p>
+                    <p class="sr-only" data-account-status role="status"></p>
+                    <button class="button button--primary" type="submit">Save avatar</button>
+                </form>
+                {% if choices is not empty %}
+                    <form class="reset" action="{{ path('account_reset') }}" method="post">
+                        <input type="hidden" name="_token" value="{{ csrfReset }}">
+                        <button class="button button--outline" type="submit">Reset to generated avatar</button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <section class="shell integration" aria-labelledby="profile-link-title">
+        <div class="integration-copy">
+            <h2 id="profile-link-title">Your avatar URL</h2>
+            <p>Use this link in an image tag or wherever a site accepts an image URL. It follows changes you save here.</p>
+        </div>
+        <div class="snippet">
+            <div class="snippet-header">
+                <span>PNG URL</span>
+                <button class="button button--quiet" type="button" data-copy="account-url" data-copied="Link copied" hidden>Copy URL</button>
+            </div>
+            <pre><code id="account-url">{{ share_url }}</code></pre>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% set asset_base = app.request.basePath ~ '/assets' %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Create a reproducible Comet avatar from a name or ID, then download it or embed it as a PNG.">
+    <title>{% block title %}Avatars · Orbitrary{% endblock %}</title>
+    <link rel="icon" href="{{ asset_base }}/brandkit/mark-small-light.svg" type="image/svg+xml">
+    <link rel="icon" href="{{ asset_base }}/brandkit/mark-small-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="{{ asset_base }}/brandkit/fonts.css">
+    <link rel="stylesheet" href="{{ asset_base }}/site.css">
+    <link rel="stylesheet" href="{{ asset_base }}/avatars.css">
+    <script type="module" src="{{ asset_base }}/avatars.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+        <div class="shell header-layout">
+            <a class="brand" href="{{ path('home') }}">
+                <picture>
+                    <source srcset="{{ asset_base }}/brandkit/mark-small-dark.svg" media="(max-width: 39rem) and (prefers-color-scheme: dark)">
+                    <source srcset="{{ asset_base }}/brandkit/mark-small-light.svg" media="(max-width: 39rem)">
+                    <source srcset="{{ asset_base }}/brandkit/wordmark-dark.svg" media="(prefers-color-scheme: dark)">
+                    <img src="{{ asset_base }}/brandkit/wordmark-light.svg" alt="Orbitrary" width="146" height="19">
+                </picture>
+                <span>Avatars</span>
+            </a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="{{ app.request.attributes.get('_route') == 'home' ? '#integration' : path('home') ~ '#integration' }}">Image API</a>
+                {% if signed_in|default(false) %}
+                    <a class="button button--outline" href="{{ path('account_editor') }}">Your avatar</a>
+                {% elseif sso_enabled|default(false) %}
+                    <a class="button button--outline" href="{{ path('account_login') }}">Sign in</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+    <main id="content">
+        {% if flashes|default({}) is not empty %}
+            <div class="shell notices">
+                {% for type, messages in flashes %}
+                    {% for message in messages %}
+                        <p class="notice notice--{{ type }}" role="{{ type == 'error' ? 'alert' : 'status' }}">{{ message }}</p>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <div class="shell footer-layout">
+            <a class="footer-brand" href="https://orbitrary.app/">
+                <picture>
+                    <source media="screen and (prefers-color-scheme: dark)" srcset="{{ asset_base }}/brandkit/wordmark-dark.svg">
+                    <img src="{{ asset_base }}/brandkit/wordmark-light.svg" alt="Orbitrary" width="481" height="62">
+                </picture>
+            </a>
+            <a href="https://github.com/orbitrary/avatars">Source code</a>
+        </div>
+    </footer>
+    <span class="sr-only" data-copy-status role="status"></span>
+</body>
+</html>

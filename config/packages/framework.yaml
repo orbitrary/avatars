@@ -1,0 +1,35 @@
+framework:
+    secret: '%env(APP_SECRET)%'
+    csrf_protection: true
+    session:
+        name: ORBIT_AVATARS
+        cookie_secure: auto
+        cookie_httponly: true
+        cookie_samesite: lax
+    cache:
+        directory: '%env(resolve:AVATAR_CACHE_DIR)%'
+        pools:
+            avatar.png_cache:
+                adapter: cache.adapter.filesystem
+                default_lifetime: 86400
+
+twig:
+    file_name_pattern: '*.twig'
+    strict_variables: true
+
+when@dev:
+    twig:
+        auto_reload: true
+
+when@prod:
+    framework:
+        session:
+            cookie_secure: true
+
+when@test:
+    twig:
+        auto_reload: true
+    framework:
+        test: true
+        session:
+            storage_factory_id: session.storage.factory.mock_file

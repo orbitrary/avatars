@@ -1,0 +1,7 @@
+web:
+    resource: ../src/Web/
+    type: attribute
+
+account:
+    resource: ../src/Account/
+    type: attribute

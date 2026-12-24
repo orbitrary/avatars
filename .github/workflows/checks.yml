@@ -1,0 +1,41 @@
+name: Checks
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+    contents: read
+
+jobs:
+    checks:
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                php: ['8.2', '8.5', '8.6']
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+            - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
+              with:
+                  php-version: ${{ matrix.php }}
+                  extensions: pdo_sqlite
+                  coverage: none
+                  tools: composer:v2
+            - name: Install resvg
+              run: |
+                  cd "$RUNNER_TEMP"
+                  curl -fsSLo resvg.tar.gz https://github.com/linebender/resvg/releases/download/v0.51.0/resvg-linux-x86_64.tar.gz
+                  printf '%s  %s\n' e2a3e1fd663fe4d1bb9569b8080dd86115194a47cdf3462c98bdcb2f1c453bb8 resvg.tar.gz | sha256sum --check
+                  tar -xzf resvg.tar.gz resvg
+                  echo "AVATAR_RESVG_BINARY=$RUNNER_TEMP/resvg" >> "$GITHUB_ENV"
+            - run: composer validate --strict
+            - run: composer install --no-interaction --prefer-dist
+            - run: composer audit --locked
+            - name: Lint application configuration and assets
+              run: |
+                  php bin/console lint:container --resolve-env-vars
+                  php bin/console lint:twig templates
+                  php bin/console lint:yaml config .github/workflows
+                  node --check public/assets/avatars.js
+            - run: composer check

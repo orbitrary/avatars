@@ -1,0 +1,58 @@
+{
+    "name": "orbitrary/avatars",
+    "description": "Deterministic Comet portraits and a deployable avatar service.",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.2",
+        "ext-openssl": "*",
+        "ext-pdo": "*",
+        "ext-pdo_sqlite": "*",
+        "firebase/php-jwt": "^7.3",
+        "symfony/console": "7.4.*",
+        "symfony/dotenv": "7.4.*",
+        "symfony/framework-bundle": "7.4.*",
+        "symfony/http-client": "7.4.*",
+        "symfony/process": "7.4.*",
+        "symfony/runtime": "7.4.*",
+        "symfony/security-csrf": "7.4.*",
+        "symfony/twig-bundle": "7.4.*",
+        "symfony/yaml": "7.4.*"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5",
+        "squizlabs/php_codesniffer": "^4.0",
+        "symfony/browser-kit": "7.4.*",
+        "symfony/css-selector": "7.4.*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Orbitrary\\Comet\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Orbitrary\\Comet\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "symfony/runtime": true
+        },
+        "platform": {
+            "php": "8.2.31"
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --no-progress",
+        "style": "phpcs",
+        "check": [
+            "@php tools/check.php",
+            "@test",
+            "@analyse",
+            "@style"
+        ]
+    }
+}
