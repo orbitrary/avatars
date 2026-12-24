@@ -10,6 +10,19 @@ site:
     api: Image API
     source: Source code
 
+updates:
+    hint: Click to check for updates
+    check: Check for updates
+    current: No updates available. Checked at %time% UTC.
+    checked: Checked for updates at %time% UTC.
+    failed: Update check unavailable. Try again later.
+    stale: Update check unavailable. Showing the last known release.
+    available: Avatars v%version% is available
+    installed: You’re running v%version%.
+    download: Download
+    changes: What’s new?
+    empty: No release notes provided.
+
 generator:
     headline: Same ID,
     accent: same cat.

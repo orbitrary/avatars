@@ -1,3 +1,4 @@
+{% set avatar_version = avatar_build.number %}
 {% set asset_base = app.request.basePath ~ '/assets' %}
 {% set route = app.request.attributes.get('_route') %}
 <!doctype html>
@@ -60,6 +61,9 @@
             </div>
         {% endif %}
         {% block content %}{% endblock %}
+        {% if updates|default(null) and (manual_check or updates.notice) %}
+            {% include '_updates.html.twig' %}
+        {% endif %}
     </main>
     <footer class="site-footer">
         <div class="shell footer-layout">
@@ -70,6 +74,15 @@
                 </picture>
             </a>
             <a href="https://github.com/orbitrary/avatars">{{ 'site.source'|trans }}</a>
+            {% set version = 'Avatars v' ~ avatar_version %}
+            {% if updates|default(null) %}
+                <form method="post" action="{{ path('home', {seed: seed, size: size, _fragment: 'updates'}) }}" data-update-form>
+                    <button class="footer-version" type="submit" name="check" value="updates"
+                        title="{{ 'updates.hint'|trans }}" aria-label="{{ version }} ({{ 'updates.check'|trans }})">{{ version }}</button>
+                </form>
+            {% else %}
+                <span class="footer-version">{{ version }}</span>
+            {% endif %}
         </div>
     </footer>
     <span class="sr-only" data-copy-status data-fallback="{{ 'copy.fallback'|trans }}" role="status"></span>

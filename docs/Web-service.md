@@ -47,6 +47,25 @@ curl -G --data-urlencode 'seed=Moon base / 42' --data 'size=128' \
 
 The command saves the downloaded response to your local temporary directory. The server uses pipes for image conversion and retains the output only in its expiring PNG cache.
 
+## Check for updates
+
+The generator shows the numeric version from `composer.json` in the footer. The first visit checks for newer releases. Click the version to check again. The result appears above the footer. Expand the release notes or follow the optional HTTPS download link to review a release. Installation is manual.
+
+Use the environment or `.env.local` to change the defaults shipped in `.env`:
+
+~~~dotenv
+AVATAR_UPDATE_CHANNEL=dev
+AVATAR_UPDATE_URL=https://docs.aavion.dev/versions.json
+~~~
+
+For this build the server appends `?check=Avatars__v0.1.1-dev` to the URL. The query contains only the project name, installed version and channel. The PNG endpoint and standalone generator work independently of the feed.
+
+- Set `AVATAR_UPDATE_CHANNEL=stable` or leave the value empty to query `Avatars__v0.1.1` and read the stable release. The channel is independent of `APP_ENV`.
+- Set `AVATAR_UPDATE_URL` to the new HTTPS endpoint without the `check` parameter when it is ready. An empty value disables checks. Use the same schema 1 format as Asterism. The feed must identify the project as `Avatars`.
+- Automatic checks share a result for eight hours. Manual checks share a result for 30 seconds. On failure, the site keeps the last known release and retries automatically on the next visit after five minutes. An unknown project is a failed check.
+
+Keep `composer.json` in the deployment. Set its numeric `version` for each release, refresh the lock file with `composer update --lock --no-install --no-scripts` and run `composer validate --strict --no-check-version`.
+
 ## Add a language
 
 The website uses the browser's preferred supported language and falls back to English. Choosing a language in the header or visiting `/?lang=de` saves the choice in the `AVATAR_LANG` cookie for one year. The generator keeps the current seed and size when you switch languages. Public PNG URLs and cache keys are language independent.

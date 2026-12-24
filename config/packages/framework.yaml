@@ -16,6 +16,8 @@ framework:
 twig:
     file_name_pattern: '*.twig'
     strict_variables: true
+    globals:
+        avatar_build: '@Orbitrary\Comet\Version'
 
 when@dev:
     twig:

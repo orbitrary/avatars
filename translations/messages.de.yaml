@@ -10,6 +10,19 @@ site:
     api: Bild-API
     source: Quellcode
 
+updates:
+    hint: Klicke hier, um nach Updates zu suchen
+    check: Nach Updates suchen
+    current: Keine Updates verfügbar. Geprüft um %time% UTC.
+    checked: Um %time% UTC nach Updates gesucht.
+    failed: Die Update-Prüfung ist nicht verfügbar. Versuche es später erneut.
+    stale: Die Update-Prüfung ist nicht verfügbar. Du siehst die letzte bekannte Version.
+    available: Avatars v%version% ist verfügbar
+    installed: Du verwendest v%version%.
+    download: Herunterladen
+    changes: Was ist neu?
+    empty: Für diese Version liegen keine Hinweise vor.
+
 generator:
     headline: Gleiche ID,
     accent: gleiche Katze.

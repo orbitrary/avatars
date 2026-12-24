@@ -32,6 +32,7 @@ function previewUpdater(figure, image, error, status) {
 }
 
 function setupGenerator(form) {
+    const updateForm = document.querySelector('[data-update-form]');
     const seed = form.elements.namedItem('seed');
     const size = form.elements.namedItem('size');
     const figure = document.querySelector('[data-generated-result]');
@@ -88,6 +89,11 @@ function setupGenerator(form) {
             const pageUrl = new URL(location.href);
             pageUrl.search = params;
             history.replaceState(null, '', pageUrl);
+            if (updateForm) {
+                const checkUrl = new URL(pageUrl);
+                checkUrl.hash = 'updates';
+                updateForm.action = checkUrl.href;
+            }
             for (const link of document.querySelectorAll('[data-language]')) {
                 const languageUrl = new URL(pageUrl);
                 languageUrl.searchParams.set('lang', link.dataset.language);

@@ -105,8 +105,36 @@ button, input, select { font: inherit; }
 .language-switch a[aria-current] { color: var(--link); background: var(--surface); }
 .language-switch a:hover { text-decoration: underline; }
 .site-footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .92rem; }
+.footer-layout { flex-wrap: wrap; padding-block: .6rem; }
 .footer-brand { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .footer-brand img { width: 7.5rem; height: auto; }
+.footer-version { font: 400 .85em/1.5 var(--mono); white-space: nowrap; }
+.footer-layout button {
+    min-height: 2.75rem;
+    border: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+    text-decoration: underline dotted;
+    text-underline-offset: .3em;
+    cursor: pointer;
+}
+.footer-layout button:hover { color: var(--link); }
+
+.updates { margin-block-end: 2rem; overflow-wrap: anywhere; }
+.update-feedback { font-size: .94rem; font-variant-numeric: tabular-nums; }
+.update-notice {
+    padding: 1rem;
+    background: var(--surface);
+    border-inline-start: .2rem solid var(--link);
+    border-radius: 0 .55rem .55rem 0;
+}
+.update-feedback + .update-notice { margin-block-start: 1rem; }
+.release { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; }
+.release h2 { font-size: 1.18rem; margin-block-end: .25rem; }
+.update-notice summary { margin-block-start: 1rem; padding-block-start: .75rem; border-top: 1px solid var(--border); cursor: pointer; }
+.update-notice summary:hover { text-decoration: underline; }
+.release-notes { margin-block-start: .75rem; white-space: pre-wrap; }
 
 .button {
     display: inline-flex;
@@ -165,4 +193,6 @@ ul.notice { padding-inline-start: 2rem; }
 
 @media (max-width: 26rem) {
     .site-nav { flex-grow: 1; justify-content: space-between; }
+    .footer-layout { gap: 0 .75rem; }
+    .footer-layout > :last-child { margin-inline-start: auto; }
 }

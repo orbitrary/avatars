@@ -37,6 +37,8 @@ Enter a seed or use **Random seed** to try a portrait. The image URL takes a URL
 
 See the [web service guide](docs/Web-service.md) for all parameters, SSO setup, deployment and checks. [Open decisions](docs/Open-decisions.md) records items for the first production rollout.
 
+The footer shows the installed version. Click it to [check for updates](docs/Web-service.md#check-for-updates) on the configured channel.
+
 ## Create an avatar
 
 Use PHP 8 with the command-line interface. Run the following in the directory containing this README.

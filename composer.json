@@ -1,5 +1,6 @@
 {
     "name": "orbitrary/avatars",
+    "version": "0.1.1",
     "description": "Deterministic Comet portraits and a deployable avatar service.",
     "license": "MIT",
     "require": {
