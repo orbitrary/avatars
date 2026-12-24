@@ -9,7 +9,7 @@ use InvalidArgumentException;
 final class EmailAvatar
 {
     /**
-     * Returns the public identifier for a verified email with ASCII syntax.
+     * Returns the public identifier for an email address with ASCII syntax.
      * The caller must obtain the email from a trusted identity provider.
      */
     public static function hash(string $email): string

@@ -2,12 +2,12 @@
 
 This repository contains a standalone PHP avatar generator. Read [the guide](docs/Avatars.md) for the input rules and batch behaviour. Keep the public entry point `Orbitrary\Comet\Avatar::svg(string $seed)` usable without a framework, database or external service.
 
-## Keep portraits stable
+## Maintain the catalogue
 
-- [src/Avatar.php](src/Avatar.php) maps input bytes to features. Preserve the seed prefix, selection order, table lengths, indices and filenames. Appending a choice can reassign existing portraits if the divisor changes. Use a separate mapping for an intentional change.
+- [src/AvatarCatalog.php](src/AvatarCatalog.php) owns the seed mapping and artwork choices for both the standalone renderer and the web service. Keep assignments stable once a catalogue is published. Use separate PNG endpoints for alternative catalogues.
 - [tools/avatars/avatar.php](tools/avatars/avatar.php) handles arguments, standard input and sample batches. Keep SVG output free of input strings and diagnostics. Preserve the refusal to overwrite files in batch mode.
-- [assets/avatar/](assets/avatar/) contains the 13 original faces. Retain the viewBox, pivot, cool grey fur, cheek tufts, dark mask and ear marking. Check new drawings at small sizes and in a circular crop. Use synthetic IDs in examples.
-- [examples/](examples/) holds 250 reference images. Investigate differences before replacing any reference. Keep sample output in a temporary directory while testing.
+- [assets/avatar/](assets/avatar/) contains the catalogue artwork. Retain the viewBox, pivot, cool grey fur, cheek tufts, dark mask and ear marking. Check new drawings at small sizes and in a circular crop. Use synthetic IDs in examples.
+- [examples/](examples/) contains portraits from the original catalogue. Keep sample output in a temporary directory while testing.
 
 ## Check the change
 

@@ -6,6 +6,7 @@ namespace Orbitrary\Comet\Tests\Web;
 
 use Orbitrary\Comet\AvatarCatalog;
 use Orbitrary\Comet\Web\PngRenderer;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpKernel\Exception\ServiceUnavailableHttpException;
 
@@ -25,11 +26,19 @@ final class PngRendererTest extends TestCase
         self::assertSame($png, $renderer->render($svg, 137));
     }
 
-    public function testMissingBinaryReturnsServiceUnavailable(): void
+    #[DataProvider('unavailableBinaries')]
+    public function testUnavailableBinaryReturnsServiceUnavailable(string $binary): void
     {
-        $renderer = new PngRenderer('/nonexistent/avatars-resvg-test');
+        $renderer = new PngRenderer($binary);
 
         $this->expectException(ServiceUnavailableHttpException::class);
         $renderer->render(AvatarCatalog::svg('test:comet'), 32);
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function unavailableBinaries(): iterable
+    {
+        yield 'missing executable' => ['/nonexistent/avatars-resvg-test'];
+        yield 'empty configuration' => [''];
     }
 }

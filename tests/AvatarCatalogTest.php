@@ -6,6 +6,7 @@ namespace Orbitrary\Comet\Tests;
 
 use DOMDocument;
 use InvalidArgumentException;
+use Orbitrary\Comet\Avatar;
 use Orbitrary\Comet\AvatarCatalog;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -14,9 +15,12 @@ final class AvatarCatalogTest extends TestCase
 {
     public function testTheAutomaticPortraitIsStable(): void
     {
+        $portrait = AvatarCatalog::svg('sample-0');
+
+        self::assertSame($portrait, Avatar::svg('sample-0'));
         self::assertSame(
             'c6c12278e07f49032866b6d83e159f9a115000da2f6f9c29ea6f3075f5967524',
-            hash('sha256', AvatarCatalog::svg('sample-0')),
+            hash('sha256', $portrait),
         );
     }
 

@@ -28,17 +28,17 @@ This creates `profiles/comet-0001.svg` through `profiles/comet-0012.svg`. Choose
 | Output directory | `./avatars` | Relative to the directory where you run PHP. |
 | Count | `250` | Limited to 1–10,000 files. |
 
-A batch uses the inputs `sample-0`, `sample-1` and so on. It skips duplicate SVGs and numbers the accepted images consecutively. A file number therefore describes its position in the batch. To reproduce the [example collection](../examples/), generate 250 files in a separate directory.
+A batch uses the inputs `sample-0`, `sample-1` and so on. It skips duplicate SVGs and numbers the accepted images consecutively. A file number describes its position in the batch. The [example collection](../examples/) shows portraits from the original catalogue.
 
 ## Use the renderer in an application
 
-The [PHP example](../README.md#use-it-in-php) calls `Avatar::svg()` and saves the returned SVG string. The renderer loads one of 13 [face drawings](../assets/avatar/) relative to the source file. Each portrait combines a face with a palette, scarf, background pattern, sky symbol, head angle and position. Its square canvas also supports a circular profile crop.
+The [PHP example](../README.md#use-it-in-php) calls `Avatar::svg()` and saves the returned SVG string. PHP, the CLI and the web service use the same [catalogue](../src/AvatarCatalog.php). Each portrait combines a face with a palette, scarf, background pattern, sky symbol, head angle and position. Its square canvas also supports a circular profile crop.
 
-If you see `Comet artwork is missing.`, check that `assets/avatar/face-0.svg` through `face-12.svg` are readable and that `assets/` and `src/` share a parent directory. The CLI script only runs from the command line.
+If you see `Avatar artwork is missing.`, check that the files under `assets/avatar/` are readable and that `assets/` and `src/` share a parent directory. The CLI script only runs from the command line.
 
 ## Use the web catalog in PHP
 
-The web service renders portraits from [AvatarCatalog](../src/AvatarCatalog.php). Its version 2 mapping includes 21 faces, 22 palettes, 12 background patterns, 12 sky symbols and 8 scarf designs. These give 532,224 combinations before head angle and placement. `Avatar::svg()` and the CLI keep using the version 1 mapping.
+The catalogue includes 21 faces, 22 palettes, 12 background patterns, 12 sky symbols and 8 scarf designs. These give 532,224 combinations before head angle and placement. Call `AvatarCatalog::svg()` directly to control individual features.
 
 ~~~php
 <?php
@@ -58,16 +58,16 @@ $svg = AvatarCatalog::svg('person-0042', [
 
 ### Maintain the artwork
 
-Keep the option IDs and the selection table order and lengths stable for each published mapping. A differently sized table would change the automatic assignments. Use a new mapping version when changing these tables.
+Keep option IDs and automatic assignments stable once a catalogue is published. A different table size or order changes the seed mapping. Use separate PNG endpoints for alternative catalogues.
 
 Face drawings use the original 520 × 420 viewBox and preserve Comet's pivot, cool grey fur, cheek tufts, dark mask and ear marking. Patterns and scarves use a 768 × 768 canvas. Symbols use a 132 × 116 canvas. The renderer embeds the contents of these SVGs and supplies the pattern and symbol colors from the selected palette. Keep artwork self-contained and check small portraits in square and circular crops.
 
-## Verify the examples
+## Check the standalone renderer
 
 ~~~sh
 php tools/check.php
 ~~~
 
-The check reads the face drawings, renders the sample sequence in memory and compares it with the 250 SVGs in `examples/`. It reports the first mismatch and leaves the files untouched.
+The check renders two seeds in memory and confirms that they yield distinct square SVGs and that repeating a seed yields the same SVG. Run `composer check` for the catalogue and web tests.
 
 [Back to Avatars](../README.md)

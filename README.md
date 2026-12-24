@@ -5,7 +5,7 @@
 
 # Avatars
 
-Generate a Comet portrait from a stable ID. The Symfony web service includes a preview, a direct PNG URL and optional sign-in for editing the portrait linked to a verified email address. The standalone PHP and CLI renderer produces a 768 × 768 SVG without installing dependencies.
+Generate a Comet portrait from a stable ID. The Symfony web service includes a preview, a direct PNG URL and optional sign-in for editing the portrait linked to your email address. The standalone PHP and CLI renderer produces a 768 × 768 SVG without installing dependencies.
 
 <p>
   <img src="examples/comet-0016.svg" width="104" alt="Comet on peach">
@@ -16,7 +16,7 @@ Generate a Comet portrait from a stable ID. The Symfony web service includes a p
   <img src="examples/comet-0011.svg" width="104" alt="Comet on sky blue">
 </p>
 
-[Browse all 250 examples](examples/) · [Generator guide](docs/Avatars.md)
+[Browse the original sample gallery](examples/) · [Generator guide](docs/Avatars.md)
 
 ## Run the website
 
@@ -27,7 +27,7 @@ composer install
 symfony serve
 ~~~
 
-Open the address printed by Symfony CLI. The image URL takes a URL-encoded seed and an optional size:
+Open the address printed by Symfony CLI. Enter a seed or use **Random seed** to try a portrait. The image URL takes a URL-encoded seed and an optional size:
 
 ~~~html
 <img src="https://avatars.orbitrary.app/avatar.png?seed=person-0042&amp;size=128" alt="Profile avatar" width="128" height="128">
@@ -43,7 +43,7 @@ Use PHP 8 with the command-line interface. Run the following in the directory co
 php tools/avatars/avatar.php person-0042 > profile.svg
 ~~~
 
-Open `profile.svg` in a browser. Change the ID to try another portrait. To reproduce the [first example](examples/comet-0001.svg), use `sample-0`.
+Open `profile.svg` in a browser. Change the ID to try another portrait. The CLI uses the same catalogue as the PNG endpoint.
 
 ## Use it in PHP
 
@@ -57,7 +57,7 @@ $svg = \Orbitrary\Comet\Avatar::svg('person-0042');
 file_put_contents(__DIR__ . '/profile.svg', $svg);
 ~~~
 
-To include the renderer in another project, keep [src/Avatar.php](src/Avatar.php) and the [face drawings](assets/avatar/) in the same relative locations. The PHP namespace is `Orbitrary\Comet`. The renderer works independently of any theme.
+To include the renderer in another project, keep [src/Avatar.php](src/Avatar.php), [src/AvatarCatalog.php](src/AvatarCatalog.php) and the complete [assets/avatar/](assets/avatar/) directory in the same relative locations. The PHP namespace is `Orbitrary\Comet`. The renderer works independently of any theme.
 
 ## Choose a stable ID
 

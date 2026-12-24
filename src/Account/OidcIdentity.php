@@ -50,15 +50,19 @@ final readonly class OidcIdentity
         return new self($subject, $claims->email ?? null, $claims->email_verified ?? null);
     }
 
-    public function needsUserInfo(): bool
+    public function needsUserInfo(bool $requireVerifiedEmail = true): bool
     {
+        if (!$requireVerifiedEmail) {
+            return $this->email === null;
+        }
+
         return ($this->emailVerified === null || $this->email === null) && $this->emailVerified !== false;
     }
 
     /** @param array<array-key, mixed> $userInfo */
-    public function emailHash(array $userInfo = []): string
+    public function emailHash(array $userInfo = [], bool $requireVerifiedEmail = true): string
     {
-        $email = $this->verifiedEmail($userInfo);
+        $email = $this->resolveEmail($userInfo, $requireVerifiedEmail);
         try {
             return EmailAvatar::hash($email);
         } catch (InvalidArgumentException) {
@@ -67,24 +71,26 @@ final readonly class OidcIdentity
     }
 
     /** @param array<array-key, mixed> $userInfo */
-    private function verifiedEmail(array $userInfo): string
+    private function resolveEmail(array $userInfo, bool $requireVerifiedEmail): string
     {
-        if ($this->emailVerified === true && is_string($this->email)) {
+        if (is_string($this->email) && (!$requireVerifiedEmail || $this->emailVerified === true)) {
             return $this->email;
         }
 
         $email = $userInfo['email'] ?? null;
+        $userInfoVerified = $this->emailVerified !== false && ($userInfo['email_verified'] ?? null) === true;
         if (
-            $this->emailVerified !== false
-            && ($userInfo['sub'] ?? null) === $this->subject
-            && ($userInfo['email_verified'] ?? null) === true
+            ($userInfo['sub'] ?? null) === $this->subject
+            && (!$requireVerifiedEmail || $userInfoVerified)
             && is_string($email)
             && ($this->email === null || $this->email === $email)
         ) {
             return $email;
         }
 
-        throw new OidcException('A verified email address is required.');
+        throw new OidcException(
+            $requireVerifiedEmail ? 'A verified email address is required.' : 'An email address is required.',
+        );
     }
 
     /**
@@ -95,18 +101,27 @@ final readonly class OidcIdentity
     {
         $keys = [];
         foreach (is_array($jwks['keys'] ?? null) ? $jwks['keys'] : [] as $key) {
-            if (
-                is_array($key)
-                && ($key['kty'] ?? null) === 'RSA'
-                && ($key['use'] ?? 'sig') === 'sig'
-                && ($key['alg'] ?? 'RS256') === 'RS256'
-            ) {
+            if (!is_array($key) || ($key['use'] ?? 'sig') !== 'sig') {
+                continue;
+            }
+
+            $algorithm = match ($key['kty'] ?? null) {
+                'RSA' => 'RS256',
+                'EC' => match ($key['crv'] ?? null) {
+                    'P-256' => 'ES256',
+                    'P-384' => 'ES384',
+                    default => null,
+                },
+                default => null,
+            };
+            if ($algorithm !== null && ($key['alg'] ?? $algorithm) === $algorithm) {
+                $key['alg'] = $algorithm;
                 $keys[] = $key;
             }
         }
 
         try {
-            $parsed = JWK::parseKeySet(['keys' => $keys], 'RS256');
+            $parsed = JWK::parseKeySet(['keys' => $keys]);
         } catch (DomainException | UnexpectedValueException | InvalidArgumentException) {
             throw new OidcException('The provider returned invalid signing keys.');
         }

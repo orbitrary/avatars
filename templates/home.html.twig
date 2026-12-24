@@ -27,7 +27,10 @@
                     </ul>
                 {% endif %}
                 <p class="notice notice--error" data-generator-error role="alert" hidden></p>
-                <button class="button button--primary" type="submit">Generate avatar</button>
+                <div class="action-row">
+                    <button class="button button--primary" type="submit">Generate avatar</button>
+                    <button class="button button--outline" type="submit" name="surprise" value="1" formnovalidate>Random seed</button>
+                </div>
                 <p class="examples">
                     <span>Try a seed</span>
                     {% for example in ['moon-base', 'red-panda', 'little-nova'] %}
@@ -76,9 +79,9 @@
             <div>
                 <h3>Make it personal</h3>
                 {% if signed_in %}
-                    <p><a href="{{ path('account_editor') }}">Edit your avatar</a> to choose the portrait linked to your verified email address.</p>
+                    <p><a href="{{ path('account_editor') }}">Edit your avatar</a> to choose the portrait linked to your email address.</p>
                 {% elseif sso_enabled %}
-                    <p><a href="{{ path('account_login') }}">Sign in</a> with a verified email address to customise the portrait linked to that address.</p>
+                    <p><a href="{{ path('account_login') }}">Sign in</a> to customise the portrait linked to your email address.</p>
                 {% else %}
                     <p>Email avatar editing is available on installations with single sign-on enabled.</p>
                 {% endif %}

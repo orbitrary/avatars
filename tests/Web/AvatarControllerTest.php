@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Orbitrary\Comet\Tests\Web;
 
+use Orbitrary\Comet\Web\PngRenderer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\Cache\Adapter\ArrayAdapter;
 
 final class AvatarControllerTest extends WebTestCase
 {
@@ -47,6 +49,25 @@ final class AvatarControllerTest extends WebTestCase
         self::assertResponseHeaderSame('Content-Type', 'image/png');
         self::assertSame(60, $client->getResponse()->getMaxAge());
         self::assertResponseNotHasHeader('Set-Cookie');
+    }
+
+    public function testRenderingOutageReturnsAnUncacheableRetryResponse(): void
+    {
+        $client = self::createClient();
+        $client->disableReboot();
+        self::getContainer()->set('avatar.png_cache', new ArrayAdapter());
+        self::getContainer()->set(PngRenderer::class, new PngRenderer('/nonexistent/avatars-resvg-test'));
+        $url = '/avatar.png?seed=unavailable-renderer&size=173';
+
+        $client->request('HEAD', $url);
+        self::assertResponseIsSuccessful();
+        self::assertSame('', $client->getResponse()->getContent());
+
+        $client->request('GET', $url);
+        self::assertResponseStatusCodeSame(503);
+        self::assertResponseHeaderSame('Retry-After', '30');
+        self::assertStringContainsString('no-store', $client->getResponse()->headers->get('Cache-Control') ?? '');
+        self::assertResponseNotHasHeader('ETag');
     }
 
     #[DataProvider('invalidQueries')]

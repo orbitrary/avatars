@@ -18,6 +18,7 @@ final class OidcProviderTest extends TestCase
         $provider = $fixture->provider();
         $attempt = LoginAttempt::start();
         $authorization = $provider->authorizationUrl($attempt);
+        self::assertSame('/application/o/authorize/', parse_url($authorization, PHP_URL_PATH));
         $query = parse_url($authorization, PHP_URL_QUERY);
         self::assertIsString($query);
         parse_str($query, $parameters);
@@ -32,14 +33,50 @@ final class OidcProviderTest extends TestCase
 
         $fixture->nonce = $attempt->nonce;
         $fixture->claims = ['email' => '  Quasar@Example.test '];
-        $hash = $provider->verifiedEmailHash('provider-code', $attempt, OidcFixture::ISSUER);
+        $hash = $provider->authenticatedEmailHash('provider-code', $attempt, OidcFixture::ISSUER);
         self::assertSame(EmailAvatar::hash(OidcFixture::EMAIL), $hash);
 
-        parse_str($fixture->requestBody, $exchange);
+        $options = $fixture->tokenResponse?->getRequestOptions() ?? [];
+        $body = $options['body'] ?? null;
+        $headers = $options['headers'] ?? null;
+        self::assertIsString($body);
+        self::assertIsArray($headers);
+        self::assertContains(
+            'Authorization: Basic ' . base64_encode(OidcFixture::CLIENT_ID . ':' . OidcFixture::CLIENT_SECRET),
+            $headers,
+        );
+        parse_str($body, $exchange);
         self::assertSame($attempt->verifier, $exchange['code_verifier']);
         self::assertSame('provider-code', $exchange['code']);
         self::assertSame(OidcFixture::CALLBACK, $exchange['redirect_uri']);
+        self::assertArrayNotHasKey('client_id', $exchange);
+        self::assertArrayNotHasKey('client_secret', $exchange);
+    }
+
+    public function testUsesFormCredentialsWhenBasicIsNotAdvertised(): void
+    {
+        $fixture = new OidcFixture();
+        $fixture->tokenAuthenticationMethods = ['client_secret_post'];
+        $attempt = LoginAttempt::start();
+        $fixture->nonce = $attempt->nonce;
+
+        $fixture->provider()->authenticatedEmailHash('provider-code', $attempt, null);
+
+        $body = $fixture->tokenResponse?->getRequestOptions()['body'] ?? null;
+        self::assertIsString($body);
+        parse_str($body, $exchange);
         self::assertSame(OidcFixture::CLIENT_ID, $exchange['client_id']);
+        self::assertSame(OidcFixture::CLIENT_SECRET, $exchange['client_secret']);
+    }
+
+    public function testRejectsAnAuthentikIssuerMissingItsTrailingSlash(): void
+    {
+        $fixture = new OidcFixture();
+        $provider = $fixture->provider(rtrim(OidcFixture::ISSUER, '/'));
+
+        $this->expectException(OidcException::class);
+        $this->expectExceptionMessage('The discovery document does not match the configured issuer.');
+        $provider->authorizationUrl(LoginAttempt::start());
     }
 
     /** @param array<string, mixed> $claims */
@@ -52,7 +89,7 @@ final class OidcProviderTest extends TestCase
         $fixture->claims = $claims;
 
         $this->expectException(OidcException::class);
-        $fixture->provider()->verifiedEmailHash('provider-code', $attempt, null);
+        $fixture->provider()->authenticatedEmailHash('provider-code', $attempt, null);
     }
 
     /** @return iterable<string, array{array<string, mixed>}> */
@@ -63,7 +100,7 @@ final class OidcProviderTest extends TestCase
         yield 'authorized party' => [['azp' => 'other-client']];
         yield 'nonce' => [['nonce' => 'different-login']];
         yield 'expired' => [['exp' => time() - 1]];
-        yield 'unverified' => [['email_verified' => false]];
+        yield 'Authentik default unverified email' => [['email_verified' => false]];
         yield 'verification as string' => [['email_verified' => 'true']];
     }
 
@@ -81,11 +118,76 @@ final class OidcProviderTest extends TestCase
 
         self::assertSame(
             EmailAvatar::hash(OidcFixture::EMAIL),
-            $fixture->provider()->verifiedEmailHash('provider-code', $attempt, null),
+            $fixture->provider()->authenticatedEmailHash('provider-code', $attempt, null),
+        );
+        $headers = $fixture->userInfoResponse?->getRequestOptions()['headers'] ?? null;
+        self::assertIsArray($headers);
+        self::assertContains('Authorization: Bearer synthetic-access-token', $headers);
+    }
+
+    public function testAcceptsEmailInIdTokenWhenVerificationIsDisabled(): void
+    {
+        $fixture = new OidcFixture();
+        $attempt = LoginAttempt::start();
+        $fixture->nonce = $attempt->nonce;
+        $fixture->claims = ['email_verified' => false];
+
+        self::assertSame(
+            EmailAvatar::hash(OidcFixture::EMAIL),
+            $fixture->provider(requireVerifiedEmail: '0')->authenticatedEmailHash('provider-code', $attempt, null),
+        );
+        self::assertNull($fixture->userInfoResponse);
+    }
+
+    public function testAcceptsEmailInMatchingUserInfoWhenVerificationIsDisabled(): void
+    {
+        $fixture = new OidcFixture();
+        $attempt = LoginAttempt::start();
+        $fixture->nonce = $attempt->nonce;
+        $fixture->claims = ['email' => null, 'email_verified' => null];
+        $fixture->userInfo = ['sub' => 'synthetic-user', 'email' => OidcFixture::EMAIL];
+
+        self::assertSame(
+            EmailAvatar::hash(OidcFixture::EMAIL),
+            $fixture->provider(requireVerifiedEmail: '0')->authenticatedEmailHash('provider-code', $attempt, null),
         );
     }
 
-    public function testRejectsUserInfoForAnotherSubject(): void
+    /** @param array<string, mixed> $claims */
+    #[DataProvider('invalidClaimsWithoutEmailVerification')]
+    public function testStillRequiresMatchingIdentityAndEmailWhenVerificationIsDisabled(array $claims): void
+    {
+        $fixture = new OidcFixture();
+        $attempt = LoginAttempt::start();
+        $fixture->nonce = $attempt->nonce;
+        $fixture->claims = $claims;
+
+        $this->expectException(OidcException::class);
+        $fixture->provider(requireVerifiedEmail: '0')->authenticatedEmailHash('provider-code', $attempt, null);
+    }
+
+    /** @return iterable<string, array{array<string, mixed>}> */
+    public static function invalidClaimsWithoutEmailVerification(): iterable
+    {
+        yield 'missing email' => [['email' => null]];
+        yield 'malformed email' => [['email' => 'not-an-email']];
+        yield 'nonce' => [['nonce' => 'different-login']];
+    }
+
+    public function testKeepsVerificationRequiredWithAnUnexpectedSetting(): void
+    {
+        $fixture = new OidcFixture();
+        $attempt = LoginAttempt::start();
+        $fixture->nonce = $attempt->nonce;
+        $fixture->claims = ['email_verified' => false];
+
+        $this->expectException(OidcException::class);
+        $this->expectExceptionMessage('A verified email address is required.');
+        $fixture->provider(requireVerifiedEmail: 'typo')->authenticatedEmailHash('provider-code', $attempt, null);
+    }
+
+    #[DataProvider('verificationModes')]
+    public function testRejectsUserInfoForAnotherSubject(string $requireVerifiedEmail): void
     {
         $fixture = new OidcFixture();
         $attempt = LoginAttempt::start();
@@ -98,6 +200,17 @@ final class OidcProviderTest extends TestCase
         ];
 
         $this->expectException(OidcException::class);
-        $fixture->provider()->verifiedEmailHash('provider-code', $attempt, null);
+        $fixture->provider(requireVerifiedEmail: $requireVerifiedEmail)->authenticatedEmailHash(
+            'provider-code',
+            $attempt,
+            null,
+        );
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function verificationModes(): iterable
+    {
+        yield 'verification required' => ['1'];
+        yield 'verification disabled' => ['0'];
     }
 }

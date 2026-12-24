@@ -13,11 +13,14 @@
 - Usage examples and integration documentation.
 - Symfony playground and embeddable PNG endpoint with temporary caching.
 - Optional OpenID Connect sign-in for editing email-linked portraits.
-- Expanded web catalogue with 21 faces, 22 palettes, 12 patterns, 12 symbols and 8 scarves.
+- OIDC signing support for RSA and EC P-256/P-384 certificates and configurable email verification.
+- Shared catalogue with 21 faces, 22 palettes, 12 patterns, 12 symbols and 8 scarves.
+- Random seed selection in the playground and a configurable filesystem cache location.
 - PHPUnit, PHPStan and PHP_CodeSniffer checks.
 
 ### Changed
 
 - Separated avatar generation from the Comet theme into an independent project.
+- Moved the standalone SVG renderer and the web service to one catalogue.
 
 ## Releases

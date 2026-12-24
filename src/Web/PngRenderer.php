@@ -21,17 +21,19 @@ final readonly class PngRenderer
         if ($size < AvatarQuery::MIN_SIZE || $size > AvatarQuery::MAX_SIZE) {
             throw new InvalidArgumentException('Avatar size is out of range.');
         }
-
-        $process = new Process(
-            [$this->binary, '--skip-system-fonts', '--width', (string) $size, '-', '-c'],
-            input: $svg,
-            timeout: 5.0,
-        );
+        if ($this->binary === '') {
+            throw self::unavailable();
+        }
 
         try {
+            $process = new Process(
+                [$this->binary, '--skip-system-fonts', '--width', (string) $size, '-', '-c'],
+                input: $svg,
+                timeout: 5.0,
+            );
             $png = $process->mustRun()->getOutput();
         } catch (ExceptionInterface $exception) {
-            throw new ServiceUnavailableHttpException(30, 'Avatar rendering is temporarily unavailable.', $exception);
+            throw self::unavailable($exception);
         }
 
         $dimensions = @getimagesizefromstring($png);
@@ -39,9 +41,19 @@ final readonly class PngRenderer
             $dimensions === false || $dimensions[2] !== IMAGETYPE_PNG
             || $dimensions[0] !== $size || $dimensions[1] !== $size
         ) {
-            throw new ServiceUnavailableHttpException(30, 'Avatar rendering is temporarily unavailable.');
+            throw self::unavailable();
         }
 
         return $png;
+    }
+
+    private static function unavailable(?ExceptionInterface $previous = null): ServiceUnavailableHttpException
+    {
+        return new ServiceUnavailableHttpException(
+            30,
+            'Avatar rendering is temporarily unavailable.',
+            $previous,
+            headers: ['Cache-Control' => 'no-store'],
+        );
     }
 }

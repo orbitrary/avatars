@@ -6,6 +6,7 @@ namespace Orbitrary\Comet\Web;
 
 use Orbitrary\Comet\Account\AccountSession;
 use Orbitrary\Comet\Account\OidcProvider;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\FlashBagAwareSessionInterface;
@@ -29,7 +30,12 @@ final readonly class HomeController
     #[Route('/', name: 'home', methods: ['GET'])]
     public function __invoke(Request $request): Response
     {
-        [$avatar, $errors] = AvatarQuery::forPlayground($request->query->all());
+        $query = $request->query->all();
+        if (($query['surprise'] ?? null) === '1') {
+            return $this->randomAvatar($query['size'] ?? null);
+        }
+
+        [$avatar, $errors] = AvatarQuery::forPlayground($query);
         $imagePath = $this->urls->generate('avatar_png', ['seed' => $avatar->seed, 'size' => $avatar->size]);
         $session = $request->hasPreviousSession() ? $request->getSession() : null;
         $html = $this->twig->render('home.html.twig', [
@@ -46,5 +52,15 @@ final readonly class HomeController
         return new Response($html, $errors ? Response::HTTP_BAD_REQUEST : Response::HTTP_OK, [
             'Cache-Control' => 'private, no-store',
         ]);
+    }
+
+    private function randomAvatar(mixed $size): RedirectResponse
+    {
+        [$avatar] = AvatarQuery::forPlayground(['size' => $size]);
+
+        return new RedirectResponse($this->urls->generate('home', [
+            'seed' => 'comet-' . bin2hex(random_bytes(8)),
+            'size' => $avatar->size,
+        ]), headers: ['Cache-Control' => 'private, no-store']);
     }
 }

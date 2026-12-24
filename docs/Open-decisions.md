@@ -1,5 +1,5 @@
 # Open decisions
 
-- Choose the production OpenID Connect provider and register the confidential client. Confirm verified email claims and whether users with reassigned addresses should inherit earlier saved choices for that address.
-- Confirm production hosting, SQLite backup location, cache capacity, request limits and query-log retention. The current storage layout supports a single application host.
-- Decide whether to add a separate identifier format for users who wish to edit their portrait without exposing a digest derived from their email address.
+- Choose the production host and set the PHP worker and filesystem cache budgets for it.
+- Staging: register the [Authentik provider](Web-service.md#authentik), confirm the email verification mapping, and run a real login, save and reset. Choose a backup location for SQLite before enabling account editing in production.
+- Add future alternative catalogues as separate PNG endpoints when their artwork is available.

@@ -13,14 +13,21 @@ use Symfony\Component\HttpClient\Response\JsonMockResponse;
 
 final class OidcFixture
 {
-    public const ISSUER = 'https://identity.example.test/avatars';
+    private const BASE_URL = 'https://identity.example.test/application/o/';
+
+    public const ISSUER = self::BASE_URL . 'avatars/';
     public const CALLBACK = 'http://localhost/login/callback';
     public const CLIENT_ID = 'avatars-test';
+    public const CLIENT_SECRET = 'fixture-secret';
     public const EMAIL = 'quasar@example.test';
 
     public string $nonce = '';
-    public string $requestBody = '';
     public int $exchanges = 0;
+    public ?JsonMockResponse $tokenResponse = null;
+    public ?JsonMockResponse $userInfoResponse = null;
+
+    /** @var list<string> */
+    public array $tokenAuthenticationMethods = ['client_secret_post', 'client_secret_basic'];
 
     /** @var array<string, mixed> */
     public array $claims = [];
@@ -46,46 +53,47 @@ final class OidcFixture
             'kid' => 'issuer-test-key',
             'kty' => 'RSA',
             'use' => 'sig',
+            'alg' => 'RS256',
             'n' => JWT::urlsafeB64Encode($details['rsa']['n']),
             'e' => JWT::urlsafeB64Encode($details['rsa']['e']),
         ];
     }
 
-    public function provider(): OidcProvider
+    public function provider(string $issuer = self::ISSUER, string $requireVerifiedEmail = '1'): OidcProvider
     {
         return new OidcProvider(
             new MockHttpClient($this->respond(...)),
-            self::ISSUER,
+            $issuer,
             self::CLIENT_ID,
-            'fixture-secret',
+            self::CLIENT_SECRET,
             self::CALLBACK,
+            $requireVerifiedEmail,
         );
     }
 
-    /** @param array<string, mixed> $options */
-    private function respond(string $method, string $url, array $options): JsonMockResponse
+    private function respond(string $method, string $url): JsonMockResponse
     {
         return match ([$method, $url]) {
-            ['GET', self::ISSUER . '/.well-known/openid-configuration'] => new JsonMockResponse([
+            ['GET', self::ISSUER . '.well-known/openid-configuration'] => new JsonMockResponse([
                 'issuer' => self::ISSUER,
-                'authorization_endpoint' => self::ISSUER . '/authorize',
-                'token_endpoint' => self::ISSUER . '/token',
-                'jwks_uri' => self::ISSUER . '/keys',
-                'userinfo_endpoint' => self::ISSUER . '/userinfo',
-                'code_challenge_methods_supported' => ['S256'],
-                'token_endpoint_auth_methods_supported' => ['client_secret_post'],
+                'authorization_endpoint' => self::BASE_URL . 'authorize/',
+                'token_endpoint' => self::BASE_URL . 'token/',
+                'jwks_uri' => self::ISSUER . 'jwks/',
+                'userinfo_endpoint' => self::BASE_URL . 'userinfo/',
+                'id_token_signing_alg_values_supported' => ['RS256'],
+                'code_challenge_methods_supported' => ['plain', 'S256'],
+                'token_endpoint_auth_methods_supported' => $this->tokenAuthenticationMethods,
             ]),
-            ['GET', self::ISSUER . '/keys'] => new JsonMockResponse(['keys' => [$this->jwk]]),
-            ['POST', self::ISSUER . '/token'] => $this->tokens($options['body'] ?? null),
-            ['GET', self::ISSUER . '/userinfo'] => new JsonMockResponse($this->userInfo),
+            ['GET', self::ISSUER . 'jwks/'] => new JsonMockResponse(['keys' => [$this->jwk]]),
+            ['POST', self::BASE_URL . 'token/'] => $this->tokenResponse = $this->tokens(),
+            ['GET', self::BASE_URL . 'userinfo/'] => $this->userInfoResponse = new JsonMockResponse($this->userInfo),
             default => throw new RuntimeException('Unexpected outgoing request in OIDC test.'),
         };
     }
 
-    private function tokens(mixed $body): JsonMockResponse
+    private function tokens(): JsonMockResponse
     {
         $this->exchanges++;
-        $this->requestBody = is_string($body) ? $body : '';
         $claims = $this->claims + [
             'iss' => self::ISSUER,
             'aud' => self::CLIENT_ID,
@@ -98,7 +106,12 @@ final class OidcFixture
         ];
 
         return new JsonMockResponse([
-            'id_token' => JWT::encode($claims, $this->key, 'RS256', 'issuer-test-key'),
+            'id_token' => JWT::encode(
+                array_filter($claims, static fn (mixed $value): bool => $value !== null),
+                $this->key,
+                'RS256',
+                'issuer-test-key',
+            ),
             'access_token' => 'synthetic-access-token',
         ]);
     }

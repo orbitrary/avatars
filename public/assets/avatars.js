@@ -47,7 +47,17 @@ function setupGenerator(form) {
     seed.addEventListener('input', () => seed.setCustomValidity(''));
 
     form.addEventListener('submit', (event) => {
+        const surprise = event.submitter?.name === 'surprise';
+        if (surprise && (!size.validity.valid || typeof globalThis.crypto?.getRandomValues !== 'function')) {
+            return;
+        }
+
         event.preventDefault();
+        if (surprise) {
+            const bytes = globalThis.crypto.getRandomValues(new Uint8Array(8));
+            const suffix = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+            seed.value = `comet-${suffix}`;
+        }
 
         const seedBytes = new TextEncoder().encode(seed.value).length;
         const seedError = seedBytes > 256 ? 'Use a seed no longer than 256 UTF-8 bytes.' : '';

@@ -44,4 +44,29 @@ final class HomeControllerTest extends WebTestCase
         self::assertSelectorExists('[data-generator]');
         self::assertInputValueSame('seed', 'orbit');
     }
+
+    public function testRandomSeedRedirectsToShareablePlayground(): void
+    {
+        $client = self::createClient();
+        $home = $client->request('GET', '/');
+        $form = $home->selectButton('Random seed')->form();
+        $client->submit($form, ['seed' => '', 'size' => '147']);
+
+        self::assertResponseStatusCodeSame(302);
+        $location = $client->getResponse()->headers->get('Location');
+        self::assertNotNull($location);
+        self::assertSame('/', parse_url($location, PHP_URL_PATH));
+        $query = parse_url($location, PHP_URL_QUERY);
+        self::assertIsString($query);
+        parse_str($query, $parameters);
+        $seed = $parameters['seed'] ?? null;
+        self::assertIsString($seed);
+        self::assertMatchesRegularExpression('/\Acomet-[0-9a-f]{16}\z/', $seed);
+        self::assertSame(['seed' => $seed, 'size' => '147'], $parameters);
+
+        $client->followRedirect();
+        self::assertResponseIsSuccessful();
+        self::assertInputValueSame('seed', $seed);
+        self::assertSelectorTextContains('[data-generated-size]', '147 × 147 PNG');
+    }
 }

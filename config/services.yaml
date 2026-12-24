@@ -40,3 +40,4 @@ services:
             $clientId: '%env(OIDC_CLIENT_ID)%'
             $clientSecret: '%env(OIDC_CLIENT_SECRET)%'
             $redirectUri: '%env(OIDC_REDIRECT_URI)%'
+            $requireVerifiedEmail: '%env(OIDC_REQUIRE_VERIFIED_EMAIL)%'

@@ -71,9 +71,9 @@ final class LoginController extends AbstractController
         }
 
         try {
-            $hash = $this->provider->verifiedEmailHash($code, $attempt, $issuer);
+            $hash = $this->provider->authenticatedEmailHash($code, $attempt, $issuer);
         } catch (OidcException) {
-            return $this->error('Sign-in could not be verified. Use an account with a verified email address.', 401);
+            return $this->error('Sign-in could not be completed. Check your account settings and try again.', 401);
         }
 
         $this->account->signIn($request, $hash);

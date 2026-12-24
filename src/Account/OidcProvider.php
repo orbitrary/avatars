@@ -11,6 +11,8 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 /** Confidential OIDC client for a single operator-configured provider. */
 final readonly class OidcProvider
 {
+    private bool $requireVerifiedEmail;
+
     public function __construct(
         private HttpClientInterface $http,
         private string $issuer,
@@ -18,7 +20,10 @@ final readonly class OidcProvider
         #[SensitiveParameter]
         private string $clientSecret,
         private string $redirectUri,
+        string $requireVerifiedEmail = '1',
     ) {
+        // Only an explicit opt-out may disable the email verification requirement.
+        $this->requireVerifiedEmail = $requireVerifiedEmail !== '0';
     }
 
     public function enabled(): bool
@@ -50,7 +55,7 @@ final readonly class OidcProvider
         return $authorization . (str_contains($authorization, '?') ? '&' : '?') . $query;
     }
 
-    public function verifiedEmailHash(
+    public function authenticatedEmailHash(
         #[SensitiveParameter]
         string $code,
         LoginAttempt $attempt,
@@ -70,9 +75,11 @@ final readonly class OidcProvider
         $jwks = $this->request('GET', self::httpsEndpoint($metadata['jwks_uri'] ?? null));
         $identity = OidcIdentity::verify($idToken, $jwks, $this->issuer, $this->clientId, $attempt);
 
-        return $identity->emailHash(
-            $identity->needsUserInfo() ? $this->userInfo($metadata, $tokens['access_token'] ?? null) : [],
-        );
+        $userInfo = $identity->needsUserInfo($this->requireVerifiedEmail)
+            ? $this->userInfo($metadata, $tokens['access_token'] ?? null)
+            : [];
+
+        return $identity->emailHash($userInfo, $this->requireVerifiedEmail);
     }
 
     /** @return array<array-key, mixed> */
