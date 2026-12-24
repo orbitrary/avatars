@@ -1,0 +1,108 @@
+{% extends 'base.html.twig' %}
+
+{% block content %}
+    <section class="shell hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+            <h1 id="hero-title">Same ID,<br><em>same cat.</em></h1>
+            <p class="lead">Turn a name or ID into a Comet portrait. Download the PNG or use its link wherever you need a profile picture.</p>
+            <form class="generator" method="get" action="{{ path('home') }}"
+                data-generator data-png-endpoint="{{ path('avatar_png') }}" data-embed-url="{{ embed_url }}">
+                <div class="generator-fields">
+                    <div class="field">
+                        <label for="seed">Avatar seed</label>
+                        <input id="seed" name="seed" type="text" value="{{ seed }}" maxlength="256" required
+                            spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="seed-hint">
+                    </div>
+                    <div class="field">
+                        <label for="size">Size (px)</label>
+                        <input id="size" name="size" type="number" value="{{ size }}" min="32" max="768" step="1" required>
+                    </div>
+                </div>
+                <p id="seed-hint" class="field-hint">Use a public handle or ID. Spaces and letter case matter.</p>
+                {% if errors is not empty %}
+                    <ul class="notice notice--error" data-server-errors role="alert">
+                        {% for error in errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+                <p class="notice notice--error" data-generator-error role="alert" hidden></p>
+                <button class="button button--primary" type="submit">Generate avatar</button>
+                <p class="examples">
+                    <span>Try a seed</span>
+                    {% for example in ['moon-base', 'red-panda', 'little-nova'] %}
+                        <a href="{{ path('home', {seed: example, size: size}) }}" data-example="{{ example }}">{{ example }}</a>
+                    {% endfor %}
+                </p>
+            </form>
+        </div>
+
+        <figure class="portrait" data-generated-result>
+            <div class="stage stage--home">
+                <span class="orbit orbit--wide" aria-hidden="true"></span>
+                <span class="orbit orbit--dotted" aria-hidden="true"></span>
+                <span class="spark spark--red" aria-hidden="true"></span>
+                <span class="spark spark--blue" aria-hidden="true"></span>
+                <span class="satellite" aria-hidden="true"></span>
+                <img class="portrait-image portrait-image--small portrait-image--upper"
+                    src="{{ path('avatar_png', {seed: 'little-nova', size: 128}) }}" alt="" width="128" height="128">
+                <img class="portrait-image portrait-image--small portrait-image--lower"
+                    src="{{ path('avatar_png', {seed: 'red-panda', size: 128}) }}" alt="" width="128" height="128">
+                <img class="portrait-image portrait-image--main" data-generated-image
+                    src="{{ image_url }}" alt="Generated Comet avatar" width="{{ size }}" height="{{ size }}">
+            </div>
+            <span class="sr-only" data-generated-status role="status"></span>
+            <figcaption class="portrait-caption">
+                <div>
+                    <strong>Avatar preview</strong>
+                    <span class="image-meta" data-generated-size>{{ size }} × {{ size }} PNG</span>
+                </div>
+                <a class="button button--outline" data-generated-download href="{{ image_url }}" download="comet-avatar.png">Download PNG</a>
+            </figcaption>
+        </figure>
+    </section>
+
+    <section class="explainer" aria-labelledby="explainer-title">
+        <div class="shell explainer-layout">
+            <h2 id="explainer-title">How it works</h2>
+            <div>
+                <h3>Choose a stable seed</h3>
+                <p>A seed is a piece of text. Use a public username or a stable ID to get the same Comet portrait each time.</p>
+            </div>
+            <div>
+                <h3>Use the PNG anywhere</h3>
+                <p>Anyone can generate and embed a portrait without an account. Images are rendered on demand and held in a temporary cache.</p>
+            </div>
+            <div>
+                <h3>Make it personal</h3>
+                {% if signed_in %}
+                    <p><a href="{{ path('account_editor') }}">Edit your avatar</a> to choose the portrait linked to your verified email address.</p>
+                {% elseif sso_enabled %}
+                    <p><a href="{{ path('account_login') }}">Sign in</a> with a verified email address to customise the portrait linked to that address.</p>
+                {% else %}
+                    <p>Email avatar editing is available on installations with single sign-on enabled.</p>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <section class="shell integration" id="integration" aria-labelledby="integration-title">
+        <div class="integration-copy">
+            <h2 id="integration-title">Embed a PNG</h2>
+            <p>Use the PNG URL wherever a profile accepts an image link, or copy the HTML for a web page. Sizes range from 32 to 768 pixels.</p>
+            <p>For a profile linked to an email address, trim and lowercase the address, then use its lowercase SHA-256 digest as <code>email_hash</code> in place of <code>seed</code>.</p>
+        </div>
+        <div class="snippet">
+            <div class="snippet-header">
+                <span>PNG URL</span>
+                <button class="button button--quiet" type="button" data-copy="png-url" data-copied="URL copied" hidden>Copy URL</button>
+            </div>
+            <pre><code id="png-url">{{ embed_url }}</code></pre>
+            <div class="snippet-header">
+                <span>HTML</span>
+                <button class="button button--quiet" type="button" data-copy="embed-code" data-copied="HTML copied" hidden>Copy HTML</button>
+            </div>
+            <pre><code id="embed-code" data-generated-embed>&lt;img src="{{ embed_url|e('html')|e('html') }}" alt="Comet avatar" width="{{ size }}" height="{{ size }}"&gt;</code></pre>
+        </div>
+    </section>
+{% endblock %}

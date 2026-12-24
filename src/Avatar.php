@@ -29,7 +29,11 @@ final class Avatar
         $body = file_get_contents(__DIR__."/../assets/avatar/face-$face.svg");
         if ($body === false) throw new \RuntimeException('Comet artwork is missing.');
         $body = substr($body, strpos($body,'>')+1);
-        $body = substr($body,0,strrpos($body,'</svg>'));
+        $end = strrpos($body, '</svg>');
+        if ($end === false) {
+            throw new \RuntimeException('Comet artwork is malformed.');
+        }
+        $body = substr($body, 0, $end);
         $stars = [
             '<path d="M75 0L86 46L130 57L86 68L75 110L64 68L20 57L64 46Z"/>',
             '<path fill-rule="evenodd" d="M74 6a54 54 0 1 0 45 85A52 52 0 0 1 74 6"/>',

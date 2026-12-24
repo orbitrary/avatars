@@ -63,11 +63,9 @@ phpstan.neon
 !*.local.template
 !*.local.*.example
 !*.local.*.dist
-###! Symfony applications can opt in to reviewed, non-secret defaults. ###
-# !/.env
-# !/.env.dev
-# !/.env.test
-# !/.env.prod
+!/.env
+!/.env.dev
+!/.env.test
 ###< Local settings and credentials ###
 
 ###> JavaScript dependencies and tool caches ###

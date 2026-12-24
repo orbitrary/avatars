@@ -5,7 +5,7 @@
 
 # Avatars
 
-Generate a Comet portrait from a stable ID. The same input produces the same 768 × 768 SVG on every run. Rendering happens locally in PHP, with no network requests, database or external packages.
+Generate a Comet portrait from a stable ID. The Symfony web service includes a preview, a direct PNG URL and optional sign-in for editing the portrait linked to a verified email address. The standalone PHP and CLI renderer produces a 768 × 768 SVG without installing dependencies.
 
 <p>
   <img src="examples/comet-0016.svg" width="104" alt="Comet on peach">
@@ -17,6 +17,23 @@ Generate a Comet portrait from a stable ID. The same input produces the same 768
 </p>
 
 [Browse all 250 examples](examples/) · [Generator guide](docs/Avatars.md)
+
+## Run the website
+
+Use PHP 8.2 or newer with PDO SQLite and OpenSSL, Composer, and [resvg](https://github.com/linebender/resvg/releases) on your `PATH`. Then run:
+
+~~~sh
+composer install
+symfony serve
+~~~
+
+Open the address printed by Symfony CLI. The image URL takes a URL-encoded seed and an optional size:
+
+~~~html
+<img src="https://avatars.orbitrary.app/avatar.png?seed=person-0042&amp;size=128" alt="Profile avatar" width="128" height="128">
+~~~
+
+See the [web service guide](docs/Web-service.md) for all parameters, SSO setup, deployment and checks. [Open decisions](docs/Open-decisions.md) records items for the first production rollout.
 
 ## Create an avatar
 

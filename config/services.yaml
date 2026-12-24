@@ -1,0 +1,42 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    Orbitrary\Comet\Web\:
+        resource: '../src/Web/'
+        exclude: '../src/Web/AvatarQuery.php'
+
+    Orbitrary\Comet\Web\HomeController:
+        arguments:
+            $publicUrl: '%env(AVATAR_PUBLIC_URL)%'
+
+    Orbitrary\Comet\Web\PngRenderer:
+        arguments:
+            $binary: '%env(AVATAR_RESVG_BINARY)%'
+
+    Orbitrary\Comet\Web\AvatarController:
+        arguments:
+            $pngCache: '@avatar.png_cache'
+
+    Orbitrary\Comet\Account\AccountController:
+        tags: ['controller.service_arguments']
+        arguments:
+            $publicUrl: '%env(AVATAR_PUBLIC_URL)%'
+
+    Orbitrary\Comet\Account\LoginController:
+        tags: ['controller.service_arguments']
+
+    Orbitrary\Comet\Account\AccountSession: ~
+
+    Orbitrary\Comet\Account\AvatarPreferences:
+        arguments:
+            $databasePath: '%env(resolve:AVATAR_DB_PATH)%'
+            $secret: '%kernel.secret%'
+
+    Orbitrary\Comet\Account\OidcProvider:
+        arguments:
+            $issuer: '%env(OIDC_ISSUER)%'
+            $clientId: '%env(OIDC_CLIENT_ID)%'
+            $clientSecret: '%env(OIDC_CLIENT_SECRET)%'
+            $redirectUri: '%env(OIDC_REDIRECT_URI)%'

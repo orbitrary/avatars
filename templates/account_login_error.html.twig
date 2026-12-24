@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Sign in · Orbitrary Avatars{% endblock %}
+
+{% block content %}
+    <section class="shell message-page" aria-labelledby="message-title">
+        <h1 id="message-title">Sign in</h1>
+        <p class="notice notice--error" role="alert">{{ message }}</p>
+        <div class="action-row">
+            {% if sso_enabled is not defined or sso_enabled %}
+                <a class="button button--primary" href="{{ path('account_login') }}">Try signing in again</a>
+            {% endif %}
+            <a class="button button--outline" href="{{ path('home') }}">Back to Avatars</a>
+        </div>
+    </section>
+{% endblock %}

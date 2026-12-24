@@ -1,0 +1,9 @@
+parameters:
+    level: 8
+    paths:
+        - src
+        - tests
+        - config
+        - public/index.php
+        - bin/console
+    tmpDir: var/cache/phpstan
