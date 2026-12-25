@@ -14,7 +14,7 @@
             <div class="release">
                 <div>
                     <h2 id="update-title">{{ 'updates.available'|trans({'%version%': notice.version}) }}</h2>
-                    <p>{{ 'updates.installed'|trans({'%version%': avatar_version}) }}</p>
+                    <p>{{ 'updates.installed'|trans({'%version%': analemma_version}) }}</p>
                 </div>
                 {% if notice.download %}
                     <a class="button button--outline" href="{{ notice.download }}" rel="noreferrer">{{ 'updates.download'|trans }} <span aria-hidden="true">↗</span></a>

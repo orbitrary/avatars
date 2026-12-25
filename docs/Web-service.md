@@ -1,74 +1,142 @@
-# Avatars web service
+# Analemma web service
 
-The public playground and image endpoint work immediately after installation. Account editing is enabled by configuring an OpenID Connect provider. The PNG endpoint and the standalone SVG renderer use the same [artwork catalogue](Avatars.md).
+Use the generator anonymously, sign in to edit your portrait or [publish a new style](Styles.md) as the administrator. The standalone [PHP and CLI renderer](Generator.md) works independently of the web service.
 
-## Get a PNG
+## Image API
 
-Send a `GET` request to `/avatar.png` with exactly one identifier:
+On the home page, **Image API** takes you to the avatar preview. Select the copy icon at the end of the **Image URL** field to copy the full link. **Download** saves the image shown in the preview. For a complete image tag, expand **Show HTML** under **How it works**. Without JavaScript, submit the form and copy the URL or HTML manually.
 
-| Parameter | Value |
+Use `GET /{style}/avatar.{format}?seed={seed}&size={size}`. The built-in style is `comet`. The short form `/avatar.png` also uses Comet, as do `/avatar.svg` and `/avatar.jpg`.
+
+| Input | Meaning |
 | --- | --- |
-| `seed` | A nonempty, URL-encoded UTF-8 string of up to 256 bytes without ASCII control characters. Spaces and case affect the portrait. |
-| `email_hash` | A 64-character lowercase hexadecimal SHA-256 digest of a trimmed and lowercased email address. |
-| `size` | Optional integer from 32 to 768. Defaults to 256. The PNG is square. |
+| `style` | Use `comet` or the name of a published style. The name is part of the URL. |
+| `format` | `svg` returns `image/svg+xml`, `png` returns `image/png` and `jpg` returns `image/jpeg`. |
+| `seed` | A URL-encoded email address, public alias or other UTF-8 string up to 4096 bytes without ASCII control characters. An empty seed or a request without either identifier makes a fresh random draw each time. |
+| `email_hash` | An alternative to `seed` for email lookup. Use 32 lowercase hexadecimal digits for MD5 or 64 for SHA-256. Sending both identifiers returns `400`, even with `seed=`. |
+| `size` | Square side length from 1 to 1024 pixels. Use one to four decimal digits without a unit. Defaults to 512. |
 
-Use an opaque public ID for a seed. Use `email_hash` when the portrait should follow edits saved by the verified owner of that address. An address with no saved choices still gets a deterministic portrait. A digest of a known or guessable address can be computed by anyone, so use a separate public ID where linking the portrait to an email address is undesirable.
+For a 256-pixel profile picture on a high-density screen, use the default 512-pixel output and display it at half size. Replace `https://portraits.example.org` in the examples with the [public address](#public-address) of your installation.
 
 ~~~html
-<img src="https://avatars.orbitrary.app/avatar.png?seed=person-0042&amp;size=128" alt="Profile avatar" width="128" height="128">
+<img src="https://portraits.example.org/comet/avatar.png?seed=nova%40example.org" width="256" height="256" alt="Profile avatar">
 ~~~
 
-To construct an email-linked URL in PHP:
+An external service can insert the email address into `seed` directly. URL-encode the value, including any `+` as `%2B`. For example, `nova+work@example.org` becomes `nova%2Bwork%40example.org`. Email addresses are trimmed and lowercased.
 
-~~~php
-$digest = hash('sha256', strtolower(trim('person-0042@example.invalid')));
-$url = 'https://avatars.orbitrary.app/avatar.png?email_hash=' . $digest . '&size=128';
-~~~
+For [Authentik](#authentik-avatar-url), pass its MD5 value as `email_hash`. This matches the email seed even before registration. SHA-256 also resolves saved accounts. For an unknown address, a SHA-256 request keeps its own deterministic fallback. A hash passed to `seed` is ordinary text.
 
-`GET` returns `image/png`. `HEAD` returns response headers without rendering the image. Send the previous `ETag` as `If-None-Match` to revalidate and receive `304 Not Modified` if the portrait is unchanged. The endpoint permits cross-origin embedding and anonymous CORS requests. Invalid parameters return `400`. A rasterizer error returns `503` with `Retry-After: 30` and `Cache-Control: no-store`.
+An address or alias resolves to its owner's uploaded picture or saved generator settings. Other strings are case-sensitive and retain surrounding spaces. A saved custom seed is used as input directly, without following further aliases. Different seeds can select the same drawing. When you leave the field empty, the embedded URL stays random. The download button keeps the exact draw from the preview. Use **Random seed** on the home page to get a new, repeatable URL instead.
 
-Seed responses can be reused by browsers and shared caches for 24 hours. Email-linked responses have a 60-second lifetime so callers see edits soon after saving. Keep the full query string in cache keys and honor the response cache headers.
+**Privacy.** Anyone with a link can view the portrait. A raw email address appears in its URL. An email digest is guessable if the address is known. Use a public alias to leave the email address out of shared links. Omit query strings from routine access logs, especially on image, confirmation and callback routes.
+
+### Responses and cache
+
+- Images allow cross-origin embedding and anonymous CORS. `HEAD` returns headers without rasterization. A fixed request includes a weak `ETag`. Clients must revalidate before reuse. `If-None-Match` can return `304` while the underlying image is unchanged.
+- Random requests skip both the server cache and HTTP storage. For fixed inputs, the server caches each combination of source artwork, output format and size for 24 hours. Changing the artwork gives it a new cache key.
+- Invalid input returns `400`, an unknown style or extension returns `404` and a rasterizer failure returns `503` with `Retry-After: 30`. A mismatched personal image format is a successful blank image, as described below.
 
 ## Run locally
 
-Install PHP 8.2 or newer with PDO SQLite and OpenSSL, Composer and the [resvg command-line executable](https://github.com/linebender/resvg/releases). Use resvg 0.51.0 to match CI. Install it on your `PATH` or set `AVATAR_RESVG_BINARY` to its absolute path.
+Install PHP 8.2 or newer with DOM, GD with PNG and JPEG support, mbstring, OpenSSL, PDO SQLite and ZIP. Install Composer, Symfony CLI and the [resvg executable](https://github.com/linebender/resvg/releases). Use resvg 0.51.0 to match CI. Put it on the PHP worker's `PATH` or set `ANALEMMA_RESVG_BINARY` to its absolute path.
 
 ~~~sh
 composer install
 symfony serve --no-tls --port=8000
 ~~~
 
-Open `http://127.0.0.1:8000/`. The playground can choose a fresh seed for you and gives you a URL for that result. To exercise an encoded seed:
+Open the address printed by Symfony CLI. Copied image links automatically use that address. Try an arbitrary seed, an email and a fresh random JPEG.
 
 ~~~sh
-curl -G --data-urlencode 'seed=Moon base / 42' --data 'size=128' \
-  http://127.0.0.1:8000/avatar.png -o /tmp/comet-avatar.png
+curl -fsSG --data-urlencode 'seed=Moon base / 42' --data 'size=128' \
+  http://127.0.0.1:8000/comet/avatar.svg -o /tmp/avatar.svg
+curl -fsSG --data-urlencode 'seed=nova+test@example.org' \
+  http://127.0.0.1:8000/comet/avatar.png -o /tmp/avatar.png
+curl -fsS 'http://127.0.0.1:8000/comet/avatar.jpg?size=96' -o /tmp/avatar.jpg
 ~~~
 
-The command saves the downloaded response to your local temporary directory. The server uses pipes for image conversion and retains the output only in its expiring PNG cache.
+## First administrator
+
+1. Open `/login`. If `APP_SECRET` is missing, Analemma generates 32 random bytes, writes them as hexadecimal in `var/storage/settings.json` and reuses the value across requests. Read the value on the host as the application owner. Keep this file private.
+2. Sign in with your email address and `APP_SECRET` as the initial password. Choose the address your SSO provider verifies. Finish setup within ten minutes by choosing a different password. Only one administrator can be created. The secret stops working as a login once setup is complete.
+3. Open `/admin` to manage [styles](Styles.md) and settings. Configure OIDC, sign out and sign back in through the provider with the same verified email address to link the administrator. Retain the local password for provider outages.
+
+Complete setup before opening the site to users. Serve it over HTTPS. Keep the application secret and server-side configuration out of Git and screenshots.
+
+## Configuration
+
+Set options in `/admin` or provide them through the environment or `.env.local`. An explicitly supplied value takes priority, disables the field in the UI and is ignored on form submissions. Remove that override to use the saved value or the [application default](../src/Configuration/Settings.php). `APP_ENV` and `APP_DEBUG` are set by [the project environment](../.env) before Symfony boots. Leave a private field blank to keep it. Use its clear checkbox to remove an optional credential.
+
+| Variable | Default and use |
+| --- | --- |
+| `APP_ENV`, `APP_DEBUG` | Ship as `dev` and `0`. Use `prod` and `0` in production. |
+| `APP_SECRET` | Automatically generated unless supplied. Keep the same value between releases. |
+| `ANALEMMA_PUBLIC_URL` | Empty. Detect the current address for image links. Set an explicit [public address](#public-address) for mail. |
+| `ANALEMMA_REGISTRATION` | `1`. Set to `0` to disable local registration and pending signup confirmations. Existing local credentials, first setup and OIDC sign-in remain available. |
+| `MAILER_DSN`, `MAILER_FROM` | Empty by default. See [confirmation mail](#confirmation-mail). |
+| `OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `OIDC_REDIRECT_URI` | Supply all four to enable [SSO](#openid-connect). |
+| `OIDC_REQUIRE_VERIFIED_EMAIL` | `1`. Controls acceptance of provider assertions without proof of ownership. |
+| `ANALEMMA_UPDATE_CHANNEL`, `ANALEMMA_UPDATE_URL` | `dev` and `https://docs.aavion.dev/versions.json`. See [update checks](#check-for-updates). |
+| `ANALEMMA_RESVG_BINARY` | `resvg` on the process path, or an absolute path to the executable. |
+| `ANALEMMA_CACHE_DIR` | Symfony's application cache directory. An override must point to a writable private directory. |
+| `ANALEMMA_DB_PATH` | `var/storage/analemma.sqlite`. Use a persistent absolute path outside `public/`. |
+
+Changing the database path in the admin form creates a snapshot in a new `.sqlite` file and leaves the original intact. Pause other writes during this change. A path supplied in the environment directly selects that database, so copy it first when moving an existing installation. Use the same settings for PHP-FPM and console jobs.
+
+### Public address
+
+Leave `ANALEMMA_PUBLIC_URL` empty to use the current request's scheme, host, port and installation path for embedded images, account links and Authentik templates. Behind a reverse proxy, forward the external address correctly or set a fixed public URL. Use `/admin` or `.env.local` to set the full address, including any public directory.
+
+~~~dotenv
+ANALEMMA_PUBLIC_URL=https://portraits.example.org/people
+~~~
+
+With this setting, the Comet PNG URL starts with `https://portraits.example.org/people/comet/avatar.png`. The configured directory replaces the local mount path. Previews and downloads still load from the current site. Clear the setting to return to automatic links.
+
+Use HTTPS in production. For local mail tests on port 8000, use `http://127.0.0.1:8000`. Omit credentials, query strings and fragments. [OIDC callbacks](#openid-connect) have their own explicit redirect URI.
+
+## Accounts and pictures
+
+- Use `/register` to select a language and local password. Passwords must contain at least 10 characters and at most 72 bytes. Use `/profile` to change a password, email address or language, or to follow the browser language. An SSO-linked address can only be changed at the provider. A signed-in SSO user can add a local password.
+- In `/account` type a custom seed, leave the input to preview it or roll the dice. An empty field restores the email-derived seed. The style selector changes the preview and share URL. Comet also supports individual feature choices. Save to publish the changes.
+- A public alias replaces the email in the share URL. The email continues to work. Aliases are unique, trimmed, lowercased, at most 128 UTF-8 bytes and exclude `@` and ASCII control characters. Clear the field and save to release the alias.
+- Upload an SVG, PNG or JPEG up to 1 MiB and 1024 × 1024 pixels. Rectangular uploads are center-cropped. Use the [static SVG subset](Styles.md#export-static-svg) with literal colors. An uploaded picture overrides generation across published styles. SVG uploads support all output formats. PNG uploads require `.png` and JPEG uploads require `.jpg`. Other extensions return a blank SVG, transparent PNG or white JPEG at the requested size. Delete the upload to restore the saved generator settings.
+- A change to credentials or a new identity link invalidates old sessions. Sessions expire after one hour. Signing out ends the local session.
+
+## Confirmation mail
+
+An empty `MAILER_DSN` permits local registration and email changes without proof of mailbox ownership. Enable delivery before opening registration to untrusted users. When the transport is configured, the new account or address takes effect only after confirmation. A delivery failure leaves the existing state intact. The old email address continues working until the change is confirmed.
+
+Set `ANALEMMA_PUBLIC_URL` before enabling delivery. Confirmation links carry account tokens and use only this configured address. A missing or invalid address with an active mail transport blocks delivery and leaves the account unchanged.
+
+Use an SMTP or SMTPS DSN, for example `smtp://127.0.0.1:1025` for a local mail catcher. Set `MAILER_FROM` to a valid sender address. Otherwise Analemma uses `noreply@` followed by the public hostname. Symfony Mailer sends the message with localized HTML and plain text. A link expires after one hour. Opening it does not change account data. Submit the form to confirm and supply the chosen password for registrations. A successful resend replaces the earlier link for that operation.
+
+To customize the HTML, copy [mail-template.html.sample](../mail-template.html.sample) to `mail-template.html` at the project root. For a localized version, use `mail-template.de.html` or another installed locale. Both overrides are ignored by Git. The lookup order is the exact locale, then the unsuffixed file, then the built-in HTML with the translated message catalogue. The application never reads the sample at runtime.
+
+The placeholders `{{language}}`, `{{subject}}`, `{{message}}`, `{{email}}`, `{{url}}`, `{{action}}`, `{{expiry}}` and `{{ignore}}` are replaced with HTML-escaped values. Keep `{{url}}` in a link. The message describes registration, an address change or a provider link as appropriate. Templates are plain HTML with substitutions and cannot execute PHP or Twig.
 
 ## Check for updates
 
 The generator shows the numeric version from `composer.json` in the footer. The first visit checks for newer releases. Click the version to check again. The result appears above the footer. Expand the release notes or follow the optional HTTPS download link to review a release. Installation is manual.
 
-Use the environment or `.env.local` to change the defaults shipped in `.env`:
+Use the admin form, the environment or `.env.local` to change the defaults.
 
 ~~~dotenv
-AVATAR_UPDATE_CHANNEL=dev
-AVATAR_UPDATE_URL=https://docs.aavion.dev/versions.json
+ANALEMMA_UPDATE_CHANNEL=dev
+ANALEMMA_UPDATE_URL=https://docs.aavion.dev/versions.json
 ~~~
 
-For this build the server appends `?check=Avatars__v0.1.1-dev` to the URL. The query contains only the project name, installed version and channel. The PNG endpoint and standalone generator work independently of the feed.
+For example, version 0.2.0 on the dev channel appends `?check=Analemma__v0.2.0-dev` to the URL. The query contains only the project name, installed version and channel. The image endpoints and standalone generator work independently of the feed.
 
-- Set `AVATAR_UPDATE_CHANNEL=stable` or leave the value empty to query `Avatars__v0.1.1` and read the stable release. The channel is independent of `APP_ENV`.
-- Set `AVATAR_UPDATE_URL` to the new HTTPS endpoint without the `check` parameter when it is ready. An empty value disables checks. Use the same schema 1 format as Asterism. The feed must identify the project as `Avatars`.
+- Set `ANALEMMA_UPDATE_CHANNEL=stable` or leave the value empty to query the stable release (for example, `Analemma__v0.2.0`). The channel is independent of `APP_ENV`.
+- Set `ANALEMMA_UPDATE_URL` to the new HTTPS endpoint without the `check` parameter when it is ready. An empty value disables checks. Use the same schema 1 format as Asterism. The feed must identify the project as `Analemma`.
 - Automatic checks share a result for eight hours. Manual checks share a result for 30 seconds. On failure, the site keeps the last known release and retries automatically on the next visit after five minutes. An unknown project is a failed check.
 
 Keep `composer.json` in the deployment. Set its numeric `version` for each release, refresh the lock file with `composer update --lock --no-install --no-scripts` and run `composer validate --strict --no-check-version`.
 
 ## Add a language
 
-The website uses the browser's preferred supported language and falls back to English. Choosing a language in the header or visiting `/?lang=de` saves the choice in the `AVATAR_LANG` cookie for one year. The generator keeps the current seed and size when you switch languages. Public PNG URLs and cache keys are language independent.
+The website uses the browser's preferred supported language and falls back to English. Choosing a language in the header or visiting `/?lang=de` saves the choice in the `ANALEMMA_LANG` cookie for one year. The generator keeps the seed, size, format and style when you switch languages. While signed in, the switcher overrides your profile language for the current session. Saving a language in `/profile` applies it immediately and clears the session override. Public image URLs and cache keys are language independent.
 
 Copy the English catalogue using a two- or three-letter lowercase language code and an optional uppercase region, such as `fr` or `pt_BR`.
 
@@ -84,11 +152,11 @@ php bin/console lint:yaml translations
 php vendor/bin/phpunit tests/TranslationCatalogTest.php
 ~~~
 
-## Enable email-linked accounts
+## OpenID Connect
 
-Register a confidential OpenID Connect web client with your identity provider. The provider needs discovery, Authorization Code flow with S256 PKCE, ID tokens signed with RS256, ES256 or ES384, and the `openid email` scopes. By default, the email address must have `email_verified: true`. Avatars reads the address from the ID token or from the same subject's UserInfo response. Supported token endpoint authentication methods are `client_secret_basic` and `client_secret_post`.
+Register a confidential OpenID Connect web client with your identity provider. The provider needs discovery, Authorization Code flow with S256 PKCE, ID tokens signed with RS256, ES256 or ES384, and the `openid email` scopes. Analemma reads the address from the ID token or from the same subject's UserInfo response. Supported token endpoint authentication methods are `client_secret_basic` and `client_secret_post`.
 
-Register the exact production callback `https://avatars.orbitrary.app/login/callback`. For local SSO tests register a separate development client with `http://127.0.0.1:8000/login/callback` if your provider allows loopback HTTP. Keep the settings in environment variables or the ignored `.env.local` file.
+Register the exact public URL of `/login/callback`, including the installation path. For example, a root installation could use `https://portraits.example.org/login/callback`. For local SSO tests register a separate development client with `http://127.0.0.1:8000/login/callback` if your provider allows loopback HTTP. Set these values in the admin form or environment.
 
 | Variable | Value |
 | --- | --- |
@@ -96,57 +164,68 @@ Register the exact production callback `https://avatars.orbitrary.app/login/call
 | `OIDC_CLIENT_ID` | Registered client ID. |
 | `OIDC_CLIENT_SECRET` | Confidential client secret. |
 | `OIDC_REDIRECT_URI` | Registered callback. |
-| `OIDC_REQUIRE_VERIFIED_EMAIL` | Defaults to `1`. Set it to `0` to accept a valid email address asserted by the configured provider when `email_verified` is absent or false. |
+| `OIDC_REQUIRE_VERIFIED_EMAIL` | Defaults to `1`. Only use `0` when the provider controls the address assignments. |
 
-The issuer, client credentials and callback are required to enable sign-in. After sign-in, a user can preview, save and reset the appearance at `/account`. The same public email-linked URL follows saved selections. The service stores only catalogue selections indexed by a keyed digest in SQLite. Signing out ends the local session.
+A verified email assertion from the provider needs no second email. A returning identity is identified by issuer and subject. A verified address can link a new provider identity to a local account with the same address. An unverified local registration loses its old password and sessions on that link. The administrator retains the personal password set during setup and always needs a verified provider address for SSO.
+
+With mail configured, an unverified provider address requires a confirmation link before the first sign-in or address change. Confirm the link and return to the same SSO provider. Without mail, the default is to reject unverified assertions. Setting `OIDC_REQUIRE_VERIFIED_EMAIL=0` allows an unverified identity to create a separate account when no mailer is available. It cannot claim an existing local account by email alone.
+
+An authenticated SSO user can set a password directly in the profile. A signed-out visitor registering the address of a verified SSO-only account must instead confirm mailbox access and provide the new password. Without mail, use the signed-in profile for that operation.
+
+### Authentik avatar URL
+
+Copy a style's URL from **Administration → Avatar URLs for Authentik** to [Authentik's Avatars setting](https://docs.goauthentik.io/sys-mgmt/settings/#avatars). This works independently of OIDC. For Comet, use the following template.
+
+~~~text
+https://portraits.example.org/comet/avatar.png?email_hash=%(mail_hash)s
+~~~
+
+Authentik's [custom URL formatter](https://github.com/goauthentik/authentik/blob/main/authentik/lib/avatars.py) inserts the MD5 digest of the lowercase email address. Analemma uses it for public image lookup only. Authentication and account linking require separate credentials. Use the same extension as a personal bitmap upload, or an SVG upload for all formats. Authentik probes the URL with `HEAD`, so make sure the service is reachable from its server.
 
 ### Authentik
 
-Create a confidential [OAuth2/OIDC provider](https://docs.goauthentik.io/add-secure-apps/providers/oauth2/) and link it to an application such as `avatars`. Use the generated client ID and secret, enable the authorization code grant, and register `https://avatars.orbitrary.app/login/callback` as a strict redirect URI.
+Create a confidential [OAuth2/OIDC provider](https://docs.goauthentik.io/add-secure-apps/providers/oauth2/) and link it to an application such as `analemma`. Use the generated client ID and secret, enable the authorization code grant, and register the full `OIDC_REDIRECT_URI` as a strict redirect URI.
 
-- Use the per-application issuer mode. Copy the discovery document's `issuer` into `OIDC_ISSUER` exactly, including its trailing slash. For example, use `https://sso.example.invalid/application/o/avatars/` for the `avatars` app on that host. Its discovery URL ends in `/application/o/avatars/.well-known/openid-configuration`.
-- Select a signing key and leave the encryption key unset. Authentik uses RS256 for RSA keys, ES256 for EC P-256 and ES384 for EC P-384. To reuse a TLS certificate, select its [certificate and private key pair](https://docs.goauthentik.io/sys-mgmt/certificates/#import-certificate-with-private-key) in Authentik. Avatars retrieves the public signing key from JWKS. Authentik supports S256 PKCE and advertises both supported client authentication methods. Avatars selects HTTP Basic when available.
-- Assign the `openid` and `email` scopes. Starting with Authentik 2025.10, the default `email` mapping returns `email_verified: false`. Use Authentik's [verified-email mapping guide](https://docs.goauthentik.io/add-secure-apps/providers/oauth2/verify-email-address/) to replace it with a mapping that reflects verification of the user's current address. Avatars accepts the verified claims from the ID token or UserInfo, so Authentik's **Include claims in ID token** setting can be on or off.
+- Use the per-application issuer mode. Copy the discovery document's `issuer` into `OIDC_ISSUER` exactly, including its trailing slash. For example, use `https://sso.example.invalid/application/o/analemma/` for the `analemma` app on that host. Its discovery URL ends in `/application/o/analemma/.well-known/openid-configuration`.
+- Select a signing key and leave the encryption key unset. Authentik uses RS256 for RSA keys, ES256 for EC P-256 and ES384 for EC P-384. To reuse a TLS certificate, select its [certificate and private key pair](https://docs.goauthentik.io/sys-mgmt/certificates/#import-certificate-with-private-key) in Authentik. Analemma retrieves the public signing key from JWKS. Authentik supports S256 PKCE and advertises both supported client authentication methods. Analemma selects HTTP Basic when available.
+- Assign the `openid` and `email` scopes. Starting with Authentik 2025.10, the default `email` mapping returns `email_verified: false`. Use Authentik's [verified-email mapping guide](https://docs.goauthentik.io/add-secure-apps/providers/oauth2/verify-email-address/) to replace it with a mapping that reflects verification of the user's current address. Analemma accepts the verified claims from the ID token or UserInfo, so Authentik's **Include claims in ID token** setting can be on or off.
 
 For an existing account, the guide also describes adding a mandatory **Account Confirmation** email stage to a login flow after password and MFA validation. The flow sends the link to the address already on the account and records the confirmed address for the mapping.
 
-For a deployment where only administrators control which addresses Authentik assigns to the users of this application, you can temporarily set `OIDC_REQUIRE_VERIFIED_EMAIL=0` in the deployment environment or `.env.local`. This accepts an address when verification is absent or false. Avatars still validates the ID token and keeps the address tied to the same subject. Restrict application access to the intended accounts before using this setting because the asserted address controls which avatar an account can edit.
+## Deploy Analemma
 
-On staging, check sign-in, save a choice, fetch the public PNG after its cache lifetime, then reset the choice and sign out. With the default verification setting, also check that an unverified test account is refused.
+If you ran the Avatars preview, replace the `AVATAR_` prefix with `ANALEMMA_` in your environment and deployment configuration. Review the [defaults](#configuration), especially automatic URL detection and the new database path. The earlier `avatar-preferences.sqlite` file can be kept as a backup. Its anonymous selections are not imported into user accounts.
 
-## Deploy to avatars.orbitrary.app
-
-1. Install PHP 8.2 or newer with PDO SQLite and OpenSSL, Composer and resvg. Allow PHP to launch the local resvg process through `proc_open`.
-2. Set `APP_ENV=prod`, `APP_DEBUG=0` and a long random `APP_SECRET` in the deployment environment. Keep the same secret across releases. It is also used to address existing saved preferences and must be available when restoring a database backup.
-3. Use `public/` as the web document root. Serve existing static files there and route other requests to `public/index.php` through PHP-FPM or an equivalent PHP web server. The default `AVATAR_PUBLIC_URL` is `https://avatars.orbitrary.app`. Set it to the public origin for a different host.
-4. Configure HTTPS and pass the deployment variables to PHP-FPM and to the console. The application user needs write access to Symfony's `var/` directory and the SQLite directory. The default database path is `var/storage/avatar-preferences.sqlite`. Set `AVATAR_DB_PATH` to a persistent absolute file path outside the document root when using replaceable releases.
-5. Install the locked production dependencies, validate the container and rebuild the application cache under the deployment identity:
+1. Install the [runtime requirements](#run-locally) and allow PHP to launch resvg through `proc_open`. Set `APP_ENV=prod` and `APP_DEBUG=0`. Keep `composer.json`, `config/`, `assets/`, `templates/` and `translations/` in the deployment.
+2. Serve static files from `public/` only. Route other requests, including image URLs, to `public/index.php`. Preserve query parameters and cache headers. Configure HTTPS and allow multipart uploads up to the 4 MiB style limit. For example, use `upload_max_filesize=4M` and `post_max_size=6M` with a corresponding web server limit.
+3. Give the application owner write access to `var/` and the SQLite directory. Persist `var/storage/`, any custom database path and active mail templates across deployments. Back up these files together. Settings can contain SMTP and provider credentials. SQLite stores accounts, addresses, password hashes, selected options, uploaded pictures and styles.
+4. Install locked dependencies and rebuild the container under the deployment identity.
 
    ~~~sh
    composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
-   php bin/console lint:container --resolve-env-vars
    php bin/console cache:clear
+   php bin/console lint:container --resolve-env-vars
    ~~~
 
-6. Smoke-test the renderer with a fresh seed over HTTPS. The command should report a 145 × 145 PNG. Once OIDC is configured, sign in with a verified test account, save a choice, then fetch the public email-linked URL after its cache lifetime and reset the choice.
+5. Complete [administrator setup](#first-administrator). Configure the public URL and email transport before testing a real account. Set `ANALEMMA_PUBLIC_URL` in the shell to your public address and confirm that the following request returns a 145 × 145 PNG.
 
    ~~~sh
-   curl -fsS -G --data-urlencode "seed=deployment-check-$(date +%s)" \
-     --data 'size=145' https://avatars.orbitrary.app/avatar.png | file -
+   curl -fsSG --data-urlencode "seed=deployment-check-$(date +%s)" \
+     --data 'size=145' "${ANALEMMA_PUBLIC_URL%/}/comet/avatar.png" | file -
    ~~~
 
-Generated PNGs are disposable entries in `avatar.png_cache` with a 24-hour server-side lifetime. Set `AVATAR_CACHE_DIR` to a writable filesystem path if you want to put the cache on its own volume or give it a storage budget. Schedule `php bin/console cache:pool:prune` to remove expired files. Clear `avatar.png_cache` after replacing the rasterizer if pixel output changes.
-
-A single PHP-FPM pool can serve the site and the image API. Set the pool's worker limit to fit the host and use the web server or hosting platform to limit requests to `/avatar.png`. If you enable accounts, back up the SQLite preferences database and keep the deployment secret available for restores. Omit query strings from routine access logs, especially for the sign-in callback.
+The `analemma.image_cache` pool stores all three formats for 24 hours. Schedule `php bin/console cache:pool:prune` to remove expired entries. Clear the pool after a rasterizer change. Set a filesystem budget and limit requests to the image routes at the web server if needed. No generated avatar files need to be backed up.
 
 ## Run the checks
 
 ~~~sh
+composer validate --strict --no-check-version
+composer audit --locked
 composer check
 php bin/console lint:container --resolve-env-vars
 php bin/console lint:twig templates
 php bin/console lint:yaml config translations .github/workflows
-node --check public/assets/avatars.js
+node --check public/assets/analemma.js
 ~~~
 
-`composer check` runs the standalone renderer check, PHPUnit, PHPStan at level 8 and PHP_CodeSniffer with PSR-12. The PNG tests use resvg. OIDC tests use synthetic claims and a mocked provider. The [GitHub Checks workflow](../.github/workflows/checks.yml) runs the checks and audits the locked dependency tree on pushes and pull requests using PHP 8.2, 8.5 and 8.6. It can also be started manually once the workflow is on the default branch.
+`composer check` runs the standalone renderer check, PHPUnit, PHPStan at level 8 and PHP_CodeSniffer with PSR-12. Raster tests use resvg and GD. Account tests use in-memory SQLite and a test transport that sends no external mail. OIDC tests use synthetic claims and a mocked provider. The [GitHub Checks workflow](../.github/workflows/checks.yml) runs the checks and audits the locked dependency tree on pushes and pull requests using PHP 8.2, 8.5 and 8.6. It can also be started manually once the workflow is on the default branch.

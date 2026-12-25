@@ -1,19 +1,25 @@
-{% set avatar_version = avatar_build.number %}
+{% set analemma_version = analemma_build.number %}
 {% set asset_base = app.request.basePath ~ '/assets' %}
+{% set current_user = analemma_session.current %}
+{% set signed_in = current_user is not null %}
 {% set route = app.request.attributes.get('_route') %}
 <!doctype html>
 <html lang="{{ app.request.locale|replace({'_': '-'}) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fffefa" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0a1426" media="(prefers-color-scheme: dark)">
     <meta name="description" content="{{ 'site.description'|trans }}">
     <title>{% block title %}{{ 'site.title'|trans }}{% endblock %}</title>
-    <link rel="icon" href="{{ asset_base }}/brandkit/mark-small-light.svg" type="image/svg+xml">
-    <link rel="icon" href="{{ asset_base }}/brandkit/mark-small-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="{{ asset_base }}/mark.png" type="image/png" sizes="160x160">
+    <link rel="icon" href="{{ asset_base }}/mark-dark.png" type="image/png" sizes="160x160" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="{{ asset_base }}/favicon.svg" type="image/svg+xml" sizes="any">
     <link rel="stylesheet" href="{{ asset_base }}/brandkit/fonts.css">
     <link rel="stylesheet" href="{{ asset_base }}/site.css">
-    <link rel="stylesheet" href="{{ asset_base }}/avatars.css">
-    <script type="module" src="{{ asset_base }}/avatars.js"></script>
+    <link rel="stylesheet" href="{{ asset_base }}/analemma.css">
+    <script type="module" src="{{ asset_base }}/analemma.js"></script>
 </head>
 <body>
     <a class="skip-link" href="#content">{{ 'site.skip'|trans }}</a>
@@ -21,25 +27,40 @@
         <div class="shell header-layout">
             <a class="brand" href="{{ path('home') }}">
                 <picture>
-                    <source srcset="{{ asset_base }}/brandkit/mark-small-dark.svg" media="(max-width: 39rem) and (prefers-color-scheme: dark)">
-                    <source srcset="{{ asset_base }}/brandkit/mark-small-light.svg" media="(max-width: 39rem)">
-                    <source srcset="{{ asset_base }}/brandkit/wordmark-dark.svg" media="(prefers-color-scheme: dark)">
-                    <img src="{{ asset_base }}/brandkit/wordmark-light.svg" alt="Orbitrary" width="146" height="19">
+                    <source media="screen and (prefers-color-scheme: dark)" srcset="{{ asset_base }}/analemma-dark.svg">
+                    <img src="{{ asset_base }}/analemma-light.svg" alt="Analemma" width="581" height="66">
                 </picture>
-                <span>Avatars</span>
             </a>
             <nav class="site-nav" aria-label="{{ 'site.navigation'|trans }}">
-                <a href="{{ route == 'home' ? '#integration' : path('home') ~ '#integration' }}">{{ 'site.api'|trans }}</a>
-                {% if signed_in|default(false) %}
-                    <a class="button button--outline" href="{{ path('account_editor') }}">{{ 'account.avatar'|trans }}</a>
-                {% elseif sso_enabled|default(false) %}
-                    <a class="button button--outline" href="{{ path('account_login') }}">{{ 'login.sign_in'|trans }}</a>
-                {% endif %}
-                <details class="language-switch">
+                {% set links %}
+                    <a href="{{ route == 'home' ? '#integration' : path('home') ~ '#integration' }}">{{ 'site.api'|trans }}</a>
+                    {% if signed_in %}
+                        <a class="button button--outline" href="{{ path('account_editor') }}">{{ 'account.avatar'|trans }}</a>
+                        <a href="{{ path('profile') }}">{{ 'profile.title'|trans }}</a>
+                        {% if current_user.admin %}
+                            <a href="{{ path('admin') }}">{{ 'admin.title'|trans }}</a>
+                        {% endif %}
+                    {% else %}
+                        <a class="button button--outline" href="{{ path('account_login') }}">{{ 'login.sign_in'|trans }}</a>
+                    {% endif %}
+                {% endset %}
+                <div class="page-links">{{ links }}</div>
+                <details class="language-switch menu-switch" name="site-menu">
+                    <summary>{{ 'site.menu'|trans }}</summary>
+                    <div>{{ links }}</div>
+                </details>
+                <details class="language-switch" name="site-menu">
                     <summary><span class="sr-only">{{ 'language.label'|trans }} </span>{{ app.request.locale|replace({'_': '-'})|upper }}</summary>
                     <div>
-                        {% set target = route in ['account_editor', 'account_save'] ? 'account_editor' : 'home' %}
-                        {% set params = route == 'home' ? {seed: seed, size: size} : {} %}
+                        {% set target = route in ['account_login', 'profile', 'register', 'admin', 'admin_setup', 'admin_assets'] ? route : 'home' %}
+                        {% if route in ['account_editor', 'account_save', 'account_picture'] %}{% set target = 'account_editor' %}{% endif %}
+                        {% if route in ['admin_styles', 'admin_settings'] %}{% set target = 'admin' %}{% endif %}
+                        {% set params = route == 'home' ? {seed: seed, size: size, style: style, format: format} : {} %}
+                        {% if target in ['account_editor', 'admin_assets'] %}{% set params = {style: style} %}{% endif %}
+                        {% if route == 'confirm_email' and mode == 'confirm' %}
+                            {% set target = 'confirm_email' %}
+                            {% set params = {token: app.request.query.getString('token')} %}
+                        {% endif %}
                         {% for locale in app.enabled_locales %}
                             {% set tag = locale|replace({'_': '-'}) %}
                             <a data-language="{{ locale }}" lang="{{ tag }}" hreflang="{{ tag }}"
@@ -51,6 +72,7 @@
         </div>
     </header>
     <main id="content">
+        {% set flashes = app.request.hasPreviousSession ? app.flashes : {} %}
         {% if flashes|default({}) is not empty %}
             <div class="shell notices">
                 {% for type, messages in flashes %}
@@ -73,10 +95,10 @@
                     <img src="{{ asset_base }}/brandkit/wordmark-light.svg" alt="Orbitrary" width="481" height="62">
                 </picture>
             </a>
-            <a href="https://github.com/orbitrary/avatars">{{ 'site.source'|trans }}</a>
-            {% set version = 'Avatars v' ~ avatar_version %}
+            <a href="https://github.com/orbitrary/analemma">{{ 'site.source'|trans }}</a>
+            {% set version = 'Analemma v' ~ analemma_version %}
             {% if updates|default(null) %}
-                <form method="post" action="{{ path('home', {seed: seed, size: size, _fragment: 'updates'}) }}" data-update-form>
+                <form method="post" action="{{ path('home', {seed: seed, size: size, style: style, format: format, _fragment: 'updates'}) }}" data-update-form>
                     <button class="footer-version" type="submit" name="check" value="updates"
                         title="{{ 'updates.hint'|trans }}" aria-label="{{ version }} ({{ 'updates.check'|trans }})">{{ version }}</button>
                 </form>

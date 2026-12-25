@@ -1,6 +1,6 @@
 ---
 name: Question, bug or suggestion
-about: Ask about Avatars, report a problem or suggest an improvement.
+about: Ask about Analemma, report a problem or suggest an improvement.
 ---
 
 <!-- For security or privacy concerns, follow SECURITY.md and keep the details private. -->

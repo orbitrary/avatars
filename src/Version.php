@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Orbitrary\Comet;
+namespace Orbitrary\Analemma;
 
 /** Read the shipped build directly, even if vendor metadata belongs to an earlier checkout. */
 final readonly class Version

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Orbitrary\Comet\Tests\Web;
+namespace Orbitrary\Analemma\Tests\Web;
 
-use Orbitrary\Comet\Update\UpdateFeed;
-use Orbitrary\Comet\Version;
+use Orbitrary\Analemma\Update\UpdateFeed;
+use Orbitrary\Analemma\Version;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use Symfony\Component\HttpClient\MockHttpClient;
@@ -19,7 +19,7 @@ final class VersionTest extends WebTestCase
         $version = (new Version())->number;
         self::assertMatchesRegularExpression('/^\d+\.\d+\.\d+$/D', $version);
         $client->request('GET', '/');
-        self::assertSelectorTextSame('footer .footer-version', 'Avatars v' . $version);
+        self::assertSelectorTextSame('footer .footer-version', 'Analemma v' . $version);
         self::assertSelectorNotExists('[data-update-form]');
     }
 
@@ -36,7 +36,7 @@ final class VersionTest extends WebTestCase
         ];
         $empty = new JsonMockResponse(['schema' => 1, 'projects' => (object) []]);
         $update = new JsonMockResponse(['schema' => 1, 'projects' => ['a' => [
-            'project' => 'Avatars',
+            'project' => 'Analemma',
             'active' => true,
             'latest' => ['dev' => $release],
         ]]]);
@@ -49,7 +49,7 @@ final class VersionTest extends WebTestCase
         ));
 
         $page = $client->request('GET', '/?lang=de&seed=Mond%20%26%20Stern&size=147');
-        self::assertSelectorTextSame('button.footer-version', 'Avatars v' . $version);
+        self::assertSelectorTextSame('button.footer-version', 'Analemma v' . $version);
         self::assertSelectorNotExists('#updates');
         self::assertSame(1, $http->getRequestsCount());
 
@@ -57,7 +57,7 @@ final class VersionTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertInputValueSame('seed', 'Mond & Stern');
         self::assertInputValueSame('size', '147');
-        self::assertSelectorTextContains('#update-title', "Avatars v$newer ist verfügbar");
+        self::assertSelectorTextContains('#update-title', "Analemma v$newer ist verfügbar");
         self::assertSelectorTextContains('.update-feedback', 'UTC');
         self::assertSelectorTextSame('.release-notes', $release['changelog']);
         self::assertSelectorNotExists('.release-notes img');

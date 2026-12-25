@@ -21,7 +21,7 @@
     --gutter: clamp(1rem, 3.8vw, 2.5rem);
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
     :root {
         color-scheme: dark;
         --ink: #fff9ef;
@@ -78,16 +78,18 @@ button, input, select { font: inherit; }
     gap: .75rem;
     min-height: 4.5rem;
 }
-.brand, .site-nav {
+.header-layout { flex-wrap: wrap; padding-block: .6rem; }
+.brand, .footer-brand { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.brand img { width: clamp(9.5rem, 27vw, 14.5rem); height: auto; }
+.site-nav {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: clamp(.55rem, 2.4vw, 1.3rem);
+    font-size: .94rem;
+    font-weight: 800;
     white-space: nowrap;
 }
-.brand { color: var(--ink); font: 700 1.12rem/1 var(--display); text-decoration: none; }
-.brand span { padding-inline-start: clamp(.55rem, 2.4vw, 1.3rem); border-inline-start: 1px solid var(--border); }
-.header-layout { flex-wrap: wrap; padding-block: .6rem; }
-.site-nav { flex-wrap: wrap; font-size: .94rem; font-weight: 800; }
 .site-nav a { color: var(--ink); }
 .language-switch { position: relative; }
 .language-switch summary { padding-block: .65rem; cursor: pointer; }
@@ -106,7 +108,6 @@ button, input, select { font: inherit; }
 .language-switch a:hover { text-decoration: underline; }
 .site-footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .92rem; }
 .footer-layout { flex-wrap: wrap; padding-block: .6rem; }
-.footer-brand { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .footer-brand img { width: 7.5rem; height: auto; }
 .footer-version { font: 400 .85em/1.5 var(--mono); white-space: nowrap; }
 .footer-layout button {
@@ -154,9 +155,6 @@ button, input, select { font: inherit; }
 .button--primary:hover { background: var(--primary-hover); }
 .button--outline { background: var(--paper); border-color: var(--control); }
 .button--outline:hover { background: var(--surface); }
-.button--quiet { border-color: #738197; color: #fff9ef; background: transparent; }
-.button--quiet:hover { background: #34455f; }
-.button--quiet:focus-visible { outline-color: #9bcbff; }
 .field { display: grid; align-content: start; min-width: 0; gap: .3rem; }
 .field :is(input, select) {
     width: 100%;
@@ -186,7 +184,6 @@ ul.notice { padding-inline-start: 2rem; }
 .message-page .notice { max-width: 34rem; margin-block: 1.5rem; }
 
 @media (max-width: 39rem) {
-    .brand img { width: 24px; height: 24px; }
     .header-layout { min-height: 4rem; }
     .site-nav .button { padding-inline: .62rem; }
 }
@@ -195,4 +192,10 @@ ul.notice { padding-inline-start: 2rem; }
     .site-nav { flex-grow: 1; justify-content: space-between; }
     .footer-layout { gap: 0 .75rem; }
     .footer-layout > :last-child { margin-inline-start: auto; }
+}
+
+/* Print can retain the screen's dark-mode picture sources on white paper. */
+@media print {
+    .brand img { content: url(analemma-light.svg); }
+    .footer-brand img { content: url(brandkit/wordmark-light.svg); }
 }

@@ -5,3 +5,7 @@ web:
 account:
     resource: ../src/Account/
     type: attribute
+
+admin:
+    resource: ../src/Admin/
+    type: attribute

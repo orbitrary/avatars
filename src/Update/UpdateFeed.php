@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Orbitrary\Comet\Update;
+namespace Orbitrary\Analemma\Update;
 
-use Orbitrary\Comet\Version;
+use Orbitrary\Analemma\Configuration\EndpointUrl;
+use Orbitrary\Analemma\Version;
 use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
@@ -30,7 +31,7 @@ final readonly class UpdateFeed
 
     public function enabled(): bool
     {
-        return $this->build !== null && UpdateCheck::validUrl($this->url);
+        return $this->build !== null && EndpointUrl::https($this->url);
     }
 
     /** A manual click bypasses an automatic check, but shares a recent manual result. */
@@ -41,7 +42,7 @@ final readonly class UpdateFeed
             return new UpdateResult(null);
         }
 
-        $key = 'avatars.updates.' . hash('sha256', $this->url . "\0" . $build->parameter());
+        $key = 'analemma.updates.' . hash('sha256', $this->url . "\0" . $build->parameter());
         try {
             $refresh = function (ItemInterface $item, bool &$save) use ($build, $manual): UpdateResult {
                 $previous = $item->get();

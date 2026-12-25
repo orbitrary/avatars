@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Orbitrary\Comet\Web;
+namespace Orbitrary\Analemma\Web;
 
 use InvalidArgumentException;
-use Orbitrary\Comet\Account\AvatarPreferences;
-use Orbitrary\Comet\AvatarCatalog;
+use Orbitrary\Analemma\Account\Portraits;
+use Orbitrary\Analemma\Style\Styles;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\AsController;
@@ -18,42 +18,80 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 final readonly class AvatarController
 {
     public function __construct(
-        private AvatarPreferences $preferences,
-        private PngRenderer $renderer,
-        private CacheInterface $pngCache,
+        private Portraits $portraits,
+        private Styles $styles,
+        private ImageRenderer $renderer,
+        private CacheInterface $imageCache,
         private TranslatorInterface $translator,
     ) {
     }
 
-    #[Route('/avatar.png', name: 'avatar_png', methods: ['GET', 'HEAD'], stateless: true)]
-    public function __invoke(Request $request): Response
+    #[Route(
+        '/{style}/avatar.{format}',
+        name: 'analemma_image',
+        requirements: ['style' => Styles::NAME, 'format' => 'svg|png|jpg'],
+        methods: ['GET', 'HEAD'],
+        stateless: true,
+    )]
+    #[Route(
+        '/avatar.{format}',
+        name: 'analemma_default',
+        defaults: ['style' => 'comet'],
+        requirements: ['format' => 'svg|png|jpg'],
+        methods: ['GET', 'HEAD'],
+        stateless: true,
+    )]
+    public function __invoke(Request $request, string $style, string $format): Response
     {
         try {
             $image = AvatarQuery::forImage($request->query->all());
+            $source = $this->source($style, $image);
         } catch (InvalidArgumentException $exception) {
-            return new Response($this->translator->trans($exception->getMessage()) . "\n", Response::HTTP_BAD_REQUEST, [
+            $reason = $exception->getMessage();
+
+            $status = $reason === 'error.style_missing' ? 404 : 400;
+
+            return new Response($this->translator->trans($reason) . "\n", $status, [
                 'Content-Type' => 'text/plain; charset=UTF-8',
                 'Cache-Control' => 'no-store',
             ]);
         }
 
-        $choices = $image->emailHash === null ? [] : $this->preferences->find($image->emailHash);
-        $svg = AvatarCatalog::svg($image->seed, $choices);
-        $key = hash('sha256', "resvg-v1\0" . $image->size . "\0" . $svg);
-        $response = new Response('', Response::HTTP_OK, [
-            'Content-Type' => 'image/png',
+        $response = new Response('', 200, [
+            'Content-Type' => ImageSource::TYPES[$format],
             'Access-Control-Allow-Origin' => '*',
             'Cross-Origin-Resource-Policy' => 'cross-origin',
         ]);
-        $response->setPublic()->setMaxAge($image->emailHash === null ? 86400 : 60);
-        $response->headers->addCacheControlDirective('must-revalidate');
-        $response->setEtag($key, weak: true);
+        $render = fn (): string => $this->renderer->render($source, $format, $image->size);
+        if ($image->random) {
+            $response->headers->set('Cache-Control', 'no-store');
 
+            return $request->isMethod('HEAD') ? $response : $response->setContent($render());
+        }
+
+        // Any string may become an account alias between requests. Revalidate against the current content.
+        $key = $source->key($format, $image->size);
+        $response->setPublic()->setMaxAge(0)->setEtag($key, weak: true);
+        $response->headers->addCacheControlDirective('must-revalidate');
         if (!$response->isNotModified($request) && !$request->isMethod('HEAD')) {
-            $png = $this->pngCache->get($key, fn (): string => $this->renderer->render($svg, $image->size));
-            $response->setContent($png);
+            $response->setContent($this->imageCache->get($key, $render));
         }
 
         return $response;
+    }
+
+    private function source(string $style, AvatarQuery $image): ImageSource
+    {
+        $user = $this->portraits->resolve($image);
+        if ($user !== null && ($upload = $this->portraits->uploaded($user)) !== null) {
+            if (!in_array($style, $this->styles->names(), true)) {
+                throw new InvalidArgumentException('error.style_missing');
+            }
+
+            return $upload;
+        }
+        $seed = $user?->generatedSeed($user->seed) ?? $image->seed;
+
+        return new ImageSource('svg', $this->styles->draw($style, $seed, $user->choices ?? []));
     }
 }

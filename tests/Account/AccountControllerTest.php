@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Orbitrary\Comet\Tests\Account;
+namespace Orbitrary\Analemma\Tests\Account;
 
-use Orbitrary\Comet\Account\EmailAvatar;
-use Orbitrary\Comet\Account\OidcProvider;
+use Orbitrary\Analemma\Account\EmailAvatar;
+use Orbitrary\Analemma\Account\OidcProvider;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
@@ -90,7 +90,7 @@ final class AccountControllerTest extends WebTestCase
         $client->disableReboot();
         self::getContainer()->set(OidcProvider::class, $fixture->provider());
         $client->request('GET', '/?lang=' . $locale);
-        $client->request('GET', '/login');
+        $client->request('GET', '/login/sso');
         self::assertResponseStatusCodeSame(302);
         $location = $client->getResponse()->headers->get('Location');
         self::assertIsString($location);

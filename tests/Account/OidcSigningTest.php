@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Orbitrary\Comet\Tests\Account;
+namespace Orbitrary\Analemma\Tests\Account;
 
 use Firebase\JWT\JWT;
 use OpenSSLAsymmetricKey;
 use OpenSSLCertificate;
 use OpenSSLCertificateSigningRequest;
-use Orbitrary\Comet\Account\LoginAttempt;
-use Orbitrary\Comet\Account\OidcException;
-use Orbitrary\Comet\Account\OidcIdentity;
+use Orbitrary\Analemma\Account\LoginAttempt;
+use Orbitrary\Analemma\Account\OidcException;
+use Orbitrary\Analemma\Account\OidcIdentity;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

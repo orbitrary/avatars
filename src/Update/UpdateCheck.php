@@ -2,12 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Orbitrary\Comet\Update;
+namespace Orbitrary\Analemma\Update;
+
+use Orbitrary\Analemma\Configuration\EndpointUrl;
 
 /** Match a Flex response to the installed build and the requested release channel. */
 final readonly class UpdateCheck
 {
-    private const PROJECT = 'Avatars';
+    private const PROJECT = 'Analemma';
     private const STABLE = 'stable';
     private const VERSION = '/\A(?:0|[1-9][0-9]{0,8})(?:\.(?:0|[1-9][0-9]{0,8})){2}\z/';
 
@@ -67,7 +69,7 @@ final readonly class UpdateCheck
             1 !== count($entries) || self::PROJECT !== ($project->project ?? null)
             || !is_bool($project->active ?? null)
         ) {
-            throw new \UnexpectedValueException('Invalid Avatars project.');
+            throw new \UnexpectedValueException('Invalid Analemma project.');
         }
 
         return $project->active ? $this->notice($project) : null;
@@ -95,16 +97,8 @@ final readonly class UpdateCheck
         }
 
         $url = $release->download ?? $project->download ?? null;
-        $download = is_string($url) && self::validUrl($url) ? $url : null;
+        $download = is_string($url) && EndpointUrl::https($url) ? $url : null;
 
         return new UpdateNotice($version, trim($notes), $download);
-    }
-
-    /** Accept HTTPS feed and download links without embedded credentials or fragments. */
-    public static function validUrl(string $url): bool
-    {
-        return strlen($url) <= 2048 && str_starts_with($url, 'https://') && filter_var($url, FILTER_VALIDATE_URL)
-            && null === parse_url($url, PHP_URL_USER) && 0 !== parse_url($url, PHP_URL_PORT)
-            && !strpbrk($url, "\\#<>\"") && !preg_match('/%(?![0-9a-f]{2})/i', $url);
     }
 }

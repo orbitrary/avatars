@@ -2,6 +2,27 @@
 
 ## [Unreleased]
 
+### v0.2.0
+
+#### Added
+
+- Style-specific SVG, PNG and JPEG URLs with direct email seeds, public aliases and fresh random portraits for empty seeds.
+- Copyable Authentik URL templates for each style. The image API accepts Authentik's MD5 email digest and existing SHA-256 digests via `email_hash`.
+- A protected Comet catalogue, a downloadable starter character and administration for validated SVG layers and ZIP archives.
+- Local accounts, verified OIDC linking, password and email changes, language preferences and localized confirmation messages with optional HTML overrides. Administrators can disable local registration independently of sign-in.
+- A seed editor with live previews and support for uploading or removing a personal avatar.
+- First-run administrator setup, automatic secret generation and an administration page with environment overrides.
+- Analemma wordmarks, an adaptive favicon and light and dark README banners. The generator, sign-in and registration pages share a lake panorama that adapts to desktop and mobile screens.
+
+#### Changed
+
+- Show the image URL in a read-only field with an inline copy button below the avatar. Copy and download actions use the latest seed while the preview loads. Expand **Show HTML** under **How it works** to copy the image tag.
+- Rename the project, Composer package, CLI, application namespace and release feed identifier to Analemma. Use `ANALEMMA_*` settings and `var/storage/analemma.sqlite`. The public image endpoints still use `avatar.svg`, `avatar.png` and `avatar.jpg`.
+- Detect the current address for image links and allow a fixed public base URL for other hosts and subdirectories. Require that address for confirmation mail.
+- Default to 512 × 512 pixels and accept sizes from 1 to 1024 pixels. Revalidate stable URLs against current artwork and skip caches for random requests.
+- Store account data, uploads and published styles in SQLite. Keep generated images in the expiring cache. The new accounts start without the anonymous preferences from the previous preview.
+- Require DOM, GD, mbstring, ZIP and Symfony Mailer for the web service.
+
 ### v0.1.1
 
 #### Added

@@ -1,0 +1,11 @@
+<div class="field">
+    <label for="language">{{ 'profile.language'|trans }}</label>
+    <select name="language" id="language">
+        {% if browser|default(false) %}
+            <option value=""{% if selected == '' %} selected{% endif %}>{{ 'profile.browser'|trans }}</option>
+        {% endif %}
+        {% for locale in app.enabled_locales %}
+            <option value="{{ locale }}"{% if selected == locale %} selected{% endif %}>{{ 'language.name'|trans({}, 'messages', locale) }}</option>
+        {% endfor %}
+    </select>
+</div>

@@ -3,12 +3,13 @@ language:
     label: Change language
 
 site:
-    title: Avatars · Orbitrary
-    description: Create a reproducible Comet avatar from a name or ID, then download it or embed it as a PNG.
+    title: Analemma · Orbitrary
+    description: "Create an avatar from an email address or any text. Download or embed it as SVG, PNG or JPEG."
     skip: Skip to content
     navigation: Main navigation
     api: Image API
     source: Source code
+    menu: "Menu"
 
 updates:
     hint: Click to check for updates
@@ -17,80 +18,78 @@ updates:
     checked: Checked for updates at %time% UTC.
     failed: Update check unavailable. Try again later.
     stale: Update check unavailable. Showing the last known release.
-    available: Avatars v%version% is available
+    available: Analemma v%version% is available
     installed: You’re running v%version%.
     download: Download
     changes: What’s new?
     empty: No release notes provided.
 
 generator:
-    headline: Same ID,
-    accent: same cat.
-    introduction: Turn a name or ID into a Comet portrait. Download the PNG or use its link wherever you need a profile picture.
-    seed: Avatar seed
+    headline: "Same seed,"
+    accent: "same face."
+    introduction: "Enter an email address or any text and pick a style."
+    seed: "Email address or seed"
     size: Size (px)
-    hint: Use a public handle or ID. Spaces and letter case matter.
-    seed_error: Use a seed no longer than 256 UTF-8 bytes.
+    hint: "Leave the seed blank for a new avatar on each request."
+    seed_error: "Use at most 4096 UTF-8 bytes."
     generate: Generate avatar
     random: Random seed
     examples: Try a seed
-    download: Download PNG
+    download: "Download"
+    style: "Style"
+    format: "Format"
 
 preview:
     title: Avatar preview
-    generated_alt: Generated Comet avatar
-    account_alt: Preview of your Comet avatar
-    dimensions: '%size% × %size% PNG'
+    generated_alt: "Generated avatar"
+    account_alt: "Preview of your avatar"
+    dimensions: "%size% × %size% %format%"
     failed: The avatar could not be rendered. Please try again.
     updated: Avatar preview updated.
 
 explainer:
     title: How it works
-    seed_title: Choose a stable seed
-    seed_text: A seed is a piece of text. Use a public username or a stable ID to get the same Comet portrait each time.
-    png_title: Use the PNG anywhere
-    png_text: Anyone can generate and embed a portrait without an account. Images are rendered on demand and held in a temporary cache.
-    personal_title: Make it personal
-    personal_text: Choose the portrait linked to your email address.
+    image_text: "The image link works without an account. Generated images are cached temporarily."
+    personal_text: "Your seed is visible in the link. With an account, you can choose an alias or upload your own picture."
     edit: Edit your avatar
-    disabled: Email avatar editing is available on installations with single sign-on enabled.
 
 integration:
-    title: Embed a PNG
-    introduction: Use the PNG URL wherever a profile accepts an image link, or copy the HTML for a web page. Sizes range from 32 to 768 pixels.
-    email: For a profile linked to an email address, trim and lowercase the address, then use its lowercase SHA-256 digest as %hash% in place of %seed%.
-    url: PNG URL
-    html: HTML
-    alt: Comet avatar
+    url: Image URL
+    html: Show HTML
+    alt: "Avatar"
 
 copy:
+    link: Copy link
     url: Copy URL
     html: Copy HTML
-    url_done: URL copied
     html_done: HTML copied
     link_done: Link copied
     fallback: Text selected. Copy it using your browser.
 
 login:
-    title: Sign in · Orbitrary Avatars
+    title: Sign in · Analemma
     sign_in: Sign in
     retry: Try signing in again
-    back: Back to Avatars
+    back: Back to Analemma
 
 account:
-    title: Your avatar · Orbitrary
+    title: Your avatar · Analemma
     avatar: Your avatar
-    introduction: Choose how Comet appears wherever your email’s avatar URL is used.
+    introduction: "Choose your seed, public link and style."
     sign_out: Sign out
     saved: Your avatar has been saved.
     reset_done: Your avatar has been reset to its generated design.
-    appearance: Appearance
+    appearance: "Comet details"
     automatic: Automatic
-    hint: Save to apply these choices to your public avatar URL.
     save: Save avatar
     reset: Reset to generated avatar
     url: Your avatar URL
-    share: Use this link in an image tag or wherever a site accepts an image URL. It follows changes you save here.
+    share: "This link follows your saved changes. The style is part of the URL."
+    seed: "Custom seed"
+    roll: "Roll dice"
+    seed_hint: "Leave blank to use your email address."
+    alias: "Public alias"
+    alias_hint: "Use a unique word instead of your email address in the URL. Clear it to release the alias."
 
 catalog:
     face:
@@ -181,9 +180,9 @@ catalog:
 
 error:
     identifier: Use exactly one of seed and email_hash.
-    email_hash: Use a lowercase SHA-256 email hash with 64 hexadecimal characters.
-    seed: Use a nonempty seed of up to 256 UTF-8 bytes without control characters.
-    size: Use a whole-number size from 32 to 768 pixels.
+    email_hash: "Use a lowercase hexadecimal MD5 or SHA-256 email digest (32 or 64 characters)."
+    seed: "Use up to 4096 UTF-8 bytes without control characters."
+    size: "Use a whole-number size from 1 to 1024 pixels."
     choice: Choose an available option for each feature.
     forbidden: A signed-in session and a valid request are required.
     login_unavailable: Sign-in is temporarily unavailable. Please try again later.
@@ -192,3 +191,138 @@ error:
     login_invalid: The provider did not return valid sign-in details. Please try again.
     login_failed: Sign-in could not be completed. Check your account settings and try again.
     login_disabled: Account sign-in is currently unavailable.
+    email: "Enter a valid email address."
+    email_taken: "This address is already in use or the account has changed. Please sign in again."
+    alias: "Choose an alias without @ or control characters, up to 128 UTF-8 bytes."
+    alias_taken: "This alias is taken. Choose a different one."
+    sso_email: "Change this email address through your identity provider."
+    password: "Choose a separate password with at least 10 characters and up to 72 UTF-8 bytes."
+    repeat: "The passwords do not match."
+    credentials: "Check your email address and password."
+    language: "Choose an available language."
+    expired: "This confirmation link has expired or was already used."
+    mail_failed: "Unable to send the confirmation. Please try again later."
+    throttle: "Too many attempts. Try again in ten minutes."
+    picture_size: "Choose a picture up to 1024 × 1024 pixels and 1 MB."
+    picture_type: "Use a valid SVG, PNG or JPEG with a matching extension."
+    config: "Check your settings, including URLs and storage paths. No changes were saved."
+    svg: "Use static SVG shapes with a viewBox. Avoid scripts, stylesheets and external resources. Style layers must be square."
+    zip: "Upload a valid unencrypted ZIP file with regular SVG files."
+    zip_size: "Check duplicate names and limits of 256 files, 256 KB each and 8 MB total after decompression."
+    zip_path: "Use only backgrounds/, bodies/, faces/ and props/ at the archive root. Name SVGs with letters, numbers, hyphens and underscores."
+    minimum_backgrounds: "A style needs at least 10 backgrounds."
+    minimum_bodies: "A style needs at least one body."
+    minimum_faces: "A style needs at least 10 faces."
+    minimum_props: "A style needs at least 10 props."
+    style_name: "Choose a valid style name. Comet is read only."
+    style_conflict: "That style name is taken or the original style no longer exists."
+    style_missing: "This style does not exist."
+    mail_base: "Set ANALEMMA_PUBLIC_URL before enabling email delivery. Enter the full HTTPS address of this installation."
+
+picture:
+    title: "Upload your own image"
+    hint: "SVG, PNG or JPG up to 1024 × 1024 pixels and 1 MB. An SVG works in all three formats. A PNG or JPG appears only at its matching extension. Other formats return a blank image."
+    active: "Your %format% upload overrides the generator in every style. Remove it to use the generator again."
+    upload: "Upload"
+    uploaded: "Your picture is now live."
+    remove: "Remove picture"
+    removed: "The generator is active again."
+
+auth:
+    login: "Sign in"
+    login_submit: "Sign in"
+    sso: "Sign in with SSO"
+    register: "Create an account"
+    register_submit: "Create account"
+    email: "Email address"
+    password: "Password"
+    new_password: "New password"
+    repeat: "Repeat password"
+    password_hint: "Use at least 10 characters and at most 72 UTF-8 bytes."
+    first: "First administrator? Use your email address and the installation’s APP_SECRET once."
+    setup: "Set your admin password"
+    setup_hint: "Choose a separate password for %email%. Keep it for signing in if SSO is unavailable."
+    setup_submit: "Finish setup"
+    sent: "Check your inbox"
+    sent_hint: "Open the confirmation link in your email within one hour."
+    confirm: "Confirm email address"
+    confirm_hint: "We’ll send a link to verify this address before you can sign in."
+    confirm_submit: "Confirm address"
+    invalid: "Confirmation failed"
+    confirmed: "Your email address is confirmed. Sign in to continue."
+
+profile:
+    title: "Profile"
+    sso: "Your identity provider manages this address. Change it there, then sign in with SSO again."
+    confirm: "Your current address stays active until you confirm the new one."
+    current: "Current password"
+    change_email: "Change email address"
+    change_password: "Save password"
+    fallback: "Set a password to sign in even when SSO is unavailable."
+    saved: "Your profile has been updated."
+    password_saved: "Your password has been saved. Other sessions are signed out."
+    language: "Preferred language"
+    language_hint: "Used for the website and your confirmation emails."
+    browser: "Use browser language"
+    save_language: "Save language"
+
+mail:
+    subject: "Confirm your email for Analemma"
+    register: "To finish creating your account, confirm this address with your chosen password."
+    change: "Confirm your new email address to move your avatar and sign-in to it."
+    link: "Only confirm if you just signed in with SSO and want to link that identity to this address."
+    action: "Confirm email address"
+    expiry: "This link expires in one hour."
+    ignore: "If you did not request this change, ignore this message."
+
+admin:
+    title: "Administration"
+    styles: "Avatar styles"
+    settings: "Settings"
+    default: "Built in · read only"
+    assets: "Manage assets"
+    download: "Download ZIP"
+    edit: "Edit %name%"
+    name: "Style name in the URL"
+    name_hint: "Start with a lowercase letter. Use up to 48 lowercase letters, digits, hyphens or underscores."
+    replace: "Replace all assets with a ZIP (optional)"
+    apply: "Save style"
+    delete_hint: "I want to remove %name% and break its existing links."
+    delete: "Delete style"
+    deleted: "Style deleted."
+    add: "Add a style"
+    requirements: "Upload a ZIP with square SVG files. Include at least 10 backgrounds, 1 body, 10 faces and 10 props. Keep the four folders from the sample."
+    colors: "Use var(--color-1) and var(--color-2) for independent colors. Repeat a variable to match colors across layers."
+    sample: "Download the example character (ZIP)"
+    archive: "Style archive (ZIP, up to 4 MB)"
+    publish: "Validate and publish"
+    published: "The style is live."
+    env: "Environment variables take precedence. Leave masked fields blank to keep their current values."
+    service: "Website and registration"
+    service_hint: "Leave the public URL blank to use the current address for image links. To use a different address, include the full path to Analemma. Turning off registration keeps existing logins available."
+    mail: "Confirmation emails"
+    mail_hint: "Set the public URL and an SMTP or SMTPS DSN to require confirmation. If you leave the sender blank, Analemma uses noreply at the public domain."
+    oidc: "Single sign-on"
+    oidc_hint: "Use your provider’s exact issuer and the /login/callback URL. Admin accounts always require a verified address from the provider."
+    updates: "Update checks"
+    updates_hint: "Choose the channel and HTTPS feed. An empty URL disables update checks."
+    storage: "Rendering and storage"
+    storage_hint: "Use absolute paths outside public/. A new .sqlite path copies the current database. Pause other writes during the switch. Keep a backup of the secret."
+    locked: "Set by environment"
+    yes: "Enabled"
+    no: "Disabled"
+    configured: "Already set"
+    clear: "Clear saved value"
+    save: "Save settings"
+    saved: "Settings saved."
+    asset_hint: "Upload an SVG to add a layer. Use an existing filename to replace that layer. The preview uses two sample colors."
+    group: "Layer"
+    svg: "SVG file (up to 256 KB)"
+    minimum: "Minimum of %count%"
+    remove: "Remove"
+    backgrounds: "Backgrounds"
+    bodies: "Bodies"
+    faces: "Faces"
+    props: "Props"
+    authentik: "Avatar URLs for Authentik"
+    authentik_hint: "Paste a URL into the Avatars field in Authentik’s system settings. Authentik fills in the email digest. You can change the extension or append &size=256."

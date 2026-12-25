@@ -1,0 +1,134 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ 'admin.title'|trans }} · Analemma{% endblock %}
+{% block content %}
+    <section class="shell workspace">
+        <div class="account-intro">
+            <h1>{{ 'admin.title'|trans }}</h1>
+            {% include '_logout.html.twig' %}
+        </div>
+        <nav class="action-row">
+            <a href="#styles">{{ 'admin.styles'|trans }}</a>
+            <a href="#settings">{{ 'admin.settings'|trans }}</a>
+        </nav>
+        {% if error %}
+            <p role="alert" class="notice notice--error">
+                {% if invalid_layer %}<code>{{ invalid_layer }}</code><br>{% endif %}
+                {{ error|trans }}
+            </p>
+        {% endif %}
+        <section class="workspace-section stack" id="styles">
+            <h2>{{ 'admin.styles'|trans }}</h2>
+            {% for style in styles %}
+                <div class="style-row">
+                    <img width="74" height="74" alt="" src="{{ path('analemma_image', {style: style, format: 'png', seed: 'style-preview', size: 148}) }}">
+                    <div>
+                        <h3>{{ style == 'comet' ? 'Comet' : style }}</h3>
+                        <a href="{{ path('home', {style: style}) }}"><code>{{ path('analemma_image', {style: style, format: 'png'}) }}</code></a>
+                    </div>
+                    {% if style == 'comet' %}
+                        <span class="field-hint">{{ 'admin.default'|trans }}</span>
+                    {% else %}
+                        <div class="action-row">
+                            <a class="button button--outline" href="{{ path('admin_assets', {style: style}) }}">{{ 'admin.assets'|trans }}</a>
+                            <a href="{{ path('admin_download', {style: style}) }}">{{ 'admin.download'|trans }}</a>
+                        </div>
+                    {% endif %}
+                </div>
+                {% if style != 'comet' %}
+                    <details class="fold">
+                        <summary>{{ 'admin.edit'|trans({'%name%': style}) }}</summary>
+                        <form class="stack" method="post" action="{{ path('admin_styles') }}" enctype="multipart/form-data">
+                            <input type="hidden" name="_token" value="{{ csrf_token('admin_styles') }}">
+                            <input type="hidden" name="previous" value="{{ style }}">
+                            <label class="field">{{ 'admin.name'|trans }}<input name="name" required value="{{ style }}" maxlength="48"></label>
+                            <label class="field">{{ 'admin.replace'|trans }}<input type="file" name="archive" accept=".zip"></label>
+                            <button class="button button--primary">{{ 'admin.apply'|trans }}</button>
+                        </form>
+                        <form class="action-row delete-row" method="post" action="{{ path('admin_styles') }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('admin_styles') }}">
+                            <input type="hidden" name="previous" value="{{ style }}">
+                            <label><input type="checkbox" name="confirm" required> {{ 'admin.delete_hint'|trans({'%name%': style}) }}</label>
+                            <button class="button button--outline danger" name="action" value="delete">{{ 'admin.delete'|trans }}</button>
+                        </form>
+                    </details>
+                {% endif %}
+            {% endfor %}
+            <details class="fold">
+                <summary>{{ 'admin.authentik'|trans }}</summary>
+                <div class="stack">
+                    <p class="field-hint">{{ 'admin.authentik_hint'|trans }}</p>
+                    {% for style in styles %}
+                        {% set endpoint = urls.image({style: style, format: 'png'}) %}
+                        <div class="inline-field">
+                            <code class="share-link" id="authentik-{{ style }}">{{ endpoint }}?email_hash=%(mail_hash)s</code>
+                            <button type="button" class="button button--outline" hidden
+                                data-copy="authentik-{{ style }}" data-copied="{{ 'copy.link_done'|trans }}"
+                                aria-label="{{ 'copy.url'|trans }} ({{ style }})">{{ 'copy.url'|trans }}</button>
+                        </div>
+                    {% endfor %}
+                </div>
+            </details>
+        </section>
+        <section class="settings-row">
+            <div class="stack">
+                <h2>{{ 'admin.add'|trans }}</h2>
+                <p>{{ 'admin.requirements'|trans }}</p>
+                <p>{{ 'admin.colors'|trans }}</p>
+                <a href="{{ path('admin_sample') }}">{{ 'admin.sample'|trans }}</a>
+            </div>
+            <form class="stack" method="post" action="{{ path('admin_styles') }}" enctype="multipart/form-data">
+                <input type="hidden" name="_token" value="{{ csrf_token('admin_styles') }}">
+                <label class="field">{{ 'admin.name'|trans }}
+                    <input name="name" required maxlength="48" placeholder="pilot" pattern="[a-z][a-z0-9_\-]{0,47}" aria-describedby="style-name-hint">
+                    <span class="field-hint" id="style-name-hint">{{ 'admin.name_hint'|trans }}</span>
+                </label>
+                <label class="field">{{ 'admin.archive'|trans }}<input type="file" name="archive" accept=".zip" required></label>
+                <button class="button button--primary">{{ 'admin.publish'|trans }}</button>
+            </form>
+        </section>
+        <form method="post" action="{{ path('admin_settings') }}" class="workspace-section stack" id="settings">
+            <h2>{{ 'admin.settings'|trans }}</h2>
+            <p>{{ 'admin.env'|trans }}</p>
+            {% if missing_mail_url and error != 'error.mail_base' %}
+                <p class="notice notice--error" role="alert">{{ 'error.mail_base'|trans }}</p>
+            {% endif %}
+            <input type="hidden" name="_token" value="{{ csrf_token('admin_settings') }}">
+            {% set groups = {
+                service: ['ANALEMMA_PUBLIC_URL', 'ANALEMMA_REGISTRATION'],
+                mail: ['MAILER_DSN', 'MAILER_FROM'],
+                oidc: ['OIDC_ISSUER', 'OIDC_CLIENT_ID', 'OIDC_CLIENT_SECRET', 'OIDC_REDIRECT_URI', 'OIDC_REQUIRE_VERIFIED_EMAIL'],
+                updates: ['ANALEMMA_UPDATE_CHANNEL', 'ANALEMMA_UPDATE_URL'],
+                storage: ['APP_ENV', 'APP_DEBUG', 'ANALEMMA_RESVG_BINARY', 'ANALEMMA_CACHE_DIR', 'ANALEMMA_DB_PATH', 'APP_SECRET']
+            } %}
+            {% for group, keys in groups %}
+                <details class="fold" {% if group == 'service' %}open{% endif %}>
+                    <summary>{{ ('admin.' ~ group)|trans }}</summary>
+                    <div class="stack">
+                        <p class="field-hint">{{ ('admin.' ~ group ~ '_hint')|trans }}</p>
+                        {% for key in keys %}
+                            {% set field = fields[key] %}
+                            <div class="field">
+                                <label for="{{ key }}"><code>{{ key }}</code>{% if field.locked %} · {{ 'admin.locked'|trans }}{% endif %}</label>
+                                {% if field.flag %}
+                                    <select name="{{ key }}" id="{{ key }}"{% if field.locked %} disabled{% endif %}>
+                                        <option value="1"{% if field.value == '1' %} selected{% endif %}>{{ 'admin.yes'|trans }}</option>
+                                        <option value="0"{% if field.value == '0' %} selected{% endif %}>{{ 'admin.no'|trans }}</option>
+                                    </select>
+                                {% else %}
+                                    <input type="{{ field.private ? 'password' : 'text' }}" name="{{ key }}" id="{{ key }}" value="{{ field.value }}"
+                                        autocomplete="{{ field.private ? 'new-password' : 'off' }}" spellcheck="false"
+                                        {% if key == 'ANALEMMA_PUBLIC_URL' %}placeholder="{{ url('home') }}"{% endif %}
+                                        {% if field.private and field.set %}placeholder="{{ 'admin.configured'|trans }}"{% endif %}{% if field.locked %} disabled{% endif %}>
+                                    {% if field.private and field.set and not field.locked and key != 'APP_SECRET' %}
+                                        <label><input type="checkbox" name="clear_{{ key }}" value="1"> {{ 'admin.clear'|trans }}</label>
+                                    {% endif %}
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </details>
+            {% endfor %}
+            <button type="submit" class="button button--primary">{{ 'admin.save'|trans }}</button>
+        </form>
+    </section>
+{% endblock %}

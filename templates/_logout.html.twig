@@ -1,0 +1,4 @@
+<form action="{{ path('account_logout') }}" method="post">
+    <input type="hidden" name="_token" value="{{ csrf_token('account_logout') }}">
+    <button class="button button--outline" type="submit">{{ 'account.sign_out'|trans }}</button>
+</form>

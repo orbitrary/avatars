@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Orbitrary\Comet\Tests\Account;
+namespace Orbitrary\Analemma\Tests\Account;
 
 use Firebase\JWT\JWT;
 use OpenSSLAsymmetricKey;
-use Orbitrary\Comet\Account\OidcProvider;
+use Orbitrary\Analemma\Account\OidcProvider;
 use RuntimeException;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\JsonMockResponse;
@@ -15,9 +15,9 @@ final class OidcFixture
 {
     private const BASE_URL = 'https://identity.example.test/application/o/';
 
-    public const ISSUER = self::BASE_URL . 'avatars/';
+    public const ISSUER = self::BASE_URL . 'analemma/';
     public const CALLBACK = 'http://localhost/login/callback';
-    public const CLIENT_ID = 'avatars-test';
+    public const CLIENT_ID = 'analemma-test';
     public const CLIENT_SECRET = 'fixture-secret';
     public const EMAIL = 'quasar@example.test';
 

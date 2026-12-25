@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Orbitrary\Comet\Tests\Update;
+namespace Orbitrary\Analemma\Tests\Update;
 
-use Orbitrary\Comet\Update\UpdateFeed;
-use Orbitrary\Comet\Update\UpdateResult;
-use Orbitrary\Comet\Version;
+use Orbitrary\Analemma\Update\UpdateFeed;
+use Orbitrary\Analemma\Update\UpdateResult;
+use Orbitrary\Analemma\Version;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
@@ -28,7 +28,7 @@ final class UpdateFeedTest extends TestCase
         $cache = new ArrayAdapter();
         $feed = new UpdateFeed($http, $cache, self::URL, 'dev');
         self::assertNull($feed->check()->notice);
-        $query = 'Avatars__v' . (new Version())->number . '-dev';
+        $query = 'Analemma__v' . (new Version())->number . '-dev';
         self::assertSame(self::URL . '?check=' . $query, $automatic->getRequestUrl());
         self::assertSame('GET', $automatic->getRequestMethod());
         self::assertSame(0, $automatic->getRequestOptions()['max_redirects']);
@@ -54,7 +54,7 @@ final class UpdateFeedTest extends TestCase
         $response = self::release();
         $feed = new UpdateFeed(new MockHttpClient($response), new ArrayAdapter(), self::URL, $channel);
         $result = $feed->check();
-        self::assertSame(self::URL . '?check=Avatars__v' . (new Version())->number, $response->getRequestUrl());
+        self::assertSame(self::URL . '?check=Analemma__v' . (new Version())->number, $response->getRequestUrl());
         self::assertNotNull($result->checkedAt);
         self::assertSame(self::nextRelease('stable'), $result->notice?->version);
         self::assertSame('https://example.test/download', $result->notice->download);
@@ -146,7 +146,7 @@ final class UpdateFeedTest extends TestCase
         return $major . ($channel === 'dev' ? '.1.0' : '.0.0');
     }
 
-    private static function release(?string $version = null, string $project = 'Avatars'): JsonMockResponse
+    private static function release(?string $version = null, string $project = 'Analemma'): JsonMockResponse
     {
         $catalogue = [
             'project' => $project,

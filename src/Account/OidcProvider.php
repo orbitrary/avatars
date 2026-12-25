@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Orbitrary\Comet\Account;
+namespace Orbitrary\Analemma\Account;
 
+use Orbitrary\Analemma\Configuration\EndpointUrl;
 use SensitiveParameter;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
@@ -61,6 +62,16 @@ final readonly class OidcProvider
         LoginAttempt $attempt,
         ?string $responseIssuer,
     ): string {
+        return EmailAvatar::hash($this->authenticate($code, $attempt, $responseIssuer)->email);
+    }
+
+    public function authenticate(
+        #[SensitiveParameter]
+        string $code,
+        LoginAttempt $attempt,
+        ?string $responseIssuer,
+        bool $allowConfirmation = false,
+    ): ProviderLogin {
         if ($responseIssuer !== null && $responseIssuer !== $this->issuer) {
             throw new OidcException('The provider returned an unexpected issuer.');
         }
@@ -75,11 +86,11 @@ final readonly class OidcProvider
         $jwks = $this->request('GET', self::httpsEndpoint($metadata['jwks_uri'] ?? null));
         $identity = OidcIdentity::verify($idToken, $jwks, $this->issuer, $this->clientId, $attempt);
 
-        $userInfo = $identity->needsUserInfo($this->requireVerifiedEmail)
+        $userInfo = $identity->needsUserInfo()
             ? $this->userInfo($metadata, $tokens['access_token'] ?? null)
             : [];
 
-        return $identity->emailHash($userInfo, $this->requireVerifiedEmail);
+        return $identity->login($this->issuer, $userInfo, $this->requireVerifiedEmail && !$allowConfirmation);
     }
 
     /** @return array<array-key, mixed> */
@@ -89,7 +100,9 @@ final readonly class OidcProvider
         if (str_contains($this->issuer, '?')) {
             throw new OidcException('The issuer URL cannot contain a query.');
         }
-        $this->validateRedirectUri();
+        if (!EndpointUrl::site($this->redirectUri)) {
+            throw new OidcException('The sign-in callback URL is invalid.');
+        }
 
         $metadata = $this->request('GET', rtrim($this->issuer, '/') . '/.well-known/openid-configuration');
         if (($metadata['issuer'] ?? null) !== $this->issuer) {
@@ -167,38 +180,10 @@ final readonly class OidcProvider
 
     private static function httpsEndpoint(mixed $url): string
     {
-        if (!is_string($url) || !filter_var($url, FILTER_VALIDATE_URL)) {
+        if (!is_string($url) || !EndpointUrl::https($url)) {
             throw new OidcException('The provider URL is invalid.');
         }
 
-        $parts = parse_url($url);
-        if (
-            ($parts['scheme'] ?? null) !== 'https'
-            || isset($parts['user'])
-            || isset($parts['pass'])
-            || isset($parts['fragment'])
-        ) {
-            throw new OidcException('Provider URLs must use HTTPS and contain no user info or fragments.');
-        }
-
         return $url;
-    }
-
-    private function validateRedirectUri(): void
-    {
-        $parts = parse_url($this->redirectUri);
-        if (
-            !filter_var($this->redirectUri, FILTER_VALIDATE_URL) || isset($parts['user']) || isset($parts['pass'])
-            || isset($parts['query']) || isset($parts['fragment'])
-        ) {
-            throw new OidcException('The sign-in callback URL is invalid.');
-        }
-
-        $https = ($parts['scheme'] ?? null) === 'https';
-        $loopback = ($parts['scheme'] ?? null) === 'http'
-            && in_array($parts['host'] ?? null, ['localhost', '127.0.0.1', '[::1]'], true);
-        if (!$https && !$loopback) {
-            throw new OidcException('The sign-in callback must use HTTPS outside local development.');
-        }
     }
 }

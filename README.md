@@ -1,11 +1,11 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/header-dark.svg">
-  <img src="docs/images/header-light.svg" alt="Avatars. Same ID, same cat." width="1200">
+  <img src="docs/images/header-light.svg" alt="Analemma. Avatar generator." width="1200">
 </picture>
 
-# Avatars
+# Analemma
 
-Generate a Comet portrait from a stable ID. The Symfony web service includes a preview, a direct PNG URL and optional sign-in for editing the portrait linked to your email address. The standalone PHP and CLI renderer produces a 768 × 768 SVG without installing dependencies.
+Generate an avatar from an email address or any text. Embed a square SVG, PNG or JPEG with one URL, or sign in to change the portrait behind a link. The web service ships with Comet and supports [custom SVG styles](docs/Styles.md). The standalone PHP and CLI renderer produces 768 × 768 Comet SVGs without dependencies.
 
 <p>
   <img src="examples/comet-0016.svg" width="104" alt="Comet on peach">
@@ -16,38 +16,44 @@ Generate a Comet portrait from a stable ID. The Symfony web service includes a p
   <img src="examples/comet-0011.svg" width="104" alt="Comet on sky blue">
 </p>
 
-[Browse the original sample gallery](examples/) · [Generator guide](docs/Avatars.md)
+[Browse the original sample gallery](examples/) · [Generator guide](docs/Generator.md)
 
 ## Run the website
 
-Use PHP 8.2 or newer with PDO SQLite and OpenSSL, Composer, and [resvg](https://github.com/linebender/resvg/releases) on your `PATH`. Then run:
+Install PHP 8.2 or newer with DOM, GD (PNG and JPEG), mbstring, OpenSSL, PDO SQLite and ZIP. Install Composer, Symfony CLI and [resvg](https://github.com/linebender/resvg/releases) on your `PATH`.
 
 ~~~sh
 composer install
 symfony serve
 ~~~
 
-Open the address printed by Symfony CLI. The website supports English and German. Use the language menu to switch languages or [add a YAML translation](docs/Web-service.md#add-a-language).
-
-Enter a seed or use **Random seed** to try a portrait. The image URL takes a URL-encoded seed and an optional size:
+Open the address printed by Symfony CLI. Try the generator in English or German. You can [add a language](docs/Web-service.md#add-a-language) with a YAML catalogue. The public image endpoint needs no account. For an image on the same host at the site root, use a relative URL.
 
 ~~~html
-<img src="https://avatars.orbitrary.app/avatar.png?seed=person-0042&amp;size=128" alt="Profile avatar" width="128" height="128">
+<img src="/comet/avatar.png?seed=nova%40example.org&amp;size=512" alt="Profile avatar" width="256" height="256">
 ~~~
 
-See the [web service guide](docs/Web-service.md) for all parameters, SSO setup, deployment and checks. [Open decisions](docs/Open-decisions.md) records items for the first production rollout.
+For other sites, use the copy icon in the **Image URL** field below the avatar or expand **Show HTML** under **How it works** to copy the image tag. Analemma detects the current address. Set [`ANALEMMA_PUBLIC_URL`](docs/Web-service.md#public-address) in `/admin` or `.env.local` to use a fixed public address. This setting is required for confirmation emails.
 
-The footer shows the installed version. Click it to [check for updates](docs/Web-service.md#check-for-updates) on the configured channel.
+The [image API](docs/Web-service.md#image-api) supports `/comet/avatar.svg`, `/comet/avatar.png` and `/comet/avatar.jpg`. Set `size` to a value from 1 to 1024 pixels. The default is 512. An empty or omitted `seed` gives a fresh draw on each request. Choose **Random seed** for a repeatable link or set a public alias in your account to keep your email address out of shared URLs.
+
+For Authentik, copy the [avatar URL template](docs/Web-service.md#authentik-avatar-url) for your style.
+
+For the [first administrator](docs/Web-service.md#first-administrator), open `/login` with your email address and `APP_SECRET`. The application generates it in `var/storage/settings.json` on first use if you do not supply one. Set a separate password to finish setup. Use `/admin` to configure Authentik and download the editable [starter style](docs/Styles.md).
+
+Local registration is enabled by default. Before opening the service to the public, configure [confirmation mail](docs/Web-service.md#confirmation-mail) or disable local registration with `ANALEMMA_REGISTRATION=0`.
+
+The [web service guide](docs/Web-service.md) covers the API, accounts, configuration, updates, deployment and checks. See [open decisions](docs/Open-decisions.md) for staging work.
 
 ## Create an avatar
 
 Use PHP 8 with the command-line interface. Run the following in the directory containing this README.
 
 ~~~sh
-php tools/avatars/avatar.php person-0042 > profile.svg
+php bin/analemma person-0042 > profile.svg
 ~~~
 
-Open `profile.svg` in a browser. Change the ID to try another portrait. The CLI uses the same catalogue as the PNG endpoint.
+Open `profile.svg` in a browser. Change the ID to try another portrait. The CLI uses the built-in Comet catalogue.
 
 ## Use it in PHP
 
@@ -67,8 +73,8 @@ To include the renderer in another project, keep [src/Avatar.php](src/Avatar.php
 
 Use an internal account ID that stays the same when someone changes their display name. Different IDs can produce the same portrait. Use your account ID to identify a person and the SVG for display.
 
-The [generator guide](docs/Avatars.md) covers standard input, sample batches, file layout and verification.
+The [generator guide](docs/Generator.md) covers standard input, sample batches, file layout and verification.
 
 ## Support and license
 
-Use [GitHub issues](https://github.com/orbitrary/avatars/issues) for questions and suggestions. Follow the [security policy](SECURITY.md) for private reports. The project uses the [MIT license](LICENSE).
+Use [GitHub issues](https://github.com/orbitrary/analemma/issues) for questions and suggestions. Follow the [security policy](SECURITY.md) for private reports. The project and its [illustrations and logos](assets/identity/README.md) use the [MIT license](LICENSE).

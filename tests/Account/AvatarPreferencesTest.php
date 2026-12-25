@@ -2,46 +2,43 @@
 
 declare(strict_types=1);
 
-namespace Orbitrary\Comet\Tests\Account;
+namespace Orbitrary\Analemma\Tests\Account;
 
-use Orbitrary\Comet\Account\AvatarPreferences;
-use Orbitrary\Comet\Account\EmailAvatar;
-use PDO;
+use InvalidArgumentException;
+use Orbitrary\Analemma\Account\Accounts;
+use Orbitrary\Analemma\Account\Portraits;
+use Orbitrary\Analemma\Database;
+use Orbitrary\Analemma\Web\AvatarQuery;
 use PHPUnit\Framework\TestCase;
 
 final class AvatarPreferencesTest extends TestCase
 {
     public function testPreferencesSurviveReopeningAndAreIsolatedByEmail(): void
     {
-        $path = sys_get_temp_dir() . '/avatars-' . bin2hex(random_bytes(8)) . '.sqlite';
-        $emailHash = EmailAvatar::hash('quasar@example.test');
-        $otherHash = EmailAvatar::hash('other@example.test');
+        $path = sys_get_temp_dir() . '/analemma-' . bin2hex(random_bytes(8)) . '.sqlite';
         try {
-            $preferences = new AvatarPreferences($path, 'synthetic-app-secret');
-            self::assertSame([], $preferences->find($emailHash));
-            self::assertFileDoesNotExist($path);
-            $preferences->save($emailHash, ['face' => 'face-20', 'palette' => 'midnight']);
-            unset($preferences);
+            $db = new Database($path);
+            $accounts = new Accounts($db);
+            $portraits = new Portraits($db, $accounts);
+            $user = $accounts->create('quasar@example.test', 'en', null, true);
+            $other = $accounts->create('other@example.test', 'de', null, false);
+            $portraits->save($user, 'star', 'Nova', ['face' => 'face-20', 'palette' => 'midnight']);
+            unset($accounts, $portraits, $db);
 
-            $preferences = new AvatarPreferences($path, 'synthetic-app-secret');
-            self::assertSame(['face' => 'face-20', 'palette' => 'midnight'], $preferences->find($emailHash));
-            self::assertSame([], $preferences->find($otherHash));
-            $preferences->save($emailHash, ['face' => 'face-1']);
-            self::assertSame(['face' => 'face-1'], $preferences->find($emailHash));
+            $db = new Database($path);
+            $accounts = new Accounts($db);
+            $portraits = new Portraits($db, $accounts);
+            $byAddress = $portraits->resolve(AvatarQuery::forImage(['seed' => 'Quasar@example.test']));
+            self::assertNotNull($byAddress);
+            self::assertSame(['face' => 'face-20', 'palette' => 'midnight'], $byAddress->choices);
+            self::assertSame('star', $portraits->resolve(AvatarQuery::forImage(['seed' => 'NOVA']))?->seed);
+            self::assertSame([], $accounts->find($other->id)?->choices);
 
-            $database = new PDO('sqlite:' . $path);
-            $statement = $database->query('SELECT owner_key FROM avatar_preferences');
-            self::assertNotFalse($statement);
-            $key = $statement->fetchColumn();
-            $statement->closeCursor();
-            self::assertIsString($key);
-            self::assertNotSame($emailHash, $key);
-            self::assertMatchesRegularExpression('/\A[0-9a-f]{64}\z/', $key);
-
-            $preferences->reset($emailHash);
-            self::assertSame([], $preferences->find($emailHash));
+            $this->expectException(InvalidArgumentException::class);
+            $this->expectExceptionMessage('error.alias_taken');
+            $portraits->save($other, 'different', 'nova', []);
         } finally {
-            unset($preferences, $database);
+            unset($accounts, $portraits, $db);
             if (is_file($path)) {
                 unlink($path);
             }

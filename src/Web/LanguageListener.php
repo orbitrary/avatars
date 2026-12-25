@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Orbitrary\Comet\Web;
+namespace Orbitrary\Analemma\Web;
 
+use Orbitrary\Analemma\Account\AccountSession;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\Cookie;
@@ -12,12 +13,16 @@ use Symfony\Component\HttpKernel\Event\ResponseEvent;
 
 final readonly class LanguageListener
 {
-    private const COOKIE = 'AVATAR_LANG';
+    private const COOKIE = 'ANALEMMA_LANG';
+    private const SWITCHABLE = [
+        'home', 'account_editor', 'account_login', 'register', 'admin', 'profile', 'admin_assets', 'admin_setup',
+    ];
 
     /** @param list<string> $locales */
     public function __construct(
         #[Autowire('%kernel.enabled_locales%')]
         private array $locales,
+        private AccountSession $account,
     ) {
     }
 
@@ -30,21 +35,28 @@ final readonly class LanguageListener
         }
 
         $request = $event->getRequest();
+        $route = $request->attributes->get('_route');
         $choice = $request->query->all()['lang'] ?? null;
+        $user = $request->attributes->get('_stateless') ? null : $this->account->current();
         if (
             $request->isMethod('GET')
-            && in_array($request->attributes->get('_route'), ['home', 'account_editor'], true)
+            && in_array($route, self::SWITCHABLE, true)
             && in_array($choice, $this->locales, true)
         ) {
             $request->attributes->set('_language_choice', $choice);
-        } else {
-            $choice = $request->cookies->get(self::COOKIE);
+            if ($user) {
+                $request->getSession()->set('analemma.language', $choice);
+            }
+        } elseif ($route !== 'confirm_email') {
+            $choice = $user
+                ? $request->getSession()->get('analemma.language', $user->language)
+                : $request->cookies->get(self::COOKIE);
         }
 
-        $request->attributes->set(
-            '_locale',
-            in_array($choice, $this->locales, true) ? $choice : $request->getPreferredLanguage($this->locales),
-        );
+        // An empty preference follows the browser again on every visit.
+        $preference = in_array($choice, $this->locales, true) ? $choice : '';
+        $request->attributes->set('_language_preference', $preference);
+        $request->attributes->set('_locale', $preference ?: $request->getPreferredLanguage($this->locales));
     }
 
     #[AsEventListener(priority: -10)]

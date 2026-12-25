@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Orbitrary\Comet\Tests\Web;
+namespace Orbitrary\Analemma\Tests\Web;
 
+use Orbitrary\Analemma\Configuration\Settings;
+use Orbitrary\Analemma\Web\PngRenderer;
 use Orbitrary\Comet\AvatarCatalog;
-use Orbitrary\Comet\Web\PngRenderer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpKernel\Exception\ServiceUnavailableHttpException;
@@ -14,7 +15,7 @@ final class PngRendererTest extends TestCase
 {
     public function testRendersCatalogArtworkAtRequestedSize(): void
     {
-        $binary = $_SERVER['AVATAR_RESVG_BINARY'];
+        $binary = $_SERVER['ANALEMMA_RESVG_BINARY'] ?? Settings::DEFAULTS['ANALEMMA_RESVG_BINARY'];
         self::assertIsString($binary);
         $renderer = new PngRenderer($binary);
         $svg = AvatarCatalog::svg('test:comet');
@@ -38,7 +39,7 @@ final class PngRendererTest extends TestCase
     /** @return iterable<string, array{string}> */
     public static function unavailableBinaries(): iterable
     {
-        yield 'missing executable' => ['/nonexistent/avatars-resvg-test'];
+        yield 'missing executable' => ['/nonexistent/analemma-resvg-test'];
         yield 'empty configuration' => [''];
     }
 }

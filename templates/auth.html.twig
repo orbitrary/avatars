@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ ('auth.' ~ mode)|trans }} · Analemma{% endblock %}
+{% block content %}
+    <div class="shell auth-layout">
+        <section class="auth-page">
+            <h1>{{ ('auth.' ~ mode)|trans }}</h1>
+            {% if error %}<p role="alert" class="notice notice--error">{{ error|trans }}</p>{% endif %}
+            {% if mode == 'sent' %}
+                <p>{{ 'auth.sent_hint'|trans }}</p>
+            {% elseif mode != 'invalid' %}
+                <form method="post" class="stack">
+                    <input type="hidden" name="_token" value="{{ csrf_token(mode) }}">
+                    {% if mode == 'setup' %}
+                        <p>{{ 'auth.setup_hint'|trans({'%email%': email}) }}</p>
+                    {% elseif mode == 'confirm' %}
+                        <p>{{ ('mail.' ~ purpose)|trans }} <strong>{{ email }}</strong></p>
+                    {% else %}
+                        <div class="field">
+                            <label for="email">{{ 'auth.email'|trans }}</label>
+                            <input id="email" name="email" type="email" maxlength="254" value="{{ app.request.request.getString('email') }}"
+                                   autocomplete="username" required>
+                        </div>
+                    {% endif %}
+                    {% if mode == 'register' %}
+                        {% set preferred = app.request.attributes.getString('_language_preference') %}
+                        {% include '_language.html.twig' with {selected: app.request.request.getString('language', preferred), browser: true} %}
+                        {% if confirmation %}<p class="field-hint">{{ 'auth.confirm_hint'|trans }}</p>{% endif %}
+                    {% endif %}
+                    {% if mode in ['register', 'setup'] %}
+                        {% include '_password.html.twig' %}
+                    {% elseif mode == 'login' or (mode == 'confirm' and purpose == 'register') %}
+                        <div class="field">
+                            <label for="password">{{ 'auth.password'|trans }}</label>
+                            <input id="password" name="password" type="password" autocomplete="current-password" required>
+                        </div>
+                        {% if mode == 'login' and setup %}
+                            <p class="field-hint">{{ 'auth.first'|trans }}</p>
+                        {% endif %}
+                    {% endif %}
+                    <button class="button button--primary" type="submit">{{ ('auth.' ~ mode ~ '_submit')|trans }}</button>
+                </form>
+            {% endif %}
+            {% if mode == 'login' %}
+                {% if sso_enabled %}<a class="button button--outline" href="{{ path('account_sso') }}">{{ 'auth.sso'|trans }}</a>{% endif %}
+                {% if register %}<a href="{{ path('register') }}">{{ 'auth.register'|trans }}</a>{% endif %}
+            {% else %}
+                <a href="{{ path('account_login') }}">{{ 'login.sign_in'|trans }}</a>
+            {% endif %}
+        </section>
+    </div>
+{% endblock %}

@@ -1,22 +1,40 @@
 {% extends 'base.html.twig' %}
 
 {% block content %}
-    <section class="shell hero" aria-labelledby="hero-title">
+    <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
             <h1 id="hero-title">{{ 'generator.headline'|trans }}<br><em>{{ 'generator.accent'|trans }}</em></h1>
             <p class="lead">{{ 'generator.introduction'|trans }}</p>
-            <form class="generator" method="get" action="{{ path('home') }}"
+            <form id="generator" class="generator" method="get" action="{{ path('home') }}"
                 data-generator data-seed-error="{{ 'generator.seed_error'|trans }}"
-                data-png-endpoint="{{ path('avatar_png') }}" data-embed-url="{{ embed_url }}">
+                data-image-endpoint="{{ image_url }}" data-embed-url="{{ embed_url }}">
                 <div class="generator-fields">
                     <div class="field">
                         <label for="seed">{{ 'generator.seed'|trans }}</label>
-                        <input id="seed" name="seed" type="text" value="{{ seed }}" maxlength="256" required
+                        <input id="seed" name="seed" type="text" value="{{ seed }}" maxlength="4096"
                             spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="seed-hint">
                     </div>
                     <div class="field">
                         <label for="size">{{ 'generator.size'|trans }}</label>
-                        <input id="size" name="size" type="number" value="{{ size }}" min="32" max="768" step="1" required>
+                        <input id="size" name="size" type="number" value="{{ size }}" min="1" max="1024" step="1" required>
+                    </div>
+                </div>
+                <div class="generator-fields">
+                    <div class="field">
+                        <label for="style">{{ 'generator.style'|trans }}</label>
+                        <select id="style" name="style">
+                            {% for name in styles %}
+                                <option value="{{ name }}"{% if name == style %} selected{% endif %}>{{ name == 'comet' ? 'Comet' : name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="format">{{ 'generator.format'|trans }}</label>
+                        <select id="format" name="format">
+                            {% for type in formats %}
+                                <option value="{{ type }}"{% if type == format %} selected{% endif %}>{{ type == 'jpg' ? 'JPEG' : type|upper }}</option>
+                            {% endfor %}
+                        </select>
                     </div>
                 </div>
                 <p id="seed-hint" class="field-hint">{{ 'generator.hint'|trans }}</p>
@@ -35,13 +53,13 @@
                 <p class="examples">
                     <span>{{ 'generator.examples'|trans }}</span>
                     {% for example in ['moon-base', 'red-panda', 'little-nova'] %}
-                        <a href="{{ path('home', {seed: example, size: size}) }}" data-example="{{ example }}">{{ example }}</a>
+                        <a href="{{ path('home', {seed: example, size: size, style: style, format: format}) }}" data-example="{{ example }}">{{ example }}</a>
                     {% endfor %}
                 </p>
             </form>
         </div>
 
-        <figure class="portrait" data-generated-result
+        <figure class="portrait" id="integration" aria-label="{{ 'preview.title'|trans }}" data-generated-result
             data-failed="{{ 'preview.failed'|trans }}" data-updated="{{ 'preview.updated'|trans }}">
             <div class="stage stage--home">
                 <span class="orbit orbit--wide" aria-hidden="true"></span>
@@ -50,69 +68,60 @@
                 <span class="spark spark--blue" aria-hidden="true"></span>
                 <span class="satellite" aria-hidden="true"></span>
                 <img class="portrait-image portrait-image--small portrait-image--upper"
-                    src="{{ path('avatar_png', {seed: 'little-nova', size: 128}) }}" alt="" width="128" height="128">
+                    src="{{ path('analemma_image', {style: style, format: 'png', seed: 'little-nova', size: 128}) }}" alt="" width="128" height="128">
                 <img class="portrait-image portrait-image--small portrait-image--lower"
-                    src="{{ path('avatar_png', {seed: 'red-panda', size: 128}) }}" alt="" width="128" height="128">
+                    src="{{ path('analemma_image', {style: style, format: 'png', seed: 'red-panda', size: 128}) }}" alt="" width="128" height="128">
                 <img class="portrait-image portrait-image--main" data-generated-image
                     src="{{ image_url }}" alt="{{ 'preview.generated_alt'|trans }}" width="{{ size }}" height="{{ size }}">
             </div>
             <span class="sr-only" data-generated-status role="status"></span>
             <figcaption class="portrait-caption">
-                <div>
-                    <strong>{{ 'preview.title'|trans }}</strong>
-                    <span class="image-meta" data-generated-size data-size-template="{{ 'preview.dimensions'|trans }}">{{ 'preview.dimensions'|trans({'%size%': size}) }}</span>
+                <span class="sr-only" data-generated-size data-size-template="{{ 'preview.dimensions'|trans }}">{{ 'preview.dimensions'|trans({'%size%': size, '%format%': format == 'jpg' ? 'JPEG' : format|upper}) }}</span>
+                <div class="image-link">
+                    <textarea id="image-url" aria-label="{{ 'integration.url'|trans }}" rows="2"
+                        readonly spellcheck="false" dir="ltr">{{ embed_url }}</textarea>
+                    <button type="button" form="generator" title="{{ 'copy.link'|trans }}"
+                        data-copy="image-url" data-copied="{{ 'copy.link_done'|trans }}" hidden>
+                        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                            <g>
+                                <rect x="8" y="8" width="13" height="13" rx="2.5"/>
+                                <path d="M15.5 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8.5a2 2 0 0 0 2 2"/>
+                            </g>
+                            <path class="check" d="m4 12 5 5L20 6"/>
+                        </svg>
+                        <span class="sr-only" data-copy-label>{{ 'copy.link'|trans }}</span>
+                    </button>
                 </div>
-                <a class="button button--outline" data-generated-download href="{{ image_url }}" download="comet-avatar.png">{{ 'generator.download'|trans }}</a>
+                <a class="button button--outline" data-generated-download href="{{ image_url }}" download="{{ style }}-avatar.{{ format }}">
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3v12m-5-5 5 5 5-5M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                    </svg>
+                    {{ 'generator.download'|trans }}
+                </a>
             </figcaption>
         </figure>
     </section>
 
-    <section class="explainer" aria-labelledby="explainer-title">
-        <div class="shell explainer-layout">
-            <h2 id="explainer-title">{{ 'explainer.title'|trans }}</h2>
-            <div>
-                <h3>{{ 'explainer.seed_title'|trans }}</h3>
-                <p>{{ 'explainer.seed_text'|trans }}</p>
-            </div>
-            <div>
-                <h3>{{ 'explainer.png_title'|trans }}</h3>
-                <p>{{ 'explainer.png_text'|trans }}</p>
-            </div>
-            <div>
-                <h3>{{ 'explainer.personal_title'|trans }}</h3>
-                {% if signed_in or sso_enabled %}
-                    <p>{{ 'explainer.personal_text'|trans }}
-                        {% if signed_in %}
-                            <a href="{{ path('account_editor') }}">{{ 'explainer.edit'|trans }}</a>
-                        {% else %}
-                            <a href="{{ path('account_login') }}">{{ 'login.sign_in'|trans }}</a>
-                        {% endif %}
-                    </p>
-                {% else %}
-                    <p>{{ 'explainer.disabled'|trans }}</p>
-                {% endif %}
-            </div>
+    <section class="shell explainer" aria-labelledby="explainer-title">
+        <h2 id="explainer-title">{{ 'explainer.title'|trans }}</h2>
+        <div>
+            <p>{{ 'explainer.image_text'|trans }}</p>
+            <details>
+                <summary>{{ 'integration.html'|trans }}</summary>
+                {% set embed_alt = 'integration.alt'|trans|e('html') %}
+                <code id="embed-code" tabindex="0" data-generated-embed data-embed-alt="{{ embed_alt }}">&lt;img src="{{ embed_url|e('html')|e('html') }}" alt="{{ embed_alt }}" width="{{ size }}" height="{{ size }}"&gt;</code>
+                <button class="button button--outline" type="button" form="generator"
+                    data-copy="embed-code" data-copied="{{ 'copy.html_done'|trans }}" hidden>{{ 'copy.html'|trans }}</button>
+            </details>
         </div>
-    </section>
-
-    <section class="shell integration" id="integration" aria-labelledby="integration-title">
-        <div class="integration-copy">
-            <h2 id="integration-title">{{ 'integration.title'|trans }}</h2>
-            <p>{{ 'integration.introduction'|trans }}</p>
-            <p>{{ 'integration.email'|trans({'%hash%': 'email_hash', '%seed%': 'seed'}) }}</p>
-        </div>
-        <div class="snippet">
-            <div class="snippet-header">
-                <span>{{ 'integration.url'|trans }}</span>
-                <button class="button button--quiet" type="button" data-copy="png-url" data-copied="{{ 'copy.url_done'|trans }}" hidden>{{ 'copy.url'|trans }}</button>
-            </div>
-            <pre><code id="png-url">{{ embed_url }}</code></pre>
-            <div class="snippet-header">
-                <span>{{ 'integration.html'|trans }}</span>
-                <button class="button button--quiet" type="button" data-copy="embed-code" data-copied="{{ 'copy.html_done'|trans }}" hidden>{{ 'copy.html'|trans }}</button>
-            </div>
-            {% set embed_alt = 'integration.alt'|trans|e('html') %}
-            <pre><code id="embed-code" data-generated-embed data-embed-alt="{{ embed_alt }}">&lt;img src="{{ embed_url|e('html')|e('html') }}" alt="{{ embed_alt }}" width="{{ size }}" height="{{ size }}"&gt;</code></pre>
-        </div>
+        <p>{{ 'explainer.personal_text'|trans }}
+            {% if signed_in %}
+                <a href="{{ path('account_editor') }}">{{ 'explainer.edit'|trans }}</a>
+            {% else %}
+                <a href="{{ path('account_login') }}">{{ 'login.sign_in'|trans }}</a>
+            {% endif %}
+        </p>
     </section>
 {% endblock %}

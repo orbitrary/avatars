@@ -1,0 +1,63 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ 'profile.title'|trans }} · Analemma{% endblock %}
+{% block content %}
+    <section class="shell workspace">
+        <div class="account-intro">
+            <h1>{{ 'profile.title'|trans }}</h1>
+            {% include '_logout.html.twig' %}
+        </div>
+        {% if error %}<p class="notice notice--error" role="alert">{{ error|trans }}</p>{% endif %}
+        <section class="settings-row">
+            <div>
+                <h2>{{ 'auth.email'|trans }}</h2>
+                {% if user.providerId %}
+                    <p>{{ 'profile.sso'|trans }}</p>
+                {% elseif confirmation %}
+                    <p>{{ 'profile.confirm'|trans }}</p>
+                {% endif %}
+            </div>
+            <form method="post" class="stack">
+                <input type="hidden" name="_token" value="{{ csrf_token('profile') }}">
+                <input type="hidden" name="action" value="email">
+                <div class="field">
+                    <label class="sr-only" for="email">{{ 'auth.email'|trans }}</label>
+                    <input id="email" name="email" type="email" value="{{ user.email }}" autocomplete="email" required maxlength="254"{% if user.providerId %} disabled{% endif %}>
+                </div>
+                {% if not user.providerId %}
+                    <div class="field">
+                        <label for="email-password">{{ 'profile.current'|trans }}</label>
+                        <input id="email-password" name="current" type="password" autocomplete="current-password" required>
+                    </div>
+                    <button class="button button--primary">{{ 'profile.change_email'|trans }}</button>
+                {% endif %}
+            </form>
+        </section>
+        <section class="settings-row">
+            <div>
+                <h2>{{ 'auth.password'|trans }}</h2>
+                {% if user.providerId %}<p>{{ 'profile.fallback'|trans }}</p>{% endif %}
+            </div>
+            <form method="post" class="stack">
+                <input type="hidden" name="_token" value="{{ csrf_token('profile') }}">
+                <input type="hidden" name="action" value="password">
+                {% if user.hasPassword %}
+                    <div class="field">
+                        <label for="current">{{ 'profile.current'|trans }}</label>
+                        <input id="current" name="current" type="password" autocomplete="current-password" required>
+                    </div>
+                {% endif %}
+                {% include '_password.html.twig' %}
+                <button class="button button--primary">{{ 'profile.change_password'|trans }}</button>
+            </form>
+        </section>
+        <section class="settings-row">
+            <div><h2>{{ 'profile.language'|trans }}</h2><p>{{ 'profile.language_hint'|trans }}</p></div>
+            <form method="post" class="stack">
+                <input type="hidden" name="_token" value="{{ csrf_token('profile') }}">
+                <input type="hidden" name="action" value="language">
+                {% include '_language.html.twig' with {selected: user.language, browser: true} %}
+                <button class="button button--primary">{{ 'profile.save_language'|trans }}</button>
+            </form>
+        </section>
+    </section>
+{% endblock %}

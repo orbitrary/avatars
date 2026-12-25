@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ style }} · {{ 'admin.assets'|trans }} · Analemma{% endblock %}
+{% block content %}
+    <section class="shell workspace">
+        <div class="account-intro">
+            <h1>{{ style }}</h1>
+            <a class="button button--outline" href="{{ path('admin') }}">{{ 'admin.title'|trans }}</a>
+        </div>
+        {% if error %}<p class="notice notice--error" role="alert">{{ error|trans }}</p>{% endif %}
+        <p>{{ 'admin.asset_hint'|trans }}</p>
+        <form method="post" class="inline-field asset-form" enctype="multipart/form-data">
+            <input type="hidden" name="_token" value="{{ csrf_token('admin_assets/' ~ style) }}">
+            <label class="field">{{ 'admin.group'|trans }}
+                <select name="group">
+                    {% for group in minimum|keys %}<option value="{{ group }}">{{ ('admin.' ~ group)|trans }}</option>{% endfor %}
+                </select>
+            </label>
+            <label class="field">{{ 'admin.svg'|trans }}<input name="asset" type="file" accept=".svg" required></label>
+            <button class="button button--primary">{{ 'picture.upload'|trans }}</button>
+        </form>
+        {% for group, count in minimum %}
+            {% set files = pack.group(group) %}
+            <section class="workspace-section stack">
+                <h2>{{ ('admin.' ~ group)|trans }} ({{ files|length }})</h2>
+                <p class="field-hint">{{ 'admin.minimum'|trans({'%count%': count}) }}</p>
+                <div class="asset-list">
+                    {% for name, source in files %}
+                        <form method="post" class="asset">
+                            <input type="hidden" name="_token" value="{{ csrf_token('admin_assets/' ~ style) }}">
+                            <input type="hidden" name="path" value="{{ name }}">
+                            <img src="data:image/svg+xml,{{ source|replace({'var(--color-1)':'#41abdb', 'var(--color-2)':'#f05b4f'})|url_encode }}" alt="" width="90" height="90">
+                            <code>{{ name|split('/')|last }}</code>
+                            <button class="button button--outline danger" name="action" value="remove"{% if files|length <= count %} disabled{% endif %}>{{ 'admin.remove'|trans }}</button>
+                        </form>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endfor %}
+    </section>
+{% endblock %}
