@@ -1,6 +1,7 @@
 {% set analemma_version = analemma_build.number %}
 {% set asset_base = app.request.basePath ~ '/assets' %}
 {% set current_user = analemma_session.current %}
+{% set supplied_styles = ['comet']|merge(constant('Orbitrary\\Analemma\\Style\\StyleArchive::BUNDLED')|keys) %}
 {% set signed_in = current_user is not null %}
 {% set route = app.request.attributes.get('_route') %}
 <!doctype html>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#594A7E"/>
+  <g opacity="0.53">
+    <path fill="var(--color-2)" d="M0 40L512 280V386L0 232Z"/>
+  </g>
+  <g transform="translate(35 155) scale(0.78) rotate(-39)">
+    <path fill="#ACDFFB" d="M0-11L227 0L0 11Z"/>
+    <g transform="translate(0 0) scale(1.07)">
+      <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+    </g>
+  </g>
+  <g transform="translate(449 257) scale(1.07) rotate(-39)">
+    <path fill="#FFBCCA" d="M0-11L227 0L0 11Z"/>
+    <g transform="translate(0 0) scale(1.07)">
+      <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+    </g>
+  </g>
+  <g transform="translate(381 59) scale(0.65) rotate(-39)">
+    <path fill="#ACDFFB" d="M0-11L227 0L0 11Z"/>
+    <g transform="translate(0 0) scale(1.07)">
+      <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+    </g>
+  </g>
+  <g transform="translate(88 336) scale(0.96) rotate(-39)">
+    <path fill="#FFBCCA" d="M0-11L227 0L0 11Z"/>
+    <g transform="translate(0 0) scale(1.07)">
+      <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+    </g>
+  </g>
+  <g transform="translate(467 130) scale(0.48) rotate(-39)">
+    <path fill="#ACDFFB" d="M0-11L227 0L0 11Z"/>
+    <g transform="translate(0 0) scale(1.07)">
+      <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+    </g>
+  </g>
+  <g transform="translate(258 400) scale(1.46) rotate(-39)">
+    <path fill="#FFBCCA" d="M0-11L227 0L0 11Z"/>
+    <g transform="translate(0 0) scale(1.07)">
+      <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+    </g>
+  </g>
+  <g transform="translate(214 24) scale(0.88)">
+    <path fill="#FFE298" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+  <g transform="translate(59 239) scale(0.58)">
+    <path fill="#FFE298" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+  <g transform="translate(141 67) scale(0.53)">
+    <path fill="#FFE298" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+  <g transform="translate(407 162) scale(0.73)">
+    <path fill="#FFE298" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+  <g transform="translate(473 379) scale(0.84)">
+    <path fill="#FFE298" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+</svg>

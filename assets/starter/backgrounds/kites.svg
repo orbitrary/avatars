@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#BAECFA"/>
+  <g opacity="0.3">
+    <path fill="var(--color-1)" d="M0 446Q211 259 512 392V512H0Z"/>
+  </g>
+  <g transform="translate(89 149) rotate(26) scale(0.95)">
+    <path fill="none" d="M0 45Q28 85 1 124Q-35 157 12 193" stroke="#FFFEFA" stroke-width="5"/>
+    <path fill="var(--color-1)" d="M0-44L37-9L0 49L-37-9Z"/>
+    <path fill="#FFE298" d="M0-44V-9H37ZM0-9V49L-37-9Z"/>
+    <path fill="var(--color-1)" d="M-3 78L23 92L20 72L-8 92ZM-21 118L11 126L9 110L-16 131Z"/>
+  </g>
+  <g transform="translate(436 183) rotate(-19) scale(1.15)">
+    <path fill="none" d="M0 45Q28 85 1 124Q-35 157 12 193" stroke="#FFFEFA" stroke-width="5"/>
+    <path fill="var(--color-2)" d="M0-44L37-9L0 49L-37-9Z"/>
+    <path fill="#FFE298" d="M0-44V-9H37ZM0-9V49L-37-9Z"/>
+    <path fill="var(--color-2)" d="M-3 78L23 92L20 72L-8 92ZM-21 118L11 126L9 110L-16 131Z"/>
+  </g>
+  <path fill="#FFFEFA" d="M244 41Q282-11 351 33Q382 27 399 53H233ZM0 276Q20 257 48 271Q89 241 140 287H0Z"/>
+</svg>

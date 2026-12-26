@@ -16,17 +16,18 @@ final readonly class Portraits
     }
 
     /** @param array<string,string> $choices */
-    public function save(User $user, string $seed, string $alias, array $choices): void
+    public function save(User $user, string $seed, string $alias, array $choices, ?string $style = null): void
     {
         $alias = mb_strtolower(trim($alias), 'UTF-8');
         if (strlen($alias) > 128 || preg_match('/[@\x00-\x1f\x7f]/u', $alias) !== 0) {
             throw new InvalidArgumentException('error.alias');
         }
         $result = $this->db->run(
-            'UPDATE OR IGNORE accounts SET seed = ?, alias = ?, choices = ? WHERE id = ?',
+            'UPDATE OR IGNORE accounts SET seed = ?, alias = ?, style = ?, choices = ? WHERE id = ?',
             [
                 AvatarQuery::seed($seed),
                 $alias === '' ? null : $alias,
+                $style,
                 json_encode($choices, JSON_THROW_ON_ERROR),
                 $user->id,
             ],

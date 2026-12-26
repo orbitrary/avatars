@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect x="0" y="0" width="512" height="512" fill="#FFF2A5"/>
+  <g transform="translate(256 264)">
+    <g transform="rotate(0)">
+      <path d="M0 0L-46-402H46Z" fill="#FFD374"/>
+    </g>
+    <g transform="rotate(25.7)">
+      <path d="M0 0L-46-402H46Z" fill="#FFD374"/>
+    </g>
+    <g transform="rotate(51.4)">
+      <path d="M0 0L-46-402H46Z" fill="#FFD374"/>
+    </g>
+    <g transform="rotate(77.1)">
+      <path d="M0 0L-46-402H46Z" fill="#FFD374"/>
+    </g>
+    <g transform="rotate(102.9)">
+      <path d="M0 0L-46-402H46Z" fill="#FFD374"/>
+    </g>
+    <g transform="rotate(128.6)">
+      <path d="M0 0L-46-402H46Z" fill="#FFD374"/>
+    </g>
+    <g transform="rotate(154.3)">
+      <path d="M0 0L-46-402H46Z" fill="#FFD374"/>
+    </g>
+    <g transform="rotate(180)">
+      <path d="M0 0L-46-402H46Z" fill="#FFD374"/>
+    </g>
+    <g transform="rotate(205.7)">
+      <path d="M0 0L-46-402H46Z" fill="#FFD374"/>
+    </g>
+    <g transform="rotate(231.4)">
+      <path d="M0 0L-46-402H46Z" fill="#FFD374"/>
+    </g>
+    <g transform="rotate(257.1)">
+      <path d="M0 0L-46-402H46Z" fill="#FFD374"/>
+    </g>
+    <g transform="rotate(282.9)">
+      <path d="M0 0L-46-402H46Z" fill="#FFD374"/>
+    </g>
+    <g transform="rotate(308.6)">
+      <path d="M0 0L-46-402H46Z" fill="#FFD374"/>
+    </g>
+    <g transform="rotate(334.3)">
+      <path d="M0 0L-46-402H46Z" fill="#FFD374"/>
+    </g>
+  </g>
+  <circle cx="256" cy="264" r="180" fill="#FFBF66"/>
+  <g transform="translate(120 78) scale(1.29)">
+    <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFFEFA"/>
+  </g>
+  <g transform="translate(426 147) scale(1.22)">
+    <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFFEFA"/>
+  </g>
+  <g transform="translate(58 301) scale(1.08)">
+    <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFFEFA"/>
+  </g>
+  <ellipse cx="256" cy="471" rx="113" ry="14" fill="#173442" opacity=".17"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#FCF2D8"/>
+  <g fill="none" stroke-width="31">
+    <path fill="none" d="M-17 512V281A273 273 0 0 1 529 281V512" stroke="var(--color-1)"/>
+    <path fill="none" d="M14 512V281A242 242 0 0 1 498 281V512" stroke="#FF9774"/>
+    <path fill="none" d="M45 512V281A211 211 0 0 1 467 281V512" stroke="#FFCB62"/>
+    <path fill="none" d="M76 512V281A180 180 0 0 1 436 281V512" stroke="#6ECEB9"/>
+    <path fill="none" d="M107 512V281A149 149 0 0 1 405 281V512" stroke="var(--color-2)"/>
+  </g>
+  <g opacity="0.5">
+    <rect x="0" y="0" width="512" height="512" rx="0" fill="#FFFEFA"/>
+  </g>
+  <g transform="translate(45 239) scale(1)">
+    <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+  <g transform="translate(438 112) scale(0.7)">
+    <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+  <g transform="translate(350 65) scale(0.7)">
+    <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+  <g transform="translate(478 286) scale(0.75)">
+    <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+</svg>

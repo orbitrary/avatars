@@ -6,6 +6,8 @@ namespace Orbitrary\Analemma\Configuration;
 
 use InvalidArgumentException;
 use Orbitrary\Analemma\Database;
+use Orbitrary\Analemma\Style\Styles;
+use Orbitrary\Analemma\Style\StyleVisibility;
 use Orbitrary\Analemma\Update\UpdateCheck;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Mailer\Transport;
@@ -19,6 +21,7 @@ final readonly class SettingsForm
         private Database $database,
         #[Autowire('%kernel.project_dir%')]
         private string $root,
+        private Styles $styles,
     ) {
     }
 
@@ -44,6 +47,13 @@ final readonly class SettingsForm
     public function save(array $inputs): void
     {
         $changes = [];
+        $visibility = 'ANALEMMA_STYLE_VISIBILITY';
+        if (isset($inputs[$visibility]) && !$this->settings->locked($visibility)) {
+            if (!is_array($inputs[$visibility])) {
+                throw new InvalidArgumentException('error.config');
+            }
+            $inputs[$visibility] = $this->styles->visibility()->encode($inputs[$visibility]);
+        }
         foreach ($this->fields() as $key => $field) {
             if ($field['locked'] || !isset($inputs[$key])) {
                 continue;
@@ -71,6 +81,14 @@ final readonly class SettingsForm
             throw new InvalidArgumentException('error.mail_base');
         }
 
+        if (isset($changes[$visibility]) || isset($changes['ANALEMMA_DEFAULT_STYLE'])) {
+            $values = $changes + $this->settings->loadEnvVars();
+            $default = $values['ANALEMMA_DEFAULT_STYLE'];
+            $policy = new StyleVisibility($this->styles->names(), $default, $values[$visibility]);
+            if ($policy->default !== $default) {
+                throw new InvalidArgumentException('error.default_style');
+            }
+        }
         if (isset($changes['ANALEMMA_DB_PATH'])) {
             $this->database->snapshot($changes['ANALEMMA_DB_PATH']);
         }
@@ -97,6 +115,7 @@ final readonly class SettingsForm
             'MAILER_FROM' => $value === '' || filter_var($value, FILTER_VALIDATE_EMAIL) !== false,
             'MAILER_DSN' => $value === '' || self::smtp($value),
             'ANALEMMA_PUBLIC_URL', 'OIDC_REDIRECT_URI' => $value === '' || EndpointUrl::site($value),
+            'ANALEMMA_DEFAULT_STYLE' => in_array($value, $this->styles->names(), true),
             'OIDC_ISSUER' => $value === '' || (EndpointUrl::https($value) && !str_contains($value, '?')),
             'ANALEMMA_UPDATE_URL' => $value === '' || EndpointUrl::https($value),
             'ANALEMMA_UPDATE_CHANNEL' => UpdateCheck::forBuild('1.0.0', $value) !== null,

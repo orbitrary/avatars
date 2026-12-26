@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect x="0" y="0" width="512" height="512" fill="#9DB7F1"/>
+  <circle cx="118" cy="95" r="67" fill="#FFEEA6"/>
+  <g transform="translate(104 156) scale(1.6)">
+    <path d="M-80 14Q-84-17-48-13C-42-66 32-64 33-15Q63-31 70 14Z" fill="#FFFEFA"/>
+  </g>
+  <g transform="translate(402 96) scale(0.86)">
+    <path d="M-80 14Q-84-17-48-13C-42-66 32-64 33-15Q63-31 70 14Z" fill="#FFFEFA"/>
+  </g>
+  <g transform="translate(480 244) scale(1.2)">
+    <path d="M-80 14Q-84-17-48-13C-42-66 32-64 33-15Q63-31 70 14Z" fill="#DEE7FF"/>
+  </g>
+  <path d="M0 361Q34 315 86 372Q141 306 237 372Q276 304 356 341Q438 291 512 345V512H0Z" fill="#DCE5FF"/>
+  <path d="M-12 451Q16 370 95 404Q125 368 172 421H378Q400 381 450 402Q476 376 524 383V512H-12Z" fill="#FAF5FE"/>
+  <g transform="translate(426 138) scale(0.72)">
+    <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFFEFA"/>
+  </g>
+  <g transform="translate(44 232) scale(0.62)">
+    <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFFEFA"/>
+  </g>
+  <g transform="translate(217 28) scale(0.76)">
+    <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFFEFA"/>
+  </g>
+  <ellipse cx="256" cy="471" rx="113" ry="14" fill="#173442" opacity=".17"/>
+</svg>

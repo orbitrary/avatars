@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect x="0" y="0" width="512" height="512" fill="#FFF4D9"/>
+  <g opacity=".35">
+    <rect x="0" y="-12" width="512" height="51" fill="var(--color-1)"/>
+    <rect x="0" y="108" width="512" height="51" fill="var(--color-1)"/>
+    <rect x="0" y="228" width="512" height="51" fill="var(--color-1)"/>
+    <rect x="0" y="348" width="512" height="51" fill="var(--color-1)"/>
+    <rect x="0" y="468" width="512" height="51" fill="var(--color-1)"/>
+    <rect x="-12" y="0" width="51" height="512" fill="var(--color-1)"/>
+    <rect x="108" y="0" width="51" height="512" fill="var(--color-1)"/>
+    <rect x="228" y="0" width="51" height="512" fill="var(--color-1)"/>
+    <rect x="348" y="0" width="51" height="512" fill="var(--color-1)"/>
+    <rect x="468" y="0" width="51" height="512" fill="var(--color-1)"/>
+  </g>
+  <g opacity=".5">
+    <rect x="-12" y="-12" width="51" height="51" fill="var(--color-1)"/>
+    <rect x="-12" y="108" width="51" height="51" fill="var(--color-1)"/>
+    <rect x="-12" y="228" width="51" height="51" fill="var(--color-1)"/>
+    <rect x="-12" y="348" width="51" height="51" fill="var(--color-1)"/>
+    <rect x="-12" y="468" width="51" height="51" fill="var(--color-1)"/>
+    <rect x="108" y="-12" width="51" height="51" fill="var(--color-1)"/>
+    <rect x="108" y="108" width="51" height="51" fill="var(--color-1)"/>
+    <rect x="108" y="228" width="51" height="51" fill="var(--color-1)"/>
+    <rect x="108" y="348" width="51" height="51" fill="var(--color-1)"/>
+    <rect x="108" y="468" width="51" height="51" fill="var(--color-1)"/>
+    <rect x="228" y="-12" width="51" height="51" fill="var(--color-1)"/>
+    <rect x="228" y="108" width="51" height="51" fill="var(--color-1)"/>
+    <rect x="228" y="228" width="51" height="51" fill="var(--color-1)"/>
+    <rect x="228" y="348" width="51" height="51" fill="var(--color-1)"/>
+    <rect x="228" y="468" width="51" height="51" fill="var(--color-1)"/>
+    <rect x="348" y="-12" width="51" height="51" fill="var(--color-1)"/>
+    <rect x="348" y="108" width="51" height="51" fill="var(--color-1)"/>
+    <rect x="348" y="228" width="51" height="51" fill="var(--color-1)"/>
+    <rect x="348" y="348" width="51" height="51" fill="var(--color-1)"/>
+    <rect x="348" y="468" width="51" height="51" fill="var(--color-1)"/>
+    <rect x="468" y="-12" width="51" height="51" fill="var(--color-1)"/>
+    <rect x="468" y="108" width="51" height="51" fill="var(--color-1)"/>
+    <rect x="468" y="228" width="51" height="51" fill="var(--color-1)"/>
+    <rect x="468" y="348" width="51" height="51" fill="var(--color-1)"/>
+    <rect x="468" y="468" width="51" height="51" fill="var(--color-1)"/>
+  </g>
+  <g transform="translate(76 120) scale(0.95)">
+    <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    <g transform="rotate(72)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(144)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(216)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(288)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <circle cx="0" cy="0" r="12" fill="#FFD166"/>
+  </g>
+  <g transform="translate(415 85) scale(0.74)">
+    <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    <g transform="rotate(72)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(144)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(216)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(288)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <circle cx="0" cy="0" r="12" fill="#FFD166"/>
+  </g>
+  <g transform="translate(468 354) scale(1.1)">
+    <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    <g transform="rotate(72)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(144)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(216)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(288)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <circle cx="0" cy="0" r="12" fill="#FFD166"/>
+  </g>
+  <ellipse cx="256" cy="471" rx="113" ry="14" fill="#173442" opacity=".17"/>
+</svg>

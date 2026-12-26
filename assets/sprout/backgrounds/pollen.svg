@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect x="0" y="0" width="512" height="512" fill="#FBE492"/>
+  <g opacity="0.35">
+    <circle cx="51" cy="178" r="26" fill="var(--color-1)"/>
+    <circle cx="158" cy="249" r="28" fill="var(--color-1)"/>
+    <circle cx="265" cy="320" r="40" fill="var(--color-1)"/>
+    <circle cx="372" cy="391" r="26" fill="var(--color-1)"/>
+    <circle cx="479" cy="44" r="28" fill="var(--color-1)"/>
+    <circle cx="74" cy="115" r="40" fill="var(--color-1)"/>
+    <circle cx="181" cy="186" r="26" fill="var(--color-1)"/>
+    <circle cx="288" cy="257" r="28" fill="var(--color-1)"/>
+    <circle cx="395" cy="328" r="40" fill="var(--color-1)"/>
+  </g>
+  <g transform="translate(77 117) scale(0.85)">
+    <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+  <g transform="translate(102 274) scale(1.02)">
+    <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+  <g transform="translate(384 65) scale(0.66)">
+    <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+  <g transform="translate(435 236) scale(1.02)">
+    <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+  <g transform="translate(43 362) scale(0.8)">
+    <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+  <ellipse cx="256" cy="471" rx="113" ry="14" fill="#173442" opacity=".17"/>
+</svg>

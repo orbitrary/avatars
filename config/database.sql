@@ -1,5 +1,4 @@
-BEGIN IMMEDIATE;
-
+-- Only custom styles are stored in SQLite. Bundled styles come from the release.
 CREATE TABLE IF NOT EXISTS accounts (
     id INTEGER PRIMARY KEY,
     email TEXT NOT NULL UNIQUE,
@@ -13,6 +12,7 @@ CREATE TABLE IF NOT EXISTS accounts (
     language TEXT NOT NULL DEFAULT '',
     seed TEXT NOT NULL DEFAULT '',
     alias TEXT UNIQUE,
+    style TEXT,
     choices TEXT NOT NULL DEFAULT '{}',
     picture_format TEXT,
     picture BLOB
@@ -40,8 +40,18 @@ CREATE TABLE IF NOT EXISTS limits (
 
 CREATE TABLE IF NOT EXISTS styles (
     name TEXT PRIMARY KEY NOT NULL CHECK(name <> 'comet'),
+    hybrid INTEGER NOT NULL DEFAULT 0,
     assets TEXT NOT NULL
 );
 
-PRAGMA user_version = 1;
-COMMIT;
+-- Bundled styles live outside the styles table. Keep custom style references in sync.
+CREATE TRIGGER IF NOT EXISTS rename_style AFTER UPDATE OF name ON styles
+WHEN OLD.name <> NEW.name
+BEGIN
+    UPDATE accounts SET style = NEW.name WHERE style = OLD.name;
+END;
+
+CREATE TRIGGER IF NOT EXISTS remove_style AFTER DELETE ON styles
+BEGIN
+    UPDATE accounts SET style = NULL, choices = '{}' WHERE style = OLD.name;
+END;

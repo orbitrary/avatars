@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768">
+  <g opacity="0.45">
+    <g transform="translate(198 305)">
+      <path d="M0-145L-61-32H-33L-88 54H-50L-104 139H104L51 54H88L33-32H61Z"/>
+    </g>
+    <g transform="translate(664 240) scale(.82)">
+      <path d="M0-145L-61-32H-33L-88 54H-50L-104 139H104L51 54H88L33-32H61Z"/>
+    </g>
+    <path d="M0 430L768 315V768H0Z"/>
+  </g>
+  <g transform="translate(63 332)">
+    <path d="M0-145L-61-32H-33L-88 54H-50L-104 139H104L51 54H88L33-32H61Z"/>
+  </g>
+  <g transform="translate(731 391) scale(1.2)">
+    <path d="M0-145L-61-32H-33L-88 54H-50L-104 139H104L51 54H88L33-32H61Z"/>
+  </g>
+  <path d="M0 458L768 537V768H0Z"/>
+</svg>

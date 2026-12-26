@@ -7,30 +7,42 @@
             <a class="button button--outline" href="{{ path('admin') }}">{{ 'admin.title'|trans }}</a>
         </div>
         {% if error %}<p class="notice notice--error" role="alert">{{ error|trans }}</p>{% endif %}
-        <p>{{ 'admin.asset_hint'|trans }}</p>
+        {% set hybrid = minimum.frames is defined %}
+        {% set formats = constant('Orbitrary\\Analemma\\Style\\OrbitCatalog::FORMATS') %}
+        <p>{{ (hybrid ? 'admin.orbit_hint' : 'admin.asset_hint')|trans }}</p>
         <form method="post" class="inline-field asset-form" enctype="multipart/form-data">
             <input type="hidden" name="_token" value="{{ csrf_token('admin_assets/' ~ style) }}">
             <label class="field">{{ 'admin.group'|trans }}
                 <select name="group">
-                    {% for group in minimum|keys %}<option value="{{ group }}">{{ ('admin.' ~ group)|trans }}</option>{% endfor %}
+                    {% for group in minimum|keys %}
+                        <option value="{{ group }}">{{ ('admin.' ~ group)|trans }}{% if hybrid %} ({{ formats[group]|upper }}){% endif %}</option>
+                    {% endfor %}
                 </select>
             </label>
-            <label class="field">{{ 'admin.svg'|trans }}<input name="asset" type="file" accept=".svg" required></label>
+            <label class="field">{{ (hybrid ? 'admin.layer' : 'admin.svg')|trans }}
+                <input name="asset" type="file" accept="{{ hybrid ? '.svg,.png' : '.svg' }}" required>
+            </label>
             <button class="button button--primary">{{ 'picture.upload'|trans }}</button>
         </form>
         {% for group, count in minimum %}
             {% set files = pack.group(group) %}
             <section class="workspace-section stack">
                 <h2>{{ ('admin.' ~ group)|trans }} ({{ files|length }})</h2>
-                <p class="field-hint">{{ 'admin.minimum'|trans({'%count%': count}) }}</p>
+                {% if count %}<p class="field-hint">{{ 'admin.minimum'|trans({'%count%': count}) }}</p>{% endif %}
                 <div class="asset-list">
                     {% for name, source in files %}
                         <form method="post" class="asset">
                             <input type="hidden" name="_token" value="{{ csrf_token('admin_assets/' ~ style) }}">
                             <input type="hidden" name="path" value="{{ name }}">
-                            <img src="data:image/svg+xml,{{ source|replace({'var(--color-1)':'#41abdb', 'var(--color-2)':'#f05b4f'})|url_encode }}" alt="" width="90" height="90">
+                            {% if name ends with '.png' %}
+                                <img src="data:image/png;base64,{{ source }}" alt="" width="90" height="90" loading="lazy">
+                            {% else %}
+                                <img src="data:image/svg+xml,{{ source|replace({'var(--color-1)':'#41abdb', 'var(--color-2)':'#f05b4f'})|url_encode }}" alt="" width="90" height="90" loading="lazy">
+                            {% endif %}
                             <code>{{ name|split('/')|last }}</code>
-                            <button class="button button--outline danger" name="action" value="remove"{% if files|length <= count %} disabled{% endif %}>{{ 'admin.remove'|trans }}</button>
+                            {% set linked = hybrid and group in ['bodies', 'frames', 'primary', 'secondary'] %}
+                            <button class="button button--outline danger" name="action" value="remove"
+                                {% if linked or name == 'visors/clear.svg' or files|length <= count %}disabled{% endif %}>{{ 'admin.remove'|trans }}</button>
                         </form>
                     {% endfor %}
                 </div>

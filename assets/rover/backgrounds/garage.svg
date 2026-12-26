@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect x="0" y="0" width="512" height="512" fill="#798FA6"/>
+  <rect x="46" y="45" width="423" height="273" rx="14" fill="#8CA1B4"/>
+  <rect x="46" y="64" width="423" height="26" fill="#9EB0BF"/>
+  <rect x="46" y="98" width="423" height="26" fill="#9EB0BF"/>
+  <rect x="46" y="132" width="423" height="26" fill="#9EB0BF"/>
+  <rect x="46" y="166" width="423" height="26" fill="#9EB0BF"/>
+  <rect x="46" y="200" width="423" height="26" fill="#9EB0BF"/>
+  <rect x="46" y="234" width="423" height="26" fill="#9EB0BF"/>
+  <rect x="46" y="268" width="423" height="26" fill="#9EB0BF"/>
+  <rect x="46" y="302" width="423" height="26" fill="#9EB0BF"/>
+  <rect x="22" y="0" width="21" height="342" fill="#688398"/>
+  <rect x="16" y="123" width="12" height="110" rx="5" fill="#9EC5C9"/>
+  <g transform="translate(512 0) scale(-1 1)">
+    <rect x="22" y="0" width="21" height="342" fill="#688398"/>
+    <rect x="16" y="123" width="12" height="110" rx="5" fill="#9EC5C9"/>
+  </g>
+  <rect x="0" y="351" width="512" height="178" fill="#607992"/>
+  <path d="M-19 321l-18 25h20l19-25Z" fill="#D5BD98"/>
+  <path d="M32 321l-18 25h20l19-25Z" fill="#D5BD98"/>
+  <path d="M83 321l-18 25h20l19-25Z" fill="#D5BD98"/>
+  <path d="M134 321l-18 25h20l19-25Z" fill="#D5BD98"/>
+  <path d="M185 321l-18 25h20l19-25Z" fill="#D5BD98"/>
+  <path d="M236 321l-18 25h20l19-25Z" fill="#D5BD98"/>
+  <path d="M287 321l-18 25h20l19-25Z" fill="#D5BD98"/>
+  <path d="M338 321l-18 25h20l19-25Z" fill="#D5BD98"/>
+  <path d="M389 321l-18 25h20l19-25Z" fill="#D5BD98"/>
+  <path d="M440 321l-18 25h20l19-25Z" fill="#D5BD98"/>
+  <path d="M491 321l-18 25h20l19-25Z" fill="#D5BD98"/>
+  <path d="M542 321l-18 25h20l19-25Z" fill="#D5BD98"/>
+  <path d="M593 321l-18 25h20l19-25Z" fill="#D5BD98"/>
+  <rect x="110" y="44" width="292" height="11" rx="4" fill="#B1D3D0"/>
+  <path d="M100 453H395" fill="none" stroke="#8AABBA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="250" cy="433" rx="158" ry="20" fill="#122C41" opacity=".12"/>
+</svg>

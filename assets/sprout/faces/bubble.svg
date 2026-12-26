@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g data-pose="face">
+    <g transform="translate(30.72 23) scale(.88)">
+      <ellipse cx="199" cy="246" rx="11" ry="17" fill="#173442"/>
+      <g transform="translate(512 0) scale(-1 1)">
+        <ellipse cx="199" cy="246" rx="11" ry="17" fill="#173442"/>
+      </g>
+      <path d="M231 277Q256 289 281 277" fill="none" stroke="#173442" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="260" cy="300" r="32" fill="#FFB2D3" stroke="#173442" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M242 296Q244 286 256 283" fill="none" stroke="#FFFEFA" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="273" cy="313" r="5" fill="#ED739E"/>
+      <circle cx="180" cy="276" r="7" fill="#F16C69"/>
+      <g transform="translate(512 0) scale(-1 1)">
+        <circle cx="180" cy="276" r="7" fill="#F16C69"/>
+      </g>
+    </g>
+  </g>
+</svg>

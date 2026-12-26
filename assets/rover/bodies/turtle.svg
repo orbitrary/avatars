@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g transform="translate(256 256) scale(.958) translate(-256 -256)">
+    <path d="M51 348Q43 180 167 181Q278 185 262 358Z" fill="var(--color-1)" stroke="#122C41" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M56 324L93 275L152 290L129 333Z" fill="var(--color-2)"/>
+    <path d="M60 301L93 266L88 222M93 266L164 283L136 337M168 286L186 219" fill="none" stroke="#122C41" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M40 316Q115 341 282 298L298 335Q155 400 45 347Z" fill="#FFFBED" stroke="#122C41" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="59" y="344" width="286" height="84" rx="42" fill="#345373" stroke="#122C41" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(102 386) rotate(0) scale(0.75)">
+      <circle cx="0" cy="0" r="45" fill="#FFFBED" stroke="#122C41" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="0" r="32" fill="var(--color-2)" stroke="#122C41" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="0" r="17" fill="#122C41"/>
+      <circle cx="-4" cy="-5" r="9" fill="#48E2DE"/>
+      <path d="M-19-18L-12-23" fill="none" stroke="#FFFEFA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(196 386) rotate(0) scale(0.75)">
+      <circle cx="0" cy="0" r="45" fill="#FFFBED" stroke="#122C41" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="0" r="32" fill="var(--color-2)" stroke="#122C41" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="0" r="17" fill="#122C41"/>
+      <circle cx="-4" cy="-5" r="9" fill="#48E2DE"/>
+      <path d="M-19-18L-12-23" fill="none" stroke="#FFFEFA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(290 386) rotate(0) scale(0.75)">
+      <circle cx="0" cy="0" r="45" fill="#FFFBED" stroke="#122C41" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="0" r="32" fill="var(--color-2)" stroke="#122C41" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="0" r="17" fill="#122C41"/>
+      <circle cx="-4" cy="-5" r="9" fill="#48E2DE"/>
+      <path d="M-19-18L-12-23" fill="none" stroke="#FFFEFA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <path d="M230 306Q279 325 325 268L354 329Q276 387 229 346Z" fill="var(--color-2)" stroke="#122C41" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M250 336L316 320" fill="none" stroke="#FFFBED" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M275 362L317 384L370 344" fill="none" stroke="#122C41" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M275 362L317 384L370 344" fill="none" stroke="#B4D2DC" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="318" cy="378" r="23" fill="#FFC554" stroke="#122C41" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <g data-pose="head">
+      <g transform="translate(208 125) rotate(-14) scale(0.93)">
+        <path d="M0 0L-3-50" fill="none" stroke="#122C41" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M0 0L-3-50" fill="none" stroke="#345373" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="-3" cy="-63" r="19" fill="#48E2DE" stroke="#122C41" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="-9" cy="-70" r="5" fill="#FDFEF8"/>
+      </g>
+      <g transform="translate(317 130) rotate(17) scale(0.78)">
+        <path d="M0 0L-3-50" fill="none" stroke="#122C41" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M0 0L-3-50" fill="none" stroke="#345373" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="-3" cy="-63" r="19" fill="#FFC554" stroke="#122C41" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="-9" cy="-70" r="5" fill="#FDFEF8"/>
+      </g>
+      <path d="M104 214Q106 102 235 91Q369 72 407 178Q431 283 298 291L180 282Q103 283 104 214Z" fill="var(--color-1)" stroke="#122C41" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M129 183Q169 123 254 141Q355 123 394 190L383 240Q346 301 213 285Q109 284 129 183Z" fill="#FFFBED" stroke="#122C41" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M160 246Q254 295 379 239Q358 297 234 288Q173 287 160 246Z" fill="#B4D2DC"/>
+      <path d="M221 257Q258 292 302 253" fill="none" stroke="#122C41" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M164 258L169 252M182 260L187 254" fill="none" stroke="#FFA1A0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(512 0) scale(-1 1)">
+        <path d="M164 258L169 252M182 260L187 254" fill="none" stroke="#FFA1A0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g transform="translate(108 192) rotate(0) scale(0.7)">
+        <circle cx="0" cy="0" r="45" fill="#FFFBED" stroke="#122C41" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="0" cy="0" r="32" fill="var(--color-2)" stroke="#122C41" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="0" cy="0" r="17" fill="#122C41"/>
+        <circle cx="-4" cy="-5" r="9" fill="#48E2DE"/>
+        <path d="M-19-18L-12-23" fill="none" stroke="#FFFEFA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g transform="translate(256 117) rotate(0) scale(1)">
+        <path d="M-16-5V5M0-5V5M16-5V5" fill="none" stroke="#345373" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </g>
+</svg>

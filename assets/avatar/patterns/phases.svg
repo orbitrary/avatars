@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768">
+  <g transform="rotate(-128 384 384)">
+    <g transform="translate(384 72)">
+      <path d="M0-45A45 45 0 1 0 0 45Q-45 0 0-45Z"/>
+    </g>
+  </g>
+  <g transform="rotate(-96 384 384)">
+    <g transform="translate(384 72)">
+      <path d="M0-45A45 45 0 1 0 0 45Q-7 0 0-45Z"/>
+    </g>
+  </g>
+  <g transform="rotate(-64 384 384)">
+    <g transform="translate(384 72)">
+      <path d="M0-45A45 45 0 1 0 0 45Q23 0 0-45Z"/>
+    </g>
+  </g>
+  <g transform="rotate(-32 384 384)">
+    <g transform="translate(384 72)">
+      <path d="M0-45A45 45 0 1 0 0 45Q51 0 0-45Z"/>
+    </g>
+  </g>
+  <g transform="rotate(0 384 384)">
+    <g transform="translate(384 72)">
+      <circle cx="0" cy="0" r="45"/>
+    </g>
+  </g>
+  <g transform="rotate(32 384 384)">
+    <g transform="translate(384 72)">
+      <path d="M0-45A45 45 0 1 1 0 45Q-51 0 0-45Z"/>
+    </g>
+  </g>
+  <g transform="rotate(64 384 384)">
+    <g transform="translate(384 72)">
+      <path d="M0-45A45 45 0 1 1 0 45Q-23 0 0-45Z"/>
+    </g>
+  </g>
+  <g transform="rotate(96 384 384)">
+    <g transform="translate(384 72)">
+      <path d="M0-45A45 45 0 1 1 0 45Q7 0 0-45Z"/>
+    </g>
+  </g>
+  <g transform="rotate(128 384 384)">
+    <g transform="translate(384 72)">
+      <path d="M0-45A45 45 0 1 1 0 45Q45 0 0-45Z"/>
+    </g>
+  </g>
+</svg>

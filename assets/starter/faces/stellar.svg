@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <g fill="#192943"><path d="M200 201 208 218 228 219 213 233 218 251 200 241 182 251 187 232 172 219 192 218ZM312 201 320 218 340 219 325 233 330 251 312 241 294 251 299 232 284 219 304 218Z" fill="var(--color-2)"/></g>
-  <g fill="none" stroke="#192943" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path fill="#192943" d="M222 273Q256 284 290 273Q287 311 256 311T222 273Z"/><path fill="#f7878d" stroke="none" d="M235 297Q256 286 277 297Q256 317 235 297Z"/></g>
+  <g data-pose="face">
+    <g fill="#192943"><path d="M200 201 208 218 228 219 213 233 218 251 200 241 182 251 187 232 172 219 192 218ZM312 201 320 218 340 219 325 233 330 251 312 241 294 251 299 232 284 219 304 218Z" fill="var(--color-2)"/></g>
+    <g fill="none" stroke="#192943" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path fill="#192943" d="M222 273Q256 284 290 273Q287 311 256 311T222 273Z"/><path fill="#f7878d" stroke="none" d="M235 297Q256 286 277 297Q256 317 235 297Z"/></g>
+  </g>
 </svg>

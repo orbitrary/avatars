@@ -18,7 +18,7 @@ final class LocalAccountTest extends BrowserCase
         self::assertResponseRedirects('/account', 303);
         $this->client->followRedirect();
         self::assertSelectorTextContains('h1', 'Dein Avatar');
-        self::assertSelectorTextSame('#account-url', 'http://localhost/comet/avatar.png?seed=quasar@example.test');
+        self::assertSelectorTextSame('#account-url', 'http://localhost/avatar.png?seed=quasar@example.test');
         $page = $this->client->request('GET', '/profile');
         self::assertSelectorExists('input[name="email"]:not([disabled])');
         $this->client->submit($page->selectButton('Sprache speichern')->form(), ['language' => 'en']);
@@ -73,7 +73,7 @@ final class LocalAccountTest extends BrowserCase
         $this->client->submit($form, ['seed' => 'made-up', 'alias' => 'Orbit']);
         self::assertResponseRedirects('/account?status=saved', 303);
         $this->client->followRedirect();
-        self::assertSelectorTextContains('#account-url', 'comet/avatar.png?seed=orbit');
+        self::assertSelectorTextContains('#account-url', '/avatar.png?seed=orbit');
         $after = $this->image($url);
         self::assertNotSame($before, $after);
         self::assertSame($after, $this->image('/comet/avatar.svg?seed=orbit'));
@@ -188,7 +188,9 @@ final class LocalAccountTest extends BrowserCase
         $this->client->request('GET', '/admin');
         self::assertResponseRedirects('/login', 303);
         $this->register();
-        $this->client->request('GET', '/admin/example.zip');
+        $this->client->request('GET', '/admin/styles/pilot/download');
+        self::assertResponseStatusCodeSame(403);
+        $this->client->request('GET', '/admin/styles/sprout/preview');
         self::assertResponseStatusCodeSame(403);
         $this->client->request('POST', '/admin/styles', ['action' => 'delete', 'previous' => 'comet']);
         self::assertResponseStatusCodeSame(403);

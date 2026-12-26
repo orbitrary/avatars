@@ -32,13 +32,13 @@ A batch uses the inputs `sample-0`, `sample-1` and so on. It skips duplicate SVG
 
 ## Use the renderer in an application
 
-The [PHP example](../README.md#use-it-in-php) calls `Avatar::svg()` and saves the returned SVG string. PHP, the CLI and the web service's built-in `comet` style use the same [catalogue](../src/AvatarCatalog.php). Each portrait combines a face with a palette, scarf, background pattern, sky symbol, head angle and position. Its square canvas also supports a circular profile crop.
+The [PHP example](../README.md#use-it-in-php) calls `Avatar::svg()` and saves the returned SVG string. PHP, the CLI and the web service's built-in `comet` style use the same [catalogue](../src/AvatarCatalog.php). Each portrait combines a face with a palette, accessory, background pattern, sky symbol, head angle and position. Its square canvas also supports a circular profile crop.
 
 If you see `Avatar artwork is missing.`, check that the files under `assets/avatar/` are readable and that `assets/` and `src/` share a parent directory. The CLI script only runs from the command line.
 
 ## Customize Comet in PHP
 
-The catalogue includes 21 faces, 22 palettes, 12 background patterns, 12 sky symbols and 8 scarf designs. These give 532,224 combinations before head angle and placement. Call `AvatarCatalog::svg()` directly to control individual features.
+Catalogue v3 includes 30 faces, 22 palettes, 30 background patterns, 12 sky symbols and 20 accessories. These give 4,752,000 combinations before head angle and placement. The existing `scarf` option selects one of eight scarves or twelve objects held over the classic scarf. Call `AvatarCatalog::svg()` directly to control individual features.
 
 ~~~php
 <?php
@@ -50,11 +50,14 @@ use Orbitrary\Comet\AvatarCatalog;
 $svg = AvatarCatalog::svg('person-0042', [
     'face' => 'face-19',
     'palette' => 'lagoon',
+    'pattern' => 'peaks',
     'symbol' => 'satellite',
+    'scarf' => 'camera',
+    'pose' => 'soft-left',
 ]);
 ~~~
 
-`AvatarCatalog::options()` lists the available field and choice IDs with their English labels. The seed determines any omitted choice, along with the head angle and placement. The renderer rejects unknown IDs.
+`AvatarCatalog::options()` lists the available field and choice IDs with their English labels. For `pose`, choose `far-left`, `left`, `soft-left`, `straight`, `soft-right`, `right`, `far-right` or `playful`. The seed determines placement, mirroring and any omitted choice. The renderer rejects unknown IDs.
 
 ### Maintain the artwork
 

@@ -42,18 +42,25 @@ final class AccountController extends AbstractController
     {
         $user = $this->account->requireUser();
         $this->account->check($request, 'account_save');
+        if ($request->request->getString('action') === 'preview') {
+            return $this->page($user, $request);
+        }
         try {
+            $selection = new AvatarSelection($this->styles, $user, $request->request->all(), true);
+            $custom = $selection->style !== '' || $selection->choices !== [];
+            $keep = !$custom && $selection->unavailable;
             $this->portraits->save(
                 $user,
                 $request->request->getString('seed'),
                 $request->request->getString('alias'),
-                AvatarSelection::fromForm($request->request->all()),
+                $keep ? $user->choices : $selection->choices,
+                $custom ? $selection->catalog : ($keep ? $user->style : null),
             );
         } catch (InvalidArgumentException $exception) {
             return $this->page($user, $request, $exception->getMessage());
         }
 
-        return $this->toEditor($request, 'saved');
+        return $this->redirectToRoute('account_editor', ['status' => 'saved'], 303);
     }
 
     #[Route('/account/reset', name: 'account_reset', methods: ['POST'])]
@@ -63,7 +70,7 @@ final class AccountController extends AbstractController
         $this->account->check($request, 'account_reset');
         $this->portraits->save($user, '', $user->alias ?? '', []);
 
-        return $this->toEditor($request, 'reset');
+        return $this->redirectToRoute('account_editor', ['status' => 'reset'], 303);
     }
 
     #[Route('/account/picture', name: 'account_picture', methods: ['POST'])]
@@ -80,7 +87,7 @@ final class AccountController extends AbstractController
         }
         $this->addFlash('success', $remove ? 'picture.removed' : 'picture.uploaded');
 
-        return $this->toEditor($request);
+        return $this->redirectToRoute('account_editor', status: 303);
     }
 
     #[Route('/logout', name: 'account_logout', methods: ['POST'])]
@@ -101,9 +108,9 @@ final class AccountController extends AbstractController
         $source = $this->portraits->uploaded($user);
         if (!$source) {
             try {
-                $choices = AvatarSelection::fromForm($request->query->all());
+                $selection = new AvatarSelection($this->styles, $user, $request->query->all(), true);
                 $seed = $user->generatedSeed(AvatarQuery::seed($request->query->getString('seed')));
-                $source = new ImageSource('svg', $this->styles->draw($this->style($request), $seed, $choices));
+                $source = new ImageSource('svg', $this->styles->draw($selection->catalog, $seed, $selection->choices));
             } catch (InvalidArgumentException) {
                 return new Response(status: 400);
             }
@@ -115,46 +122,34 @@ final class AccountController extends AbstractController
         ]);
     }
 
-    private function toEditor(Request $request, ?string $status = null): Response
+    #[Route('/account/options', name: 'account_options', methods: ['GET'])]
+    public function options(Request $request): Response
     {
-        $params = $status ? ['status' => $status] : [];
-        $style = $this->style($request);
-        if ($style !== 'comet') {
-            $params['style'] = $style;
+        $user = $this->account->requireUser();
+        $style = $request->query->getString('style');
+        $selection = new AvatarSelection($this->styles, $user, ['style' => $style]);
+        if ($style !== $selection->style) {
+            throw $this->createNotFoundException();
         }
 
-        return $this->redirectToRoute('account_editor', $params, 303);
-    }
-
-    private function style(Request $request): string
-    {
-        $input = $request->isMethod('POST') ? $request->request : $request->query;
-        $style = $input->getString('style', 'comet');
-
-        return in_array($style, $this->styles->names(), true) ? $style : 'comet';
+        return $this->render('_appearance.html.twig', ['selection' => $selection]);
     }
 
     private function page(User $user, Request $request, ?string $error = null): Response
     {
-        $style = $this->style($request);
+        $values = $request->isMethod('POST') ? $request->request->all() : ['style' => $request->query->get('style')];
+        $selection = new AvatarSelection($this->styles, $user, $values);
         $format = $user->pictureFormat ?? 'png';
         $shareUrl = $this->urls->image([
-            'style' => $style,
             'format' => $format,
             'seed' => $user->alias ?? $user->email,
         ]);
-        $choices = $user->choices;
-        if ($error && $request->attributes->get('_route') === 'account_save') {
-            $choices = AvatarSelection::known($request->request->all());
-        }
 
         return $this->render('account.html.twig', [
             'user' => $user,
-            'style' => $style,
-            'styles' => $this->styles->names(),
+            'style' => $selection->style,
+            'selection' => $selection,
             'share_url' => $shareUrl,
-            'choices' => $choices,
-            'options' => \Orbitrary\Comet\AvatarCatalog::options(),
             'status' => $request->query->getString('status'),
             'error' => $error,
         ], new Response(status: $error ? 422 : 200));

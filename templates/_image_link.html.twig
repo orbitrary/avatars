@@ -1,0 +1,16 @@
+<div class="image-link">
+    <textarea id="{{ id }}" aria-label="{{ 'integration.url'|trans }}" rows="2"
+        readonly spellcheck="false" dir="ltr">{{ embed_url }}</textarea>
+    <button type="button" {% if generator %}form="generator"{% endif %} title="{{ 'copy.link'|trans }}"
+        data-copy="{{ id }}" data-copied="{{ 'copy.link_done'|trans }}" hidden>
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+            <g>
+                <rect x="8" y="8" width="13" height="13" rx="2.5"/>
+                <path d="M15.5 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8.5a2 2 0 0 0 2 2"/>
+            </g>
+            <path class="check" d="m4 12 5 5L20 6"/>
+        </svg>
+        <span class="sr-only" data-copy-label>{{ 'copy.link'|trans }}</span>
+    </button>
+</div>

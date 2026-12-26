@@ -11,7 +11,8 @@ use SensitiveParameter;
 final readonly class Accounts
 {
     private const SELECT = 'SELECT id, email, verified, admin, provider_id, password IS NOT NULL AS has_password,
-                                    language, revision, seed, alias, choices, picture_format FROM accounts WHERE ';
+                                    language, revision, seed, alias, style, choices, picture_format
+                             FROM accounts WHERE ';
 
     public function __construct(private Database $db)
     {

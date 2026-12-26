@@ -38,6 +38,7 @@ final class SvgArtwork
         if (
             !$root || $root->tagName !== 'svg' || $root->namespaceURI !== 'http://www.w3.org/2000/svg'
             || $doc->getElementsByTagName('*')->length > 4096
+            || $doc->getElementsByTagName('image')->length > 5
         ) {
             throw new InvalidArgumentException('error.svg');
         }
@@ -95,21 +96,40 @@ final class SvgArtwork
 
     private static function check(DOMElement $element, bool $layer, int $depth): bool
     {
-        // A downloaded custom portrait contains one nested viewport per selected layer.
-        $nested = !$layer && $depth === 1 && $element->tagName === 'svg';
+        $name = $element->tagName;
+        if ($depth > 32 || $element->namespaceURI !== 'http://www.w3.org/2000/svg') {
+            throw new InvalidArgumentException('error.svg');
+        }
+        // A downloaded portrait can contain nested vector layers and up to five local bitmaps.
+        if (!$layer && $name === 'image') {
+            self::bitmap($element);
+
+            return true;
+        }
+        $nested = !$layer && $depth > 0 && $name === 'svg';
         if ($nested) {
             self::viewport($element, true);
             $element->setAttribute('preserveAspectRatio', 'xMidYMid slice');
         }
-        $shape = in_array($element->tagName, self::SHAPES, true);
-        if (
-            $depth > 32 || $element->namespaceURI !== 'http://www.w3.org/2000/svg'
-            || ($depth && !$shape && !$nested && !in_array($element->tagName, self::CONTAINERS, true))
-        ) {
+        $shape = in_array($name, self::SHAPES, true);
+        $clip = !$layer && in_array($name, ['mask', 'clipPath'], true);
+        if ($depth && !$shape && !$nested && !$clip && !in_array($name, self::CONTAINERS, true)) {
             throw new InvalidArgumentException('error.svg');
         }
         foreach ($element->attributes as $attribute) {
+            if (!$layer && self::composite($name, $attribute->nodeName, $attribute->value)) {
+                continue;
+            }
             if ($nested && in_array($attribute->nodeName, ['viewBox', 'preserveAspectRatio'], true)) {
+                continue;
+            }
+            if ($attribute->nodeName === 'data-pose') {
+                if (
+                    !$layer || $element->tagName !== 'g' || $element->hasAttribute('transform')
+                    || !in_array($attribute->value, ['head', 'face'], true)
+                ) {
+                    throw new InvalidArgumentException('error.svg');
+                }
                 continue;
             }
             if (!self::allowed($attribute->nodeName, trim($attribute->value), $layer)) {
@@ -119,6 +139,9 @@ final class SvgArtwork
 
         foreach ($element->childNodes as $child) {
             if ($child instanceof DOMElement) {
+                if ($clip && $child->tagName !== ($name === 'mask' ? 'image' : 'path')) {
+                    throw new InvalidArgumentException('error.svg');
+                }
                 $shape = self::check($child, $layer, $depth + 1) || $shape;
             } elseif (!self::annotation($child, $element)) {
                 throw new InvalidArgumentException('error.svg');
@@ -126,6 +149,38 @@ final class SvgArtwork
         }
 
         return $shape;
+    }
+
+    private static function bitmap(DOMElement $element): void
+    {
+        $namespace = 'http://www.w3.org/1999/xlink';
+        if ($element->hasChildNodes() || !$element->hasAttributeNS($namespace, 'href')) {
+            throw new InvalidArgumentException('error.svg');
+        }
+        foreach ($element->attributes as $attribute) {
+            if ($attribute->nodeName === 'xlink:href' && $attribute->namespaceURI === $namespace) {
+                continue;
+            }
+            if (
+                !in_array($attribute->nodeName, ['x', 'y', 'width', 'height'], true)
+                || !preg_match('/\A\d{1,4}\z/', $attribute->value) || (int) $attribute->value > 1024
+            ) {
+                throw new InvalidArgumentException('error.svg');
+            }
+        }
+        $uri = PngArtwork::inline($element->getAttributeNS($namespace, 'href'));
+        $element->setAttributeNS($namespace, 'xlink:href', $uri);
+    }
+
+    private static function composite(string $tag, string $attribute, string $value): bool
+    {
+        return match ($attribute) {
+            'maskUnits' => $tag === 'mask' && $value === 'userSpaceOnUse',
+            'clip-rule' => $tag === 'path' && $value === 'evenodd',
+            'mask', 'clip-path' => $tag === ($attribute === 'mask' ? 'rect' : 'g')
+                && preg_match('/\Aurl\(#[a-z_][\w.-]*\)\z/i', $value) === 1,
+            default => false,
+        };
     }
 
     private static function annotation(DOMNode $node, DOMElement $parent): bool

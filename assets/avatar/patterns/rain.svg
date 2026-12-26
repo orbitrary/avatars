@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768">
+  <g transform="rotate(21 384 384)">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path fill="none" d="M-134 -180v1120" stroke="currentColor" stroke-width="14" stroke-dasharray="95 65"/>
+      <path fill="none" d="M-20 -129v1120" stroke="currentColor" stroke-width="29" stroke-dasharray="134 65"/>
+      <path fill="none" d="M94 -78v1120" stroke="currentColor" stroke-width="17" stroke-dasharray="59 65"/>
+      <path fill="none" d="M208 -27v1120" stroke="currentColor" stroke-width="14" stroke-dasharray="95 65"/>
+      <path fill="none" d="M322 -144v1120" stroke="currentColor" stroke-width="29" stroke-dasharray="134 65"/>
+      <path fill="none" d="M436 -93v1120" stroke="currentColor" stroke-width="17" stroke-dasharray="59 65"/>
+      <path fill="none" d="M550 -42v1120" stroke="currentColor" stroke-width="14" stroke-dasharray="95 65"/>
+      <path fill="none" d="M664 -159v1120" stroke="currentColor" stroke-width="29" stroke-dasharray="134 65"/>
+      <path fill="none" d="M778 -108v1120" stroke="currentColor" stroke-width="17" stroke-dasharray="59 65"/>
+      <path fill="none" d="M892 -57v1120" stroke="currentColor" stroke-width="14" stroke-dasharray="95 65"/>
+    </g>
+  </g>
+</svg>

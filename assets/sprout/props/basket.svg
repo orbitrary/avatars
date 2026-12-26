@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g transform="translate(30.72 23) scale(.88)">
+    <g stroke="#173442" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M149 393Q49 373 93 316Q129 280 163 339L149 369Q120 307 109 349Q104 365 154 367Z" fill="var(--color-2)" stroke-width="8"/>
+      <g transform="translate(512 0) scale(-1 1)">
+        <path d="M149 393Q49 373 93 316Q129 280 163 339L149 369Q120 307 109 349Q104 365 154 367Z" fill="var(--color-2)" stroke-width="8"/>
+      </g>
+      <path d="M111 355L144 463Q154 502 187 502H325Q361 502 368 463L401 355Z" fill="#F1AD6C"/>
+      <path d="M140 422H372M150 457H362" fill="none" stroke="#B5744C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M166 392L191 490M211 392L224 490M256 392V490M301 392L288 490M346 392L321 490" fill="none" stroke="#B5744C" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="105" y="343" width="302" height="43" rx="16" fill="var(--color-1)"/>
+      <path d="M121 374l19-20" fill="none" stroke="#FFF6D9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M157 374l19-20" fill="none" stroke="#FFF6D9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M193 374l19-20" fill="none" stroke="#FFF6D9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M229 374l19-20" fill="none" stroke="#FFF6D9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M265 374l19-20" fill="none" stroke="#FFF6D9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M301 374l19-20" fill="none" stroke="#FFF6D9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M337 374l19-20" fill="none" stroke="#FFF6D9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M373 374l19-20" fill="none" stroke="#FFF6D9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(256 439) scale(1.12)">
+        <path d="M0 29C-63-8-21-46 0-22C21-46 63-8 0 29Z" fill="var(--color-2)" stroke-width="6"/>
+      </g>
+    </g>
+  </g>
+</svg>

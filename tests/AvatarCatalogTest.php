@@ -13,13 +13,21 @@ use PHPUnit\Framework\TestCase;
 
 final class AvatarCatalogTest extends TestCase
 {
+    public function testCometCatalogueSize(): void
+    {
+        $choices = AvatarCatalog::options();
+        self::assertCount(30, $choices['face']);
+        self::assertCount(30, $choices['pattern']);
+        self::assertCount(20, $choices['scarf']);
+    }
+
     public function testTheAutomaticPortraitIsStable(): void
     {
         $portrait = AvatarCatalog::svg('sample-0');
 
         self::assertSame($portrait, Avatar::svg('sample-0'));
         self::assertSame(
-            'c6c12278e07f49032866b6d83e159f9a115000da2f6f9c29ea6f3075f5967524',
+            'db4051ebf65559944db717291b1cce27fff6dd35d1eb577ad970a25c13c7923c',
             hash('sha256', $portrait),
         );
     }

@@ -11,15 +11,17 @@ use ZipArchive;
 /** Read individual bounded entries directly. No archive paths ever reach the filesystem. */
 final class StyleArchive
 {
-    public const MAX_UPLOAD = 4_194_304;
+    public const MAX_UPLOAD = 10_485_760;
+    /** Public style name to bundled directory under assets/. */
+    public const BUNDLED = ['pilot' => 'starter', 'sprout' => 'sprout', 'rover' => 'rover', 'orbit' => 'orbit'];
 
     public static function read(string $path): StylePack
     {
         $zip = new ZipArchive();
-        if (
-            filesize($path) > self::MAX_UPLOAD
-            || $zip->open($path, ZipArchive::RDONLY | ZipArchive::CHECKCONS) !== true
-        ) {
+        if (filesize($path) > self::MAX_UPLOAD) {
+            throw new InvalidArgumentException('error.zip_size');
+        }
+        if ($zip->open($path, ZipArchive::RDONLY | ZipArchive::CHECKCONS) !== true) {
             throw new InvalidArgumentException('error.zip');
         }
         try {
@@ -48,16 +50,17 @@ final class StyleArchive
                 continue;
             }
             StylePack::validatePath($name);
-            if (isset($files[$name]) || $info['size'] > StylePack::MAX_FILE || $info['size'] > $remaining) {
+            $limit = StylePack::maxFile($name);
+            if (isset($files[$name]) || $info['size'] > $limit || $info['size'] > $remaining) {
                 throw new InvalidArgumentException('error.zip_size');
             }
-            $source = $zip->getFromIndex($i, StylePack::MAX_FILE + 1);
+            $source = $zip->getFromIndex($i, $limit + 1);
             if ($source === false || strlen($source) !== $info['size'] || crc32($source) !== $info['crc']) {
                 throw new InvalidArgumentException('error.zip');
             }
             $remaining -= strlen($source);
             try {
-                $files[$name] = StylePack::layer($source);
+                $files[$name] = StylePack::layer($source, $name);
             } catch (InvalidArgumentException $exception) {
                 throw new InvalidLayer($name, $exception);
             }
@@ -66,7 +69,7 @@ final class StyleArchive
         return new StylePack($files);
     }
 
-    /** Accept the four directories at the root or inside one enclosing folder, as produced by Finder. */
+    /** Accept the directories at the root or inside one enclosing folder, as produced by Finder. */
     private static function relativeName(string $name, int $size, ?string &$wrapper): ?string
     {
         if (str_contains($name, '\\') || str_starts_with($name, '/') || preg_match('#(^|/)\.\.?(/|$)#', $name)) {
@@ -98,13 +101,15 @@ final class StyleArchive
         return $system !== ZipArchive::OPSYS_UNIX || in_array($type, [0, 0040000, 0100000], true);
     }
 
-    public static function sample(): StylePack
+    public static function bundled(string $name): StylePack
     {
+        $directory = self::BUNDLED[$name] ?? throw new InvalidArgumentException('error.style_missing');
+        $root = dirname(__DIR__, 2) . '/assets/' . $directory;
         $files = [];
-        foreach (array_keys(StylePack::MINIMUM) as $group) {
-            foreach (glob(dirname(__DIR__, 2) . '/assets/starter/' . $group . '/*.svg') ?: [] as $file) {
-                $files[$group . '/' . basename($file)] = StylePack::layer((string) file_get_contents($file));
-            }
+        foreach (glob($root . '/*/*') ?: [] as $file) {
+            $path = basename(dirname($file)) . '/' . basename($file);
+            StylePack::validatePath($path);
+            $files[$path] = StylePack::layer((string) file_get_contents($file), $path);
         }
 
         return new StylePack($files);
@@ -122,6 +127,9 @@ final class StyleArchive
                 throw new RuntimeException('Cannot open archive.');
             }
             foreach ($pack->files as $name => $source) {
+                if (str_ends_with($name, '.png')) {
+                    $source = base64_decode($source);
+                }
                 if (!$zip->addFromString($name, $source)) {
                     throw new RuntimeException('Cannot add artwork.');
                 }

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768">
+  <g transform="translate(28 325) rotate(-32)">
+    <path d="M0 108Q-93 52 0-98Q92 17 9 104L0-27Z"/>
+  </g>
+  <g transform="translate(44 426) rotate(43) scale(.93)">
+    <path d="M0 108Q-93 52 0-98Q92 17 9 104L0-27Z"/>
+  </g>
+  <g transform="translate(127 198) rotate(15) scale(.75)">
+    <path d="M0 108Q-93 52 0-98Q92 17 9 104L0-27Z"/>
+  </g>
+  <g transform="translate(233 100) rotate(-25) scale(.83)">
+    <path d="M0 108Q-93 52 0-98Q92 17 9 104L0-27Z"/>
+  </g>
+  <g transform="translate(38 555) rotate(-20)">
+    <path d="M0 108Q-93 52 0-98Q92 17 9 104L0-27Z"/>
+  </g>
+  <g transform="translate(345 52) rotate(42) scale(.68)">
+    <path d="M0 108Q-93 52 0-98Q92 17 9 104L0-27Z"/>
+  </g>
+  <g transform="translate(768 0) scale(-1 1)">
+    <g transform="translate(28 325) rotate(-32)">
+      <path d="M0 108Q-93 52 0-98Q92 17 9 104L0-27Z"/>
+    </g>
+    <g transform="translate(44 426) rotate(43) scale(.93)">
+      <path d="M0 108Q-93 52 0-98Q92 17 9 104L0-27Z"/>
+    </g>
+    <g transform="translate(127 198) rotate(15) scale(.75)">
+      <path d="M0 108Q-93 52 0-98Q92 17 9 104L0-27Z"/>
+    </g>
+    <g transform="translate(233 100) rotate(-25) scale(.83)">
+      <path d="M0 108Q-93 52 0-98Q92 17 9 104L0-27Z"/>
+    </g>
+    <g transform="translate(38 555) rotate(-20)">
+      <path d="M0 108Q-93 52 0-98Q92 17 9 104L0-27Z"/>
+    </g>
+    <g transform="translate(345 52) rotate(42) scale(.68)">
+      <path d="M0 108Q-93 52 0-98Q92 17 9 104L0-27Z"/>
+    </g>
+  </g>
+</svg>

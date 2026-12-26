@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect x="0" y="0" width="512" height="512" fill="#DBE1EC"/>
+  <path d="M0 0H202L55 161V309L0 416Z" fill="#A9B1C9"/>
+  <path d="M20 0H153L0 159Z" fill="#8288AA"/>
+  <rect x="22" y="182" width="14" height="109" rx="5" fill="#F8EBCE"/>
+  <rect x="59" y="243" width="47" height="50" rx="7" fill="#8B93B3"/>
+  <rect x="67" y="254" width="24" height="7" rx="2" fill="#E6C691"/>
+  <g transform="translate(512 0) scale(-1 1)">
+    <path d="M0 0H202L55 161V309L0 416Z" fill="#A9B1C9"/>
+    <path d="M20 0H153L0 159Z" fill="#8288AA"/>
+    <rect x="22" y="182" width="14" height="109" rx="5" fill="#F8EBCE"/>
+    <rect x="59" y="243" width="47" height="50" rx="7" fill="#8B93B3"/>
+    <rect x="67" y="254" width="24" height="7" rx="2" fill="#E6C691"/>
+  </g>
+  <rect x="0" y="344" width="512" height="90" fill="#AEB9D0"/>
+  <rect x="0" y="434" width="512" height="128" fill="#939FBC"/>
+  <path d="M34 344L0 393V418L56 344H89L0 477V512H20L124 344H380L491 512H512V477L419 344H447L512 438V398L473 344Z" fill="#E4E7F1"/>
+  <path d="M142 42H353" fill="none" stroke="#F6F4EA" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="250" cy="433" rx="158" ry="20" fill="#122C41" opacity=".12"/>
+</svg>

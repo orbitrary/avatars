@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g data-pose="face">
+    <g transform="translate(30.72 23) scale(.88)">
+      <g transform="translate(195 251)">
+        <ellipse cx="0" cy="-14" rx="10" ry="14" fill="#173442"/>
+        <g transform="rotate(72)">
+          <ellipse cx="0" cy="-14" rx="10" ry="14" fill="#173442"/>
+        </g>
+        <g transform="rotate(144)">
+          <ellipse cx="0" cy="-14" rx="10" ry="14" fill="#173442"/>
+        </g>
+        <g transform="rotate(216)">
+          <ellipse cx="0" cy="-14" rx="10" ry="14" fill="#173442"/>
+        </g>
+        <g transform="rotate(288)">
+          <ellipse cx="0" cy="-14" rx="10" ry="14" fill="#173442"/>
+        </g>
+        <circle cx="0" cy="0" r="10" fill="#FFCC67"/>
+      </g>
+      <circle cx="193" cy="248" r="4" fill="#FFFEFA"/>
+      <g transform="translate(512 0) scale(-1 1)">
+        <g transform="translate(195 251)">
+          <ellipse cx="0" cy="-14" rx="10" ry="14" fill="#173442"/>
+          <g transform="rotate(72)">
+            <ellipse cx="0" cy="-14" rx="10" ry="14" fill="#173442"/>
+          </g>
+          <g transform="rotate(144)">
+            <ellipse cx="0" cy="-14" rx="10" ry="14" fill="#173442"/>
+          </g>
+          <g transform="rotate(216)">
+            <ellipse cx="0" cy="-14" rx="10" ry="14" fill="#173442"/>
+          </g>
+          <g transform="rotate(288)">
+            <ellipse cx="0" cy="-14" rx="10" ry="14" fill="#173442"/>
+          </g>
+          <circle cx="0" cy="0" r="10" fill="#FFCC67"/>
+        </g>
+        <circle cx="193" cy="248" r="4" fill="#FFFEFA"/>
+      </g>
+      <path d="M232 277Q256 302 280 277" fill="none" stroke="#173442" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="165" cy="285" r="6" fill="#FFF6D9"/>
+      <circle cx="181" cy="295" r="4" fill="#FFF6D9"/>
+      <g transform="translate(512 0) scale(-1 1)">
+        <circle cx="165" cy="285" r="6" fill="#FFF6D9"/>
+        <circle cx="181" cy="295" r="4" fill="#FFF6D9"/>
+      </g>
+    </g>
+  </g>
+</svg>

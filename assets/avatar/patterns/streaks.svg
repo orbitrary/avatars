@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768">
+  <g transform="rotate(-27 384 384)">
+    <g stroke-linecap="round" stroke="currentColor">
+      <path d="M-215 21h410m117 0h550" stroke-width="44"/>
+      <path d="M-114 101h447m117 0h550" stroke-width="13"/>
+      <path d="M-13 181h484m117 0h550" stroke-width="19"/>
+      <path d="M88 261h521m117 0h550" stroke-width="57"/>
+      <path d="M-128 341h418m117 0h550" stroke-width="44"/>
+      <path d="M-27 421h455m117 0h550" stroke-width="13"/>
+      <path d="M74 501h492m117 0h550" stroke-width="19"/>
+      <path d="M-142 581h529m117 0h550" stroke-width="57"/>
+      <path d="M-41 661h426m117 0h550" stroke-width="44"/>
+      <path d="M60 741h463m117 0h550" stroke-width="13"/>
+    </g>
+  </g>
+</svg>

@@ -14,6 +14,8 @@ final class Settings implements EnvVarLoaderInterface
         'APP_ENV' => 'dev',
         'APP_DEBUG' => '0',
         'ANALEMMA_PUBLIC_URL' => '',
+        'ANALEMMA_DEFAULT_STYLE' => 'comet',
+        'ANALEMMA_STYLE_VISIBILITY' => '',
         'ANALEMMA_REGISTRATION' => '1',
         'MAILER_DSN' => '',
         'MAILER_FROM' => '',

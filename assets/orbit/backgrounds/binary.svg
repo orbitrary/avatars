@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="cosmos" gradientUnits="userSpaceOnUse" x1="175" y1="5" x2="369" y2="466">
+      <stop offset="0.000" stop-color="#050c21"/>
+      <stop offset="0.500" stop-color="#281739"/>
+      <stop offset="1.000" stop-color="#ac4662"/>
+    </linearGradient>
+  </defs>
+  <rect x="-15" y="-15" width="550" height="550" fill="url(#cosmos)"/>
+  <circle cx="159" cy="214" r="0.32" fill="#99BBF4"/>
+  <circle cx="262" cy="152" r="0.43" fill="#FCE4D7"/>
+  <circle cx="365" cy="325" r="0.53" fill="#99BBF4"/>
+  <circle cx="468" cy="15" r="0.64" fill="#FCE4D7"/>
+  <circle cx="0" cy="299" r="0.74" fill="#99BBF4"/>
+  <circle cx="103" cy="100" r="0.85" fill="#FCE4D7"/>
+  <circle cx="206" cy="136" r="0.95" fill="#99BBF4"/>
+  <circle cx="309" cy="48" r="0.32" fill="#FCE4D7"/>
+  <circle cx="412" cy="195" r="0.43" fill="#99BBF4"/>
+  <circle cx="515" cy="218" r="0.53" fill="#FCE4D7"/>
+  <circle cx="47" cy="117" r="0.64" fill="#99BBF4"/>
+  <circle cx="150" cy="251" r="0.74" fill="#FCE4D7"/>
+  <circle cx="253" cy="261" r="0.85" fill="#99BBF4"/>
+  <circle cx="356" cy="147" r="0.95" fill="#FCE4D7"/>
+  <circle cx="459" cy="268" r="0.32" fill="#99BBF4"/>
+  <circle cx="562" cy="265" r="0.43" fill="#FCE4D7"/>
+  <circle cx="94" cy="138" r="0.53" fill="#99BBF4"/>
+  <circle cx="197" cy="246" r="0.64" fill="#FCE4D7"/>
+  <circle cx="300" cy="230" r="0.74" fill="#99BBF4"/>
+  <circle cx="403" cy="90" r="0.85" fill="#FCE4D7"/>
+  <circle cx="506" cy="185" r="0.95" fill="#99BBF4"/>
+  <circle cx="38" cy="156" r="0.32" fill="#FCE4D7"/>
+  <circle cx="141" cy="3" r="0.43" fill="#99BBF4"/>
+  <circle cx="244" cy="85" r="0.53" fill="#FCE4D7"/>
+  <circle cx="347" cy="43" r="0.64" fill="#99BBF4"/>
+  <circle cx="450" cy="236" r="0.74" fill="#FCE4D7"/>
+  <circle cx="553" cy="305" r="0.85" fill="#99BBF4"/>
+  <circle cx="85" cy="250" r="0.95" fill="#FCE4D7"/>
+  <circle cx="188" cy="71" r="0.32" fill="#99BBF4"/>
+  <circle cx="291" cy="127" r="0.43" fill="#FCE4D7"/>
+  <circle cx="394" cy="59" r="0.53" fill="#99BBF4"/>
+  <circle cx="497" cy="226" r="0.64" fill="#FCE4D7"/>
+  <circle cx="29" cy="269" r="0.74" fill="#99BBF4"/>
+  <circle cx="132" cy="188" r="0.85" fill="#FCE4D7"/>
+  <circle cx="235" cy="342" r="0.95" fill="#99BBF4"/>
+  <circle cx="338" cy="13" r="0.32" fill="#FCE4D7"/>
+  <circle cx="441" cy="278" r="0.43" fill="#99BBF4"/>
+  <circle cx="544" cy="60" r="0.53" fill="#FCE4D7"/>
+  <circle cx="76" cy="77" r="0.64" fill="#99BBF4"/>
+  <circle cx="179" cy="329" r="0.74" fill="#FCE4D7"/>
+  <circle cx="282" cy="98" r="0.85" fill="#99BBF4"/>
+  <circle cx="385" cy="102" r="0.95" fill="#FCE4D7"/>
+  <circle cx="488" cy="341" r="0.32" fill="#99BBF4"/>
+  <circle cx="20" cy="97" r="0.43" fill="#FCE4D7"/>
+  <circle cx="123" cy="88" r="0.53" fill="#99BBF4"/>
+  <circle cx="226" cy="314" r="0.64" fill="#FCE4D7"/>
+  <circle cx="329" cy="57" r="0.74" fill="#99BBF4"/>
+  <circle cx="432" cy="35" r="0.85" fill="#FCE4D7"/>
+  <g transform="translate(48 139) scale(3.75 4.987500000000001)">
+    <path d="M0-1Q.08-.09 1 0Q.09.08 0 1Q-.08.09-1 0Q-.08-.09 0-1Z" fill="#80cfff"/>
+  </g>
+  <g transform="translate(126 37) scale(4.65 6.184500000000001)">
+    <path d="M0-1Q.08-.09 1 0Q.09.08 0 1Q-.08.09-1 0Q-.08-.09 0-1Z" fill="#FFF4DD"/>
+  </g>
+  <g transform="translate(371 30) scale(1.05 1.3965)">
+    <path d="M0-1Q.08-.09 1 0Q.09.08 0 1Q-.08.09-1 0Q-.08-.09 0-1Z" fill="#80cfff"/>
+  </g>
+  <g transform="translate(470 135) scale(1.9500000000000002 2.5935000000000006)">
+    <path d="M0-1Q.08-.09 1 0Q.09.08 0 1Q-.08.09-1 0Q-.08-.09 0-1Z" fill="#FFF4DD"/>
+  </g>
+  <g transform="translate(16 206) scale(2.85 3.7905)">
+    <path d="M0-1Q.08-.09 1 0Q.09.08 0 1Q-.08.09-1 0Q-.08-.09 0-1Z" fill="#80cfff"/>
+  </g>
+  <g transform="translate(495 287) scale(3.75 4.987500000000001)">
+    <path d="M0-1Q.08-.09 1 0Q.09.08 0 1Q-.08.09-1 0Q-.08-.09 0-1Z" fill="#FFF4DD"/>
+  </g>
+  <g transform="translate(423 374) scale(4.65 6.184500000000001)">
+    <path d="M0-1Q.08-.09 1 0Q.09.08 0 1Q-.08.09-1 0Q-.08-.09 0-1Z" fill="#80cfff"/>
+  </g>
+  <g transform="translate(362 108) scale(1.05 1.3965)">
+    <path d="M0-1Q.08-.09 1 0Q.09.08 0 1Q-.08.09-1 0Q-.08-.09 0-1Z" fill="#FFF4DD"/>
+  </g>
+  <g transform="translate(96 307) scale(1.9500000000000002 2.5935000000000006)">
+    <path d="M0-1Q.08-.09 1 0Q.09.08 0 1Q-.08.09-1 0Q-.08-.09 0-1Z" fill="#80cfff"/>
+  </g>
+  <defs>
+    <radialGradient id="blue" gradientUnits="userSpaceOnUse" cx="455" cy="139" r="145">
+      <stop offset="0" stop-color="#29bafd" stop-opacity="0.97"/>
+      <stop offset="0.44" stop-color="#29bafd" stop-opacity="0.30069999999999997"/>
+      <stop offset="1" stop-color="#29bafd" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="455" cy="139" r="145" fill="url(#blue)"/>
+  <defs>
+    <radialGradient id="giant" gradientUnits="userSpaceOnUse" cx="435" cy="232" r="181">
+      <stop offset="0" stop-color="#ff6544" stop-opacity="0.99"/>
+      <stop offset="0.44" stop-color="#ff6544" stop-opacity="0.3069"/>
+      <stop offset="1" stop-color="#ff6544" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="435" cy="232" r="181" fill="url(#giant)"/>
+  <circle cx="455" cy="139" r="24" fill="#7be0ff"/>
+  <circle cx="455" cy="139" r="21" fill="#efffff"/>
+  <circle cx="435" cy="232" r="44" fill="#ffd978"/>
+  <circle cx="435" cy="232" r="40" fill="#fffadd"/>
+  <path d="M461 136L503 121M470 139L489 137M401 248L490 222" fill="none" stroke="#effffb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g opacity="0.65">
+    <path d="M253 250L497 236L472 244L360 246ZM387 207L539 197L475 204ZM414 276L523 261L448 273Z" fill="#ffba7d"/>
+  </g>
+  <path d="M0 316L246 287L401 314L493 291L517 294V512H0Z" fill="#622042"/>
+  <path d="M344 367L400 322L477 318L452 328L525 311V535H57Z" fill="#281431"/>
+</svg>

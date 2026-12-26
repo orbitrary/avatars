@@ -1,8 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <g fill="var(--color-2)" stroke="#192943" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g data-pose="head" fill="var(--color-2)" stroke="#192943" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="256" cy="31" r="23" fill="#fffefa"/>
-    <path d="M124 137Q144 36 256 39Q368 36 388 137Z"/>
-    <rect x="114" y="116" width="284" height="45" rx="18"/>
-    <path d="M177 97Q186 72 211 66" fill="none" stroke="#fffefa"/>
+    <path d="M99 137Q114 25 256 26Q398 25 413 137Z"/>
+    <rect x="92" y="116" width="328" height="45" rx="18"/>
+    <path d="M157 92Q169 66 206 57" fill="none" stroke="#fffefa"/>
+    <path d="M125 131V146M148 131V146M171 131V146M341 131V146M364 131V146M387 131V146" fill="none" stroke-width="6" opacity=".32"/>
   </g>
 </svg>
