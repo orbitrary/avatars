@@ -16,15 +16,23 @@ final readonly class PublicUrls
     {
     }
 
-    /** @param array{style:string, format:string, seed?:string, size?:int} $parameters */
-    public function image(array $parameters): string
+    /** @param array{style?:string, format:string, seed?:string, size?:int} $parameters */
+    public function image(array $parameters, bool $local = false): string
     {
+        $route = 'analemma_image';
+        if (($parameters['style'] ?? '') === '') {
+            $route = 'analemma_default';
+            unset($parameters['style']);
+        }
+        if ($local) {
+            return $this->urls->generate($route, $parameters);
+        }
         $base = $this->settings->get('ANALEMMA_PUBLIC_URL');
         if (!EndpointUrl::site($base)) {
-            return $this->urls->generate('analemma_image', $parameters, UrlGeneratorInterface::ABSOLUTE_URL);
+            return $this->urls->generate($route, $parameters, UrlGeneratorInterface::ABSOLUTE_URL);
         }
 
-        return $this->atBase($base, 'analemma_image', $parameters);
+        return $this->atBase($base, $route, $parameters);
     }
 
     /** Never use the incoming Host header for a link containing an account token. */

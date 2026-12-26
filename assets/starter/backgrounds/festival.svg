@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#30436E"/>
+  <g opacity="0.36">
+    <path fill="var(--color-2)" d="M0 473Q242 110 512 441V512H0Z"/>
+  </g>
+  <g transform="translate(54 169) scale(0.98)">
+    <g transform="rotate(0)">
+      <path fill="none" d="M0-31V-65" stroke="#FFBCCA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="5" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(30)">
+      <path fill="none" d="M0-31V-65" stroke="#FFBCCA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="3" fill="#FFE298"/>
+    </g>
+    <g transform="rotate(60)">
+      <path fill="none" d="M0-31V-65" stroke="#FFBCCA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="5" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(90)">
+      <path fill="none" d="M0-31V-65" stroke="#FFBCCA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="3" fill="#FFE298"/>
+    </g>
+    <g transform="rotate(120)">
+      <path fill="none" d="M0-31V-65" stroke="#FFBCCA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="5" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(150)">
+      <path fill="none" d="M0-31V-65" stroke="#FFBCCA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="3" fill="#FFE298"/>
+    </g>
+    <g transform="rotate(180)">
+      <path fill="none" d="M0-31V-65" stroke="#FFBCCA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="5" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(210)">
+      <path fill="none" d="M0-31V-65" stroke="#FFBCCA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="3" fill="#FFE298"/>
+    </g>
+    <g transform="rotate(240)">
+      <path fill="none" d="M0-31V-65" stroke="#FFBCCA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="5" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(270)">
+      <path fill="none" d="M0-31V-65" stroke="#FFBCCA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="3" fill="#FFE298"/>
+    </g>
+    <g transform="rotate(300)">
+      <path fill="none" d="M0-31V-65" stroke="#FFBCCA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="5" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(330)">
+      <path fill="none" d="M0-31V-65" stroke="#FFBCCA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="3" fill="#FFE298"/>
+    </g>
+    <g transform="translate(0 0) scale(1.1)">
+      <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+    </g>
+  </g>
+  <g transform="translate(435 205) scale(0.81)">
+    <g transform="rotate(0)">
+      <path fill="none" d="M0-31V-65" stroke="#FFE298" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="5" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(30)">
+      <path fill="none" d="M0-31V-65" stroke="#FFE298" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="3" fill="#FFE298"/>
+    </g>
+    <g transform="rotate(60)">
+      <path fill="none" d="M0-31V-65" stroke="#FFE298" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="5" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(90)">
+      <path fill="none" d="M0-31V-65" stroke="#FFE298" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="3" fill="#FFE298"/>
+    </g>
+    <g transform="rotate(120)">
+      <path fill="none" d="M0-31V-65" stroke="#FFE298" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="5" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(150)">
+      <path fill="none" d="M0-31V-65" stroke="#FFE298" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="3" fill="#FFE298"/>
+    </g>
+    <g transform="rotate(180)">
+      <path fill="none" d="M0-31V-65" stroke="#FFE298" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="5" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(210)">
+      <path fill="none" d="M0-31V-65" stroke="#FFE298" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="3" fill="#FFE298"/>
+    </g>
+    <g transform="rotate(240)">
+      <path fill="none" d="M0-31V-65" stroke="#FFE298" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="5" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(270)">
+      <path fill="none" d="M0-31V-65" stroke="#FFE298" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="3" fill="#FFE298"/>
+    </g>
+    <g transform="rotate(300)">
+      <path fill="none" d="M0-31V-65" stroke="#FFE298" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="5" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(330)">
+      <path fill="none" d="M0-31V-65" stroke="#FFE298" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="3" fill="#FFE298"/>
+    </g>
+    <g transform="translate(0 0) scale(1.1)">
+      <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+    </g>
+  </g>
+  <g transform="translate(334 1) scale(0.8)">
+    <g transform="rotate(0)">
+      <path fill="none" d="M0-31V-65" stroke="#ACDFFB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="5" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(30)">
+      <path fill="none" d="M0-31V-65" stroke="#ACDFFB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="3" fill="#FFE298"/>
+    </g>
+    <g transform="rotate(60)">
+      <path fill="none" d="M0-31V-65" stroke="#ACDFFB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="5" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(90)">
+      <path fill="none" d="M0-31V-65" stroke="#ACDFFB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="3" fill="#FFE298"/>
+    </g>
+    <g transform="rotate(120)">
+      <path fill="none" d="M0-31V-65" stroke="#ACDFFB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="5" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(150)">
+      <path fill="none" d="M0-31V-65" stroke="#ACDFFB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="3" fill="#FFE298"/>
+    </g>
+    <g transform="rotate(180)">
+      <path fill="none" d="M0-31V-65" stroke="#ACDFFB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="5" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(210)">
+      <path fill="none" d="M0-31V-65" stroke="#ACDFFB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="3" fill="#FFE298"/>
+    </g>
+    <g transform="rotate(240)">
+      <path fill="none" d="M0-31V-65" stroke="#ACDFFB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="5" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(270)">
+      <path fill="none" d="M0-31V-65" stroke="#ACDFFB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="3" fill="#FFE298"/>
+    </g>
+    <g transform="rotate(300)">
+      <path fill="none" d="M0-31V-65" stroke="#ACDFFB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="5" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(330)">
+      <path fill="none" d="M0-31V-65" stroke="#ACDFFB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="3" fill="#FFE298"/>
+    </g>
+    <g transform="translate(0 0) scale(1.1)">
+      <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+    </g>
+  </g>
+  <g transform="translate(37 364) scale(0.55)">
+    <g transform="rotate(0)">
+      <path fill="none" d="M0-31V-65" stroke="#ACDFFB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="5" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(30)">
+      <path fill="none" d="M0-31V-65" stroke="#ACDFFB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="3" fill="#FFE298"/>
+    </g>
+    <g transform="rotate(60)">
+      <path fill="none" d="M0-31V-65" stroke="#ACDFFB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="5" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(90)">
+      <path fill="none" d="M0-31V-65" stroke="#ACDFFB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="3" fill="#FFE298"/>
+    </g>
+    <g transform="rotate(120)">
+      <path fill="none" d="M0-31V-65" stroke="#ACDFFB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="5" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(150)">
+      <path fill="none" d="M0-31V-65" stroke="#ACDFFB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="3" fill="#FFE298"/>
+    </g>
+    <g transform="rotate(180)">
+      <path fill="none" d="M0-31V-65" stroke="#ACDFFB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="5" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(210)">
+      <path fill="none" d="M0-31V-65" stroke="#ACDFFB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="3" fill="#FFE298"/>
+    </g>
+    <g transform="rotate(240)">
+      <path fill="none" d="M0-31V-65" stroke="#ACDFFB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="5" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(270)">
+      <path fill="none" d="M0-31V-65" stroke="#ACDFFB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="3" fill="#FFE298"/>
+    </g>
+    <g transform="rotate(300)">
+      <path fill="none" d="M0-31V-65" stroke="#ACDFFB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="5" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(330)">
+      <path fill="none" d="M0-31V-65" stroke="#ACDFFB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-86" r="3" fill="#FFE298"/>
+    </g>
+    <g transform="translate(0 0) scale(1.1)">
+      <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+    </g>
+  </g>
+  <g transform="translate(140 89) scale(0.54)">
+    <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+  <g transform="translate(60 291) scale(0.56)">
+    <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+  <g transform="translate(388 81) scale(0.5)">
+    <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+  <g transform="translate(461 341) scale(1.3)">
+    <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+</svg>

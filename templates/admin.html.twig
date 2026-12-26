@@ -18,23 +18,50 @@
         {% endif %}
         <section class="workspace-section stack" id="styles">
             <h2>{{ 'admin.styles'|trans }}</h2>
-            {% for style in styles %}
+            {% set default = fields.ANALEMMA_DEFAULT_STYLE %}
+            {% set visibility = fields.ANALEMMA_STYLE_VISIBILITY %}
+            <form method="post" action="{{ path('admin_settings') }}" class="stack" id="style-settings">
+                <input type="hidden" name="_token" value="{{ csrf_token('admin_settings') }}">
+                <input type="hidden" name="display" value="1">
+                <label class="field" for="ANALEMMA_DEFAULT_STYLE">
+                    {{ 'admin.default_style'|trans }}{% if default.locked %} · {{ 'admin.locked'|trans }}{% endif %}
+                    <select id="ANALEMMA_DEFAULT_STYLE" name="ANALEMMA_DEFAULT_STYLE"{% if default.locked %} disabled{% endif %}>
+                        {% for name in policy.modes|keys %}
+                            <option value="{{ name }}"{% if name == policy.default %} selected{% endif %}>{{ name in supplied_styles ? name|capitalize : name }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                {% if default.value != policy.default %}
+                    <p class="notice notice--error">{{ 'admin.unavailable'|trans({'%name%': policy.default}) }}</p>
+                {% endif %}
+                <p class="field-hint">{{ 'admin.visibility_hint'|trans }}{% if visibility.locked %} {{ 'admin.locked'|trans }}{% endif %}</p>
+            </form>
+            {% for style, mode in policy.modes %}
                 <div class="style-row">
-                    <img width="74" height="74" alt="" src="{{ path('analemma_image', {style: style, format: 'png', seed: 'style-preview', size: 148}) }}">
+                    <img width="74" height="74" alt="" src="{{ path('admin_style_preview', {style: style}) }}">
                     <div>
-                        <h3>{{ style == 'comet' ? 'Comet' : style }}</h3>
-                        <a href="{{ path('home', {style: style}) }}"><code>{{ path('analemma_image', {style: style, format: 'png'}) }}</code></a>
+                        <h3>{{ style in supplied_styles ? style|capitalize : style }}</h3>
+                        {% if mode != 'disabled' %}
+                            <a href="{{ path('analemma_image', {style: style, format: 'png', seed: 'style-preview'}) }}"><code>{{ path('analemma_image', {style: style, format: 'png'}) }}</code></a>
+                        {% endif %}
+                        {% if style in supplied_styles %}<span class="field-hint">{{ 'admin.bundled'|trans }}</span>{% endif %}
                     </div>
-                    {% if style == 'comet' %}
-                        <span class="field-hint">{{ 'admin.default'|trans }}</span>
-                    {% else %}
-                        <div class="action-row">
+                    <div class="action-row">
+                        <select name="ANALEMMA_STYLE_VISIBILITY[{{ style }}]" form="style-settings"
+                            aria-label="{{ 'admin.visibility'|trans({'%name%': style}) }}"{% if visibility.locked %} disabled{% endif %}>
+                            {% for value in ['visible','hidden','disabled'] %}
+                                <option value="{{ value }}"{% if mode == value %} selected{% endif %}>{{ ('admin.' ~ value)|trans }}</option>
+                            {% endfor %}
+                        </select>
+                        {% if style not in supplied_styles %}
                             <a class="button button--outline" href="{{ path('admin_assets', {style: style}) }}">{{ 'admin.assets'|trans }}</a>
+                        {% endif %}
+                        {% if style != 'comet' %}
                             <a href="{{ path('admin_download', {style: style}) }}">{{ 'admin.download'|trans }}</a>
-                        </div>
-                    {% endif %}
+                        {% endif %}
+                    </div>
                 </div>
-                {% if style != 'comet' %}
+                {% if style not in supplied_styles %}
                     <details class="fold">
                         <summary>{{ 'admin.edit'|trans({'%name%': style}) }}</summary>
                         <form class="stack" method="post" action="{{ path('admin_styles') }}" enctype="multipart/form-data">
@@ -53,18 +80,22 @@
                     </details>
                 {% endif %}
             {% endfor %}
+            <button type="submit" class="button button--primary" form="style-settings"{% if default.locked and visibility.locked %} disabled{% endif %}>{{ 'admin.save_styles'|trans }}</button>
             <details class="fold">
                 <summary>{{ 'admin.authentik'|trans }}</summary>
                 <div class="stack">
                     <p class="field-hint">{{ 'admin.authentik_hint'|trans }}</p>
-                    {% for style in styles %}
+                    {% for style in ['']|merge(policy.modes|keys) %}
+                        {% if style == '' or policy.modes[style] != 'disabled' %}
+                        {% set id = style ? 'authentik-' ~ style : 'authentik_root' %}
                         {% set endpoint = urls.image({style: style, format: 'png'}) %}
                         <div class="inline-field">
-                            <code class="share-link" id="authentik-{{ style }}">{{ endpoint }}?email_hash=%(mail_hash)s</code>
+                            <code class="share-link" id="{{ id }}">{{ endpoint }}?email_hash=%(mail_hash)s</code>
                             <button type="button" class="button button--outline" hidden
-                                data-copy="authentik-{{ style }}" data-copied="{{ 'copy.link_done'|trans }}"
-                                aria-label="{{ 'copy.url'|trans }} ({{ style }})">{{ 'copy.url'|trans }}</button>
+                                data-copy="{{ id }}" data-copied="{{ 'copy.link_done'|trans }}"
+                                aria-label="{{ 'copy.url'|trans }} ({{ style ?: 'generator.follow'|trans }})">{{ 'copy.url'|trans }}</button>
                         </div>
+                        {% endif %}
                     {% endfor %}
                 </div>
             </details>
@@ -74,12 +105,15 @@
                 <h2>{{ 'admin.add'|trans }}</h2>
                 <p>{{ 'admin.requirements'|trans }}</p>
                 <p>{{ 'admin.colors'|trans }}</p>
-                <a href="{{ path('admin_sample') }}">{{ 'admin.sample'|trans }}</a>
+                <p>{{ 'admin.copy_style'|trans }}</p>
+                {% if upload_limit is not null %}
+                    <p class="notice">{{ 'admin.upload_limit'|trans({'%size%': upload_limit}) }}</p>
+                {% endif %}
             </div>
             <form class="stack" method="post" action="{{ path('admin_styles') }}" enctype="multipart/form-data">
                 <input type="hidden" name="_token" value="{{ csrf_token('admin_styles') }}">
                 <label class="field">{{ 'admin.name'|trans }}
-                    <input name="name" required maxlength="48" placeholder="pilot" pattern="[a-z][a-z0-9_\-]{0,47}" aria-describedby="style-name-hint">
+                    <input name="name" required maxlength="48" placeholder="pilot-custom" pattern="[a-z][a-z0-9_\-]{0,47}" aria-describedby="style-name-hint">
                     <span class="field-hint" id="style-name-hint">{{ 'admin.name_hint'|trans }}</span>
                 </label>
                 <label class="field">{{ 'admin.archive'|trans }}<input type="file" name="archive" accept=".zip" required></label>

@@ -1,11 +1,11 @@
 function roll(prefix) {
     const bytes = globalThis.crypto.getRandomValues(new Uint8Array(8));
-    return prefix + '-' + Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+    return (prefix || 'avatar') + '-' + Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
 function imageUrl(base, style, format) {
     const url = new URL(base, location.href);
-    url.pathname = url.pathname.replace(/\/[^/]+\/avatar\.(png|svg|jpg)$/, '/' + style + '/avatar.' + format);
+    url.pathname = url.pathname.replace(/\/avatar\.png$/, (style ? '/' + style : '') + '/avatar.' + format);
     return url;
 }
 
@@ -57,6 +57,7 @@ function setupGenerator(form) {
     const size = form.elements.namedItem('size');
     const style = form.elements.namedItem('style');
     const format = form.elements.namedItem('format');
+    const formatHint = form.querySelector('#format-hint');
     const figure = document.querySelector('[data-generated-result]');
     const image = figure.querySelector('[data-generated-image]');
     const error = form.querySelector('[data-generator-error]');
@@ -68,15 +69,6 @@ function setupGenerator(form) {
     const serverErrors = form.querySelector('[data-server-errors]');
     let lastSeed = seed.value;
 
-    shareUrl.addEventListener('focus', () => shareUrl.select());
-    // WebKit can collapse the focus selection after click. Keep manual drag selections intact.
-    shareUrl.addEventListener('click', () => {
-        requestAnimationFrame(() => {
-            if (document.activeElement === shareUrl && shareUrl.selectionStart === shareUrl.selectionEnd) {
-                shareUrl.select();
-            }
-        });
-    });
     renderSnippet(embed, embed.textContent);
 
     seed.addEventListener('input', () => seed.setCustomValidity(''));
@@ -104,6 +96,12 @@ function setupGenerator(form) {
         const params = new URLSearchParams({ seed: seed.value, size: String(pixels) });
         const selected = style.value;
         const extension = format.value;
+        formatHint.hidden = extension !== 'svg' || !style.selectedOptions[0].hasAttribute('data-hybrid');
+        if (formatHint.hidden) {
+            format.removeAttribute('aria-describedby');
+        } else {
+            format.setAttribute('aria-describedby', formatHint.id);
+        }
         const previewUrl = imageUrl(form.dataset.imageEndpoint, selected, extension);
         const embedUrl = imageUrl(form.dataset.embedUrl, selected, extension);
         previewUrl.search = params;
@@ -115,7 +113,7 @@ function setupGenerator(form) {
         lastSeed = seed.value;
         // A click on either action can follow blur before the preview finishes loading.
         download.href = previewUrl.href;
-        download.download = selected + '-avatar.' + extension;
+        download.download = (selected ? selected + '-' : '') + 'avatar.' + extension;
         shareUrl.value = embedUrl.href;
         renderSnippet(embed, `<img src="${embedUrl.href.replaceAll('&', '&amp;')}" alt="${embed.dataset.embedAlt}" width="${pixels}" height="${pixels}">`);
 
@@ -128,7 +126,8 @@ function setupGenerator(form) {
             imageSize.textContent = imageSize.dataset.sizeTemplate.replaceAll('%size%', String(pixels))
                 .replaceAll('%format%', extension === 'jpg' ? 'JPEG' : extension.toUpperCase());
             for (const other of figure.querySelectorAll('.portrait-image--small')) {
-                const url = imageUrl(other.src, selected, 'png');
+                const url = imageUrl(form.dataset.imageEndpoint, selected, 'png');
+                url.search = new URL(other.src).search;
                 if (url.href !== other.src) other.src = url.href;
             }
 
@@ -177,51 +176,96 @@ function setupAccountEditor(form) {
     const style = form.elements.namedItem('style');
     const seed = form.elements.namedItem('seed');
     const dice = form.querySelector('[data-roll]');
-    const link = document.getElementById('account-url');
-    const savedLink = new URL(link.textContent);
-    const comet = form.querySelector('[data-comet]');
+    const fields = form.querySelector('#appearance');
+    const save = form.querySelector('.button--primary');
+    const hint = form.querySelector('[data-automatic-hint]');
+    const error = form.querySelector('[data-account-error]');
     const updatePreview = previewUpdater(
         figure,
         figure.querySelector('[data-account-image]'),
-        form.querySelector('[data-account-error]'),
+        error,
         form.querySelector('[data-account-status]'),
     );
     let lastQuery = '';
+    let activeStyle = style.value;
+    let loading;
+
+    function setupColorDice() {
+        for (const button of fields.querySelectorAll('[data-roll-color]')) {
+            const select = button.closest('.field').querySelector('select');
+            button.hidden = false;
+            button.addEventListener('click', () => {
+                const choices = Array.from(select.options).filter((option) => option.value && !option.selected);
+                select.value = choices[Math.floor(Math.random() * choices.length)].value;
+                select.dispatchEvent(new Event('change', { bubbles: true }));
+            });
+        }
+    }
+
     function render() {
-        comet.hidden = style.value !== 'comet' || Boolean(form.dataset.picture);
-        link.textContent = imageUrl(savedLink, style.value, form.dataset.picture || 'png').href;
-        if (form.dataset.picture || document.activeElement === seed) return;
+        if (form.dataset.picture || document.activeElement === seed || loading) return;
 
         const url = new URL(form.dataset.previewEndpoint, location.href);
         url.searchParams.set('seed', seed.value);
         url.searchParams.set('style', style.value);
-        if (!comet.hidden) {
-            for (const select of comet.querySelectorAll('select')) {
-                if (select.value) url.searchParams.set(select.name, select.value);
-            }
+        for (const select of fields.querySelectorAll('select')) {
+            if (select.value) url.searchParams.set(select.name, select.value);
         }
         if (url.search !== lastQuery) {
             lastQuery = url.search;
             updatePreview(url);
         }
     }
-    comet.hidden = style.value !== 'comet' || Boolean(form.dataset.picture);
-    let renderedSeed = seed.value;
+
     seed.addEventListener('blur', (event) => {
-        if (event.relatedTarget === dice || renderedSeed === seed.value) return;
-        renderedSeed = seed.value;
-        render();
+        if (event.relatedTarget !== dice) render();
     });
-    style.addEventListener('change', () => {
-        for (const field of document.querySelectorAll('[data-shared-style]')) {
-            field.value = style.value;
+    style.addEventListener('change', async () => {
+        loading?.abort();
+        const request = loading = new AbortController();
+        const url = new URL(form.dataset.optionsEndpoint, location.href);
+        url.searchParams.set('style', style.value);
+        save.disabled = true;
+        fields.setAttribute('aria-busy', 'true');
+        try {
+            const response = await fetch(url, { signal: request.signal });
+            if (!response.ok || response.redirected) throw new Error();
+            const fragment = await response.text();
+            if (request !== loading) return;
+            fields.innerHTML = fragment;
+            setupColorDice();
+            activeStyle = style.value;
+            hint.hidden = Boolean(activeStyle);
+            for (const link of document.querySelectorAll('[data-language]')) {
+                const language = new URL(link.href);
+                language.searchParams.set('style', activeStyle);
+                link.href = language.href;
+            }
+        } catch {
+            if (request !== loading) return;
+            style.value = activeStyle;
+            error.textContent = figure.dataset.failed;
+            error.hidden = false;
+            return;
+        } finally {
+            if (request === loading) {
+                loading = null;
+                fields.removeAttribute('aria-busy');
+                save.disabled = false;
+            }
         }
         render();
     });
-    comet.addEventListener('change', render);
+    fields.addEventListener('change', (event) => {
+        const input = event.target;
+        const chip = input.closest('.field')?.querySelector('label circle');
+        if (chip) chip.setAttribute('fill', input.selectedOptions[0].dataset.color || 'none');
+        render();
+    });
+    setupColorDice();
     dice.hidden = false;
     dice.addEventListener('click', () => {
-        seed.value = renderedSeed = roll(style.value);
+        seed.value = roll(style.value);
         render();
     });
 }
@@ -268,6 +312,18 @@ function setupCopyButton(button) {
         caption.textContent = button.dataset.copied;
         button.classList.add('is-copied');
         timer = setTimeout(reset, 2000);
+    });
+}
+
+for (const shareUrl of document.querySelectorAll('.image-link textarea')) {
+    shareUrl.addEventListener('focus', () => shareUrl.select());
+    // WebKit can collapse the focus selection after click. Keep manual drag selections intact.
+    shareUrl.addEventListener('click', () => {
+        requestAnimationFrame(() => {
+            if (document.activeElement === shareUrl && shareUrl.selectionStart === shareUrl.selectionEnd) {
+                shareUrl.select();
+            }
+        });
     });
 }
 

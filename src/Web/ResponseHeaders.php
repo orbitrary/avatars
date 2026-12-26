@@ -19,7 +19,10 @@ final class ResponseHeaders
             $headers->set('Cache-Control', 'private, no-store');
         }
         if ($headers->get('Content-Type') === 'image/svg+xml') {
-            $headers->set('Content-Security-Policy', "default-src 'none'; sandbox; frame-ancestors 'none'");
+            $headers->set(
+                'Content-Security-Policy',
+                "default-src 'none'; img-src data:; sandbox; frame-ancestors 'none'",
+            );
 
             return;
         }

@@ -9,7 +9,9 @@ use Orbitrary\Analemma\Account\Accounts;
 use Orbitrary\Analemma\Configuration\Settings;
 use Orbitrary\Analemma\Configuration\SettingsForm;
 use Orbitrary\Analemma\Database;
+use Orbitrary\Analemma\Style\Styles;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Cache\Adapter\ArrayAdapter;
 
 final class SettingsTest extends TestCase
 {
@@ -27,6 +29,53 @@ final class SettingsTest extends TestCase
             unlink($file);
         }
         rmdir($this->directory);
+    }
+
+    private function form(Settings $settings): SettingsForm
+    {
+        $database = new Database(':memory:');
+
+        $styles = new Styles($database, $settings, new ArrayAdapter());
+
+        return new SettingsForm($settings, $database, dirname(__DIR__, 2), $styles);
+    }
+
+    public function testTheDefaultMustBeAPublishedStyle(): void
+    {
+        $settings = new Settings($this->directory);
+        $form = $this->form($settings);
+        $form->save(['ANALEMMA_DEFAULT_STYLE' => 'rover']);
+        self::assertSame('rover', $settings->get('ANALEMMA_DEFAULT_STYLE'));
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('error.config');
+        $form->save(['ANALEMMA_DEFAULT_STYLE' => 'hidden']);
+    }
+
+    public function testStyleVisibilityUpdatesKeepTheOtherStylesAndRequireAVisibleDefault(): void
+    {
+        $settings = new Settings($this->directory);
+        $form = $this->form($settings);
+        $form->save(['ANALEMMA_STYLE_VISIBILITY' => ['pilot' => 'hidden']]);
+        $form->save(['ANALEMMA_STYLE_VISIBILITY' => ['rover' => 'disabled']]);
+        $expected = 'pilot:hidden,rover:disabled';
+        self::assertSame($expected, $settings->get('ANALEMMA_STYLE_VISIBILITY'));
+        $invalid = [
+            ['ANALEMMA_STYLE_VISIBILITY' => ['comet' => 'hidden']],
+            ['ANALEMMA_STYLE_VISIBILITY' => ['rover' => 'invalid']],
+            ['ANALEMMA_STYLE_VISIBILITY' => ['unknown' => 'hidden']],
+            ['ANALEMMA_STYLE_VISIBILITY' => ['comet' => 'disabled', 'sprout' => 'hidden']],
+            ['ANALEMMA_DEFAULT_STYLE' => 'rover'],
+        ];
+        foreach ($invalid as $values) {
+            try {
+                $form->save($values);
+                self::fail('Invalid style configuration was accepted.');
+            } catch (InvalidArgumentException $exception) {
+                self::assertContains($exception->getMessage(), ['error.config', 'error.default_style']);
+            }
+            self::assertSame('comet', $settings->get('ANALEMMA_DEFAULT_STYLE'));
+            self::assertSame($expected, $settings->get('ANALEMMA_STYLE_VISIBILITY'));
+        }
     }
 
     public function testGeneratedSecretSurvivesFirstRunAndExplicitEnvironmentWins(): void
@@ -48,7 +97,7 @@ final class SettingsTest extends TestCase
             $_ENV['ANALEMMA_REGISTRATION'] = '1';
             $_ENV['OIDC_CLIENT_SECRET'] = 'different-external-credential';
             $settings = new Settings($this->directory);
-            $form = new SettingsForm($settings, new Database(':memory:'), dirname(__DIR__, 2));
+            $form = $this->form($settings);
             self::assertSame('', $form->fields()['OIDC_CLIENT_SECRET']['value']);
             self::assertTrue($form->fields()['ANALEMMA_REGISTRATION']['locked']);
             $form->save(['ANALEMMA_REGISTRATION' => '0', 'OIDC_CLIENT_SECRET' => 'spoofed', 'APP_SECRET' => '']);
@@ -65,7 +114,7 @@ final class SettingsTest extends TestCase
     public function testInvalidSettingsDoNotPartiallyApplyAndSecretsAreNotEchoed(): void
     {
         $settings = new Settings($this->directory);
-        $form = new SettingsForm($settings, new Database(':memory:'), dirname(__DIR__, 2));
+        $form = $this->form($settings);
         $form->save([
             'ANALEMMA_PUBLIC_URL' => 'https://portraits.example.test',
             'MAILER_DSN' => 'smtp://example.test',
@@ -87,7 +136,7 @@ final class SettingsTest extends TestCase
     public function testMailSettingsNeedAnExplicitBaseAndCanBeClearedTogether(): void
     {
         $settings = new Settings($this->directory);
-        $form = new SettingsForm($settings, new Database(':memory:'), dirname(__DIR__, 2));
+        $form = $this->form($settings);
         self::assertSame('', $settings->get('ANALEMMA_PUBLIC_URL'));
         try {
             $form->save(['MAILER_DSN' => 'smtp://example.test']);

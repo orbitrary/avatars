@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#DBF3D0"/>
+  <g opacity="0.36">
+    <g fill="var(--color-1)">
+      <g transform="translate(30 175) rotate(-17)">
+        <path d="M0-57C69-32 64 70 13 62L1-20L-6 63C-61 78-59-26 0-57Z"/>
+      </g>
+      <g transform="translate(145 85) rotate(-45) scale(.8)">
+        <path d="M0-57C69-32 64 70 13 62L1-20L-6 63C-61 78-59-26 0-57Z"/>
+      </g>
+      <g transform="translate(55 302) rotate(33)">
+        <path d="M0-57C69-32 64 70 13 62L1-20L-6 63C-61 78-59-26 0-57Z"/>
+      </g>
+      <g transform="translate(256 21) rotate(68) scale(.78)">
+        <path d="M0-57C69-32 64 70 13 62L1-20L-6 63C-61 78-59-26 0-57Z"/>
+      </g>
+      <g transform="translate(512 0) scale(-1 1)">
+        <g transform="translate(30 175) rotate(-17)">
+          <path d="M0-57C69-32 64 70 13 62L1-20L-6 63C-61 78-59-26 0-57Z"/>
+        </g>
+        <g transform="translate(145 85) rotate(-45) scale(.8)">
+          <path d="M0-57C69-32 64 70 13 62L1-20L-6 63C-61 78-59-26 0-57Z"/>
+        </g>
+        <g transform="translate(55 302) rotate(33)">
+          <path d="M0-57C69-32 64 70 13 62L1-20L-6 63C-61 78-59-26 0-57Z"/>
+        </g>
+        <g transform="translate(256 21) rotate(68) scale(.78)">
+          <path d="M0-57C69-32 64 70 13 62L1-20L-6 63C-61 78-59-26 0-57Z"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g opacity="0.64">
+    <g fill="#6CBE91">
+      <g transform="translate(86 207) rotate(31) scale(.68)">
+        <path d="M0-57C69-32 64 70 13 62L1-20L-6 63C-61 78-59-26 0-57Z"/>
+      </g>
+      <g transform="translate(12 371) rotate(-48) scale(1.16)">
+        <path d="M0-57C69-32 64 70 13 62L1-20L-6 63C-61 78-59-26 0-57Z"/>
+      </g>
+      <g transform="translate(512 0) scale(-1 1)">
+        <g transform="translate(86 207) rotate(31) scale(.68)">
+          <path d="M0-57C69-32 64 70 13 62L1-20L-6 63C-61 78-59-26 0-57Z"/>
+        </g>
+        <g transform="translate(12 371) rotate(-48) scale(1.16)">
+          <path d="M0-57C69-32 64 70 13 62L1-20L-6 63C-61 78-59-26 0-57Z"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(385 36) scale(0.63)">
+    <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+  <g transform="translate(462 241) scale(0.76)">
+    <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+  <g transform="translate(69 95) scale(0.85)">
+    <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+  <g transform="translate(66 411) scale(1)">
+    <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+</svg>

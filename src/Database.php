@@ -12,6 +12,8 @@ use Throwable;
 /** One connection for users, confirmation challenges, styles and sign-in limits. */
 final class Database
 {
+    private const VERSION = 3;
+
     private PDO $connection;
 
     public function __construct(string $databasePath)
@@ -30,9 +32,27 @@ final class Database
             chmod($databasePath, 0600);
         }
         $this->connection->exec('PRAGMA foreign_keys = ON');
-        if (!$this->run('PRAGMA user_version')->fetchColumn()) {
-            $this->connection->exec((string) file_get_contents(dirname(__DIR__) . '/config/database.sql'));
+        if ($this->run('PRAGMA user_version')->fetchColumn() < self::VERSION) {
+            $this->write($this->upgrade(...));
         }
+    }
+
+    private function upgrade(): void
+    {
+        $version = (int) $this->run('PRAGMA user_version')->fetchColumn();
+        if ($version >= self::VERSION) {
+            return;
+        }
+        if ($version === 1) {
+            $this->connection->exec('ALTER TABLE accounts ADD COLUMN style TEXT');
+        }
+        if (in_array($version, [1, 2], true)) {
+            $this->connection->exec('ALTER TABLE styles ADD COLUMN hybrid INTEGER NOT NULL DEFAULT 0');
+            // Only hybrid archives contain this required layer. Check existing packs once during the upgrade.
+            $this->run('UPDATE styles SET hybrid = 1 WHERE instr(assets, ?) > 0', ['"visors/clear.svg":']);
+        }
+        $this->connection->exec((string) file_get_contents(dirname(__DIR__) . '/config/database.sql'));
+        $this->connection->exec('PRAGMA user_version = ' . self::VERSION);
     }
 
     /** An administrator can switch to a new path only by copying this complete database. */

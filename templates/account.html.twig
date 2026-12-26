@@ -1,9 +1,9 @@
 {% extends 'base.html.twig' %}
 {% block title %}{{ 'account.title'|trans }}{% endblock %}
 {% block content %}
-    {% set rejected = error and app.request.attributes.get('_route') == 'account_save' %}
-    {% set seed = rejected ? app.request.request.getString('seed') : user.seed %}
-    {% set alias = rejected ? app.request.request.getString('alias') : user.alias %}
+    {% set submitted = app.request.attributes.get('_route') == 'account_save' %}
+    {% set seed = submitted ? app.request.request.getString('seed') : user.seed %}
+    {% set alias = submitted ? app.request.request.getString('alias') : user.alias %}
     <section class="shell workspace" aria-labelledby="account-title">
         <div class="account-intro">
             <div>
@@ -18,7 +18,7 @@
             <p class="notice notice--success" role="status">{{ (status == 'reset' ? 'account.reset_done' : 'account.saved')|trans }}</p>
         {% endif %}
         <div class="account-layout">
-            <figure class="portrait" data-account-result
+            <figure class="portrait" data-account-result aria-label="{{ 'preview.title'|trans }}"
                 data-failed="{{ 'preview.failed'|trans }}" data-updated="{{ 'preview.updated'|trans }}">
                 <div class="stage stage--account">
                     <span class="orbit orbit--wide" aria-hidden="true"></span>
@@ -26,28 +26,37 @@
                     <span class="spark spark--red" aria-hidden="true"></span>
                     <span class="spark spark--blue" aria-hidden="true"></span>
                     <span class="satellite" aria-hidden="true"></span>
-                    <img class="portrait-image portrait-image--main" src="{{ path('account_preview', choices|merge({style: style, seed: seed})) }}"
+                    <img class="portrait-image portrait-image--main" src="{{ path('account_preview', selection.choices|merge({style: style, seed: seed})) }}"
                         data-account-image alt="{{ 'preview.account_alt'|trans }}" width="512" height="512">
                 </div>
                 <figcaption class="portrait-caption">
-                    <strong>{{ 'preview.title'|trans }}</strong>
-                    <div class="style-select">
-                        <label for="style">{{ 'generator.style'|trans }}</label>
-                        <select name="style" id="style" form="avatar-form">
-                            {% for name in styles %}
-                                <option value="{{ name }}"{% if name == style %} selected{% endif %}>{{ name == 'comet' ? 'Comet' : name }}</option>
-                            {% endfor %}
-                        </select>
-                    </div>
+                    <label for="account-url">{{ 'account.url'|trans }}</label>
+                    {% include '_image_link.html.twig' with {id: 'account-url', generator: false, embed_url: share_url} %}
+                    <span class="field-hint">{{ 'account.share'|trans }}</span>
                 </figcaption>
             </figure>
             <div class="editor stack">
                 <form id="avatar-form" class="stack" action="{{ path('account_save') }}" method="post" data-account-editor
-                      data-preview-endpoint="{{ path('account_preview') }}" data-picture="{{ user.pictureFormat }}">
+                      data-preview-endpoint="{{ path('account_preview') }}" data-options-endpoint="{{ path('account_options') }}"
+                      data-picture="{{ user.pictureFormat }}">
                     <input type="hidden" name="_token" value="{{ csrf_token('account_save') }}">
                     {% if user.pictureFormat %}
                         <p class="notice notice--success">{{ 'picture.active'|trans({'%format%': user.pictureFormat|upper}) }}</p>
                     {% endif %}
+                    {% if selection.unavailable %}
+                        <p class="notice">{{ 'account.unavailable'|trans }}</p>
+                    {% endif %}
+                    <div class="field">
+                        <label for="style">{{ 'generator.style'|trans }}</label>
+                        <select name="style" id="style" aria-controls="appearance">
+                            {% set name = selection.default %}
+                            <option value=""{% if style == '' %} selected{% endif %}>{{ 'account.default'|trans({'%name%': name in supplied_styles ? name|capitalize : name}) }}</option>
+                            {% for name in selection.styles %}
+                                <option value="{{ name }}"{% if name == style %} selected{% endif %}>{{ name in supplied_styles ? name|capitalize : name }}</option>
+                            {% endfor %}
+                        </select>
+                        <noscript><button class="button button--outline" name="action" value="preview">{{ 'account.preview'|trans }}</button></noscript>
+                    </div>
                     <div class="field">
                         <label for="seed">{{ 'account.seed'|trans }}</label>
                         <div class="inline-field">
@@ -57,35 +66,25 @@
                         </div>
                         <span class="field-hint" id="seed-hint">{{ 'account.seed_hint'|trans }}</span>
                     </div>
+                    <details class="fold" data-appearance{% if not user.pictureFormat %} open{% endif %}>
+                        <summary>{{ 'account.appearance'|trans }}</summary>
+                        <div id="appearance" class="editor-fields">
+                            {% include '_appearance.html.twig' %}
+                        </div>
+                        <p class="field-hint" data-automatic-hint{% if style %} hidden{% endif %}>{{ 'account.pin'|trans }}</p>
+                    </details>
                     <div class="field">
                         <label for="alias">{{ 'account.alias'|trans }}</label>
                         <input id="alias" name="alias" value="{{ alias }}" maxlength="128" spellcheck="false" autocomplete="off" aria-describedby="alias-hint">
                         <span class="field-hint" id="alias-hint">{{ 'account.alias_hint'|trans }}</span>
                     </div>
-                    <details class="fold" data-comet{% if choices %} open{% endif %}>
-                        <summary>{{ 'account.appearance'|trans }}</summary>
-                        <div class="editor-fields">
-                            {% for name, entries in options %}
-                                <div class="field">
-                                    <label for="appearance-{{ name }}">{{ ('catalog.' ~ name ~ '.label')|trans }}</label>
-                                    <select id="appearance-{{ name }}" name="{{ name }}">
-                                        <option value="">{{ 'account.automatic'|trans }}</option>
-                                        {% for id in entries|keys %}
-                                            <option value="{{ id }}"{% if choices[name]|default('') is same as(id) %} selected{% endif %}>{{ ('catalog.' ~ name ~ '.' ~ id)|trans }}</option>
-                                        {% endfor %}
-                                    </select>
-                                </div>
-                            {% endfor %}
-                        </div>
-                    </details>
                     <p class="notice notice--error" data-account-error role="alert" hidden></p>
                     <span class="sr-only" data-account-status role="status"></span>
                     <button class="button button--primary" type="submit">{{ 'account.save'|trans }}</button>
                 </form>
-                {% if choices or user.seed is not same as('') %}
+                {% if user.style or user.seed is not same as('') %}
                     <form class="stack" action="{{ path('account_reset') }}" method="post">
                         <input type="hidden" name="_token" value="{{ csrf_token('account_reset') }}">
-                        <input type="hidden" name="style" value="{{ style }}" data-shared-style>
                         <button class="button button--outline" type="submit">{{ 'account.reset'|trans }}</button>
                     </form>
                 {% endif %}
@@ -96,7 +95,6 @@
             <p>{{ 'picture.hint'|trans }}</p>
             <form method="post" action="{{ path('account_picture') }}" class="inline-field" enctype="multipart/form-data">
                 <input type="hidden" name="_token" value="{{ csrf_token('account_picture') }}">
-                <input type="hidden" name="style" value="{{ style }}" data-shared-style>
                 <div class="field">
                     <label class="sr-only" for="picture">{{ 'picture.title'|trans }}</label>
                     <input type="file" id="picture" name="picture" accept=".png,.jpg,.jpeg,.svg" required>
@@ -106,14 +104,6 @@
                     <button class="button button--outline" type="submit" formnovalidate name="action" value="remove">{{ 'picture.remove'|trans }}</button>
                 {% endif %}
             </form>
-        </section>
-        <section class="workspace-section stack">
-            <h2>{{ 'account.url'|trans }}</h2>
-            <p>{{ 'account.share'|trans }}</p>
-            <div class="inline-field">
-                <code class="share-link" id="account-url">{{ share_url }}</code>
-                <button class="button button--outline" type="button" data-copy="account-url" data-copied="{{ 'copy.link_done'|trans }}" hidden>{{ 'copy.url'|trans }}</button>
-            </div>
         </section>
     </section>
 {% endblock %}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g transform="translate(256 256) scale(.958) translate(-256 -256)">
+    <g transform="translate(368 373) rotate(-12) scale(0.96)">
+      <rect x="-42" y="-50" width="35" height="21" rx="6" fill="#FF6554" stroke="#122C41" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-2" y="-61" width="47" height="31" rx="6" fill="#64889F" stroke="#122C41" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-63" y="-38" width="130" height="91" rx="15" fill="#FFFBED" stroke="#122C41" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-58" y="-10" width="120" height="40" fill="var(--color-1)"/>
+      <circle cx="0" cy="9" r="38" fill="#345373" stroke="#122C41" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="9" r="29" fill="#122C41"/>
+      <circle cx="0" cy="9" r="24" fill="#48E2DE"/>
+      <circle cx="3" cy="10" r="19" fill="#122C41"/>
+      <circle cx="-6" cy="2" r="8" fill="#FFFBED"/>
+      <circle cx="9" cy="17" r="4" fill="#FFFEFA"/>
+      <rect x="37" y="-26" width="20" height="12" rx="2" fill="#FFC554" stroke="#122C41" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

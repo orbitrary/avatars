@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g transform="translate(256 256) scale(.958) translate(-256 -256)">
+    <g data-pose="face">
+      <g transform="translate(256 184) scale(.91) translate(-256 -195)">
+        <path d="M139 203L166 177H346L372 202L350 226H162Z" fill="#64889F" stroke="#122C41" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="255" cy="195" r="58" fill="#B4D2DC" stroke="#122C41" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="255" cy="195" r="49" fill="#122C41" stroke="#122C41" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="255" cy="195" r="41" fill="#48E2DE"/>
+        <circle cx="260" cy="189" r="34" fill="#122C41"/>
+        <circle cx="245" cy="179" r="14" fill="#FDFEF8"/>
+        <circle cx="269" cy="199" r="6" fill="#FFFEFA"/>
+        <path d="M234 213L250 221" fill="none" stroke="#345373" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="172" cy="201" r="12" fill="#122C41"/>
+        <circle cx="172" cy="201" r="6" fill="#FFC554"/>
+        <g transform="translate(512 0) scale(-1 1)">
+          <circle cx="172" cy="201" r="12" fill="#122C41"/>
+          <circle cx="172" cy="201" r="6" fill="#FFC554"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

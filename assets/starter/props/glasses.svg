@@ -1,10 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <g fill="var(--color-2)" stroke="#192943" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
-    <g fill="#ffffff" fill-opacity=".26">
-    <rect x="152" y="195" width="91" height="70" rx="27"/>
-    <rect x="269" y="195" width="91" height="70" rx="27"/>
+  <g data-pose="face" fill="none" stroke="#192943" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M244 221Q256 213 268 221M150 219L129 209M362 219L383 209"/>
+    <g stroke-width="13" fill="#ffffff" fill-opacity=".18">
+      <rect x="152" y="195" width="91" height="70" rx="27"/>
+      <rect x="269" y="195" width="91" height="70" rx="27"/>
     </g>
-    <path d="M244 221Q256 213 268 221M150 219 129 209M362 219 383 209" fill="none"/>
+    <g stroke="var(--color-2)" stroke-width="6">
+      <rect x="152" y="195" width="91" height="70" rx="27"/>
+      <rect x="269" y="195" width="91" height="70" rx="27"/>
+    </g>
     <path d="M175 207 164 221M292 207 281 221" stroke="#fffefa" stroke-width="5"/>
   </g>
 </svg>

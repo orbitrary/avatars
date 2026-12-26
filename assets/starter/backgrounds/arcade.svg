@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#E8DDFF"/>
+  <g opacity="0.59">
+    <g fill="var(--color-1)">
+      <g transform="translate(21 107)">
+        <path d="M0 0H28V28H54V54H28V81H0V54H-28V28H0Z"/>
+      </g>
+      <g transform="translate(118 63)">
+        <path d="M0 0H28V28H54V54H28V81H0V54H-28V28H0Z"/>
+      </g>
+      <g transform="translate(215 131)">
+        <path d="M0 0H28V28H54V54H28V81H0V54H-28V28H0Z"/>
+      </g>
+      <g transform="translate(312 59)">
+        <path d="M0 0H28V28H54V54H28V81H0V54H-28V28H0Z"/>
+      </g>
+      <g transform="translate(409 88)">
+        <path d="M0 0H28V28H54V54H28V81H0V54H-28V28H0Z"/>
+      </g>
+    </g>
+  </g>
+  <g opacity="0.45">
+    <path fill="var(--color-2)" d="M0 314H32V282H64V250H96V218H160V512H0Z"/>
+    <g transform="translate(512 0) scale(-1 1)">
+      <path fill="var(--color-2)" d="M0 314H32V282H64V250H96V218H160V512H0Z"/>
+    </g>
+  </g>
+  <path fill="#FFFEFA" d="M19 351H44V326H69V351H94V377H69V402H44V377H19Z"/>
+  <g transform="translate(512 0) scale(-1 1)">
+    <path fill="#FFFEFA" d="M19 351H44V326H69V351H94V377H69V402H44V377H19Z"/>
+  </g>
+</svg>

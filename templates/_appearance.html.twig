@@ -1,0 +1,52 @@
+{% set catalog = selection.catalog %}
+{% set bundled = catalog in constant('Orbitrary\\Analemma\\Style\\StyleArchive::BUNDLED')|keys %}
+{% set colors = constant('Orbitrary\\Analemma\\Style\\StylePack::COLORS') %}
+{% set hybrid = selection.options.visor is defined %}
+<input type="hidden" name="catalog" value="{{ catalog }}">
+{% for name, ids in selection.options %}
+    {% set current = selection.choices[name]|default('') %}
+    {% set color = name in ['color1', 'color2'] %}
+    {% set translated = bundled or catalog == 'comet' or name == 'pose' or color %}
+    {% set field = catalog == 'comet' ? 'catalog.' ~ name : 'parts.' ~ name %}
+    {% if bundled and not color %}
+        {% set field = 'sets.' ~ catalog ~ '.' ~ name %}
+    {% elseif hybrid and not color %}
+        {% set field = 'sets.orbit.' ~ name %}
+    {% endif %}
+    {% set label = (field ~ '.label')|trans %}
+    <div class="field{% if color %} field--color{% endif %}">
+        <label for="appearance-{{ name }}">
+            {{ label }}
+            {% if color %}
+                <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
+                    <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-opacity=".35" fill="{{ colors[current]|default('none') }}"/>
+                </svg>
+            {% endif %}
+        </label>
+        {% if color %}
+            {% set roll = 'account.roll_color'|trans({'%color%': label}) %}
+            <button type="button" class="color-roll" data-roll-color hidden title="{{ roll }}"
+                    aria-label="{{ roll }}" aria-controls="appearance-{{ name }}">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="8" cy="8" r="1.5"/><circle cx="16" cy="8" r="1.5"/>
+                    <circle cx="12" cy="12" r="1.5"/>
+                    <circle cx="8" cy="16" r="1.5"/><circle cx="16" cy="16" r="1.5"/>
+                </svg>
+            </button>
+        {% endif %}
+        <div>
+            <select id="appearance-{{ name }}" name="{{ name }}">
+                <option value="">{{ 'account.automatic'|trans }}</option>
+                {% for id in ids %}
+                    {% set key = color ? 'parts.colors.' ~ id : (name == 'pose' and catalog != 'comet' ? 'parts.pose.' ~ id : field ~ '.' ~ id) %}
+                    {% set fixed = hybrid and ((name == 'visor' and id in ['clear','bare']) or (name in ['prop','special'] and id == 'none')) %}
+                    <option value="{{ id }}"{% if current is same as(id) %} selected{% endif %}{% if color %} data-color="{{ colors[id] }}"{% endif %}>{{ translated or fixed ? key|trans : id|replace({'-': ' ', '_': ' '})|capitalize }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+{% endfor %}
+{% if hybrid %}
+    <p class="field-hint" data-orbit-note>{{ 'account.visor_hint'|trans }} {{ 'generator.svg_hint'|trans }}</p>
+{% endif %}

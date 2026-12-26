@@ -30,12 +30,15 @@ final class HomeController extends AbstractController
         $user = $this->account->current();
         $query['seed'] ??= $user->alias ?? $user->email ?? 'nova@example.org';
         [$avatar, $errors] = AvatarQuery::forPlayground($query);
-        $styles = $this->styles->names();
-        $style = $query['style'] ?? 'comet';
+        $policy = $this->styles->visibility();
+        $style = $query['style'] ?? '';
         $format = $query['format'] ?? $user->pictureFormat ?? 'png';
-        if (!in_array($style, $styles, true) || !is_string($format) || !isset(ImageSource::TYPES[$format])) {
+        if (
+            !in_array($style, ['', ...$policy->visible], true)
+            || !is_string($format) || !isset(ImageSource::TYPES[$format])
+        ) {
             $errors[] = 'error.choice';
-            $style = 'comet';
+            $style = '';
             $format = 'png';
         }
         $params = ['style' => $style, 'format' => $format, 'seed' => $avatar->seed, 'size' => $avatar->size];
@@ -43,18 +46,23 @@ final class HomeController extends AbstractController
         $roll = ($query['surprise'] ?? null) === '1';
         if ($roll || $avatar->seed === '') {
             // A download must reproduce the preview even when the embed deliberately stays random.
-            $preview['seed'] = $style . '-' . bin2hex(random_bytes(8));
+            $preview['seed'] = ($style ?: 'avatar') . '-' . bin2hex(random_bytes(8));
             if ($roll) {
                 return $this->redirectToRoute('home', $preview);
             }
         }
 
+        // A profile link can resolve to any published style, including a hidden one.
+        $hybrids = array_filter($this->styles->hybrids(), $policy->published(...));
+
         return $this->render('home.html.twig', $params + [
             'updates' => $this->updates->enabled() ? $this->updates->check($manual) : null,
             'manual_check' => $manual,
-            'styles' => $styles,
+            'styles' => $policy->visible,
+            'hybrids' => $hybrids ? ['', ...$hybrids] : [],
             'formats' => array_keys(ImageSource::TYPES),
-            'image_url' => $this->generateUrl('analemma_image', $preview),
+            'image_url' => $this->urls->image($preview, true),
+            'urls' => $this->urls,
             'embed_url' => $this->urls->image($params),
             'errors' => $errors,
         ], new Response(status: $errors ? 400 : 200));

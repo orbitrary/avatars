@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g data-pose="face">
+    <g transform="translate(30.72 23) scale(.88)">
+      <path d="M170 228L178 237M183 219L188 229" fill="none" stroke="#173442" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="197" cy="250" rx="22" ry="25" fill="#173442"/>
+      <circle cx="190" cy="239" r="8" fill="#FFFEFA"/>
+      <circle cx="201" cy="259" r="5" fill="#87E0DB"/>
+      <g transform="translate(512 0) scale(-1 1)">
+        <path d="M170 228L178 237M183 219L188 229" fill="none" stroke="#173442" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="197" cy="250" rx="22" ry="25" fill="#173442"/>
+        <circle cx="190" cy="239" r="8" fill="#FFFEFA"/>
+        <circle cx="201" cy="259" r="5" fill="#87E0DB"/>
+      </g>
+      <path d="M165 286L172 275M182 287L189 276" fill="none" stroke="#FFF6D9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(512 0) scale(-1 1)">
+        <path d="M165 286L172 275M182 287L189 276" fill="none" stroke="#FFF6D9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <path d="M242 282Q256 296 270 282" fill="none" stroke="#173442" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

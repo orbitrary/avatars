@@ -2,6 +2,35 @@
 
 ## [Unreleased]
 
+### v0.2.2
+
+#### Changed
+
+- Offer each of Orbit's six spacesuits in its original finish and in graphite. All 12 variants support the same eight helmet options and two independent colors.
+
+#### Fixed
+
+- Keep the crew member and helmet interior visible behind all six mirrored visors in Orbit. Reflections now follow the curve of the glass and fade near the eyes in SVG, PNG and JPEG.
+
+### v0.2.1
+
+#### Added
+
+- Ship Pilot, Sprout and Rover with six characters, 30 faces, 30 backgrounds and 20 props each. Administrators can download these ZIPs and publish editable copies under their own names. All supplied styles are read-only.
+- Add Orbit with 20 crew members, 30 scenes and six spacesuits. Choose a clear helmet, one of six reflections or no helmet. Combine 12 optional objects with four suit extras, two directions and two independent colors.
+- Support [hybrid style packs](docs/Orbit.md) with SVG artwork, transparent PNGs and two color masks per suit. Validate matching layers and helmet guides on import. Embed the PNGs in SVG downloads so profile links keep working across styles. The generator and editor explain the bitmap layers.
+- Allow exported Orbit SVGs as profile pictures within the existing upload limits.
+- Add eight poses to Pilot, Sprout and Rover. Style authors can mark SVG groups with `data-pose="head"` or `data-pose="face"` to keep features and accessories aligned. The editor offers separate dice buttons for the two colors in vector and hybrid packs.
+- Let administrators choose the default style and hide individual styles with or without keeping direct links active.
+- Let account owners choose a style and individual features, including Comet's head angle. Preview changes and copy the saved profile link in the editor.
+
+#### Changed
+
+- Make `/avatar.svg`, `/avatar.png` and `/avatar.jpg` follow the profile or the configured default. Use these links in the generator and the first Authentik template. Named style URLs still select a specific generator.
+- Expand Comet to 30 faces, 30 background patterns and 20 accessories, including 12 objects held in the cat's paws. Catalogue v3 reassigns automatic portraits once at the existing URLs.
+- Allow style ZIPs up to 10 MiB and 12 MiB of expanded artwork. Set project upload limits for Symfony CLI and report lower PHP limits in administration. Personal images retain the 1 MiB limit.
+- Use softer colors for the 30 Rover scenes to keep the character distinct at small sizes.
+
 ### v0.2.0
 
 #### Added

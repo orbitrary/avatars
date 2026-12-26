@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect x="0" y="0" width="512" height="512" fill="#D5E9F0"/>
+  <circle cx="158" cy="72" r="48" fill="#F9FAF4"/>
+  <path d="M0 241L69 133L233 249L332 158L399 92L512 204V412H0Z" fill="#A8C1D7"/>
+  <path d="M0 200L69 131L125 171L60 161L51 181L43 173ZM348 142L398 90L462 152L400 128L395 149L378 122Z" fill="#F9FAF4"/>
+  <path d="M0 371Q184 302 512 358V512H0Z" fill="#EFF7F7"/>
+  <g transform="translate(43 312) rotate(0) scale(1.5)">
+    <path d="M0-102L-32-53H-20L-45-7H-8V8H9V-7H46L21-53H34Z" fill="#859BB7"/>
+  </g>
+  <g transform="translate(84 340) rotate(0) scale(0.88)">
+    <path d="M0-102L-32-53H-20L-45-7H-8V8H9V-7H46L21-53H34Z" fill="#A3BEC9"/>
+  </g>
+  <g transform="translate(441 312) rotate(0) scale(1.17)">
+    <path d="M0-102L-32-53H-20L-45-7H-8V8H9V-7H46L21-53H34Z" fill="#859BB7"/>
+  </g>
+  <g transform="translate(478 334) rotate(0) scale(1.35)">
+    <path d="M0-102L-32-53H-20L-45-7H-8V8H9V-7H46L21-53H34Z" fill="#7996AE"/>
+  </g>
+  <path d="M0 343Q272 427 512 306V412Q178 387 0 412Z" fill="#E3F1F4"/>
+  <circle cx="43" cy="23" r="2.8" fill="#F9FAF4"/>
+  <circle cx="156" cy="102" r="4.199999999999999" fill="#F9FAF4"/>
+  <circle cx="269" cy="181" r="5.6" fill="#F9FAF4"/>
+  <circle cx="382" cy="260" r="2.8" fill="#F9FAF4"/>
+  <circle cx="495" cy="48" r="4.199999999999999" fill="#F9FAF4"/>
+  <circle cx="128" cy="127" r="5.6" fill="#F9FAF4"/>
+  <circle cx="241" cy="206" r="2.8" fill="#F9FAF4"/>
+  <circle cx="354" cy="285" r="4.199999999999999" fill="#F9FAF4"/>
+  <circle cx="467" cy="73" r="5.6" fill="#F9FAF4"/>
+  <circle cx="100" cy="152" r="2.8" fill="#F9FAF4"/>
+  <circle cx="213" cy="231" r="4.199999999999999" fill="#F9FAF4"/>
+  <circle cx="326" cy="310" r="5.6" fill="#F9FAF4"/>
+  <circle cx="439" cy="98" r="2.8" fill="#F9FAF4"/>
+  <circle cx="72" cy="177" r="4.199999999999999" fill="#F9FAF4"/>
+  <circle cx="185" cy="256" r="5.6" fill="#F9FAF4"/>
+  <circle cx="298" cy="44" r="2.8" fill="#F9FAF4"/>
+  <circle cx="411" cy="123" r="4.199999999999999" fill="#F9FAF4"/>
+  <circle cx="44" cy="202" r="5.6" fill="#F9FAF4"/>
+  <circle cx="157" cy="281" r="2.8" fill="#F9FAF4"/>
+  <circle cx="270" cy="69" r="4.199999999999999" fill="#F9FAF4"/>
+  <circle cx="383" cy="148" r="5.6" fill="#F9FAF4"/>
+  <circle cx="496" cy="227" r="2.8" fill="#F9FAF4"/>
+  <circle cx="129" cy="306" r="4.199999999999999" fill="#F9FAF4"/>
+  <circle cx="242" cy="94" r="5.6" fill="#F9FAF4"/>
+  <ellipse cx="250" cy="433" rx="158" ry="20" fill="#122C41" opacity=".12"/>
+</svg>

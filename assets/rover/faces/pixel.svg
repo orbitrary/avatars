@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g transform="translate(256 256) scale(.958) translate(-256 -256)">
+    <g data-pose="face">
+      <g transform="translate(194 200)">
+        <rect x="-43" y="-34" width="86" height="68" rx="17" fill="#64889F" stroke="#122C41" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-36" y="-27" width="72" height="54" rx="10" fill="#122C41"/>
+        <g transform="translate(-24 -15)">
+          <rect x="10" y="0" width="9" height="10" rx="1" fill="#81EEA5"/>
+          <rect x="20" y="0" width="9" height="10" rx="1" fill="#81EEA5"/>
+          <rect x="30" y="0" width="9" height="10" rx="1" fill="#81EEA5"/>
+          <rect x="0" y="11" width="9" height="10" rx="1" fill="#81EEA5"/>
+          <rect x="40" y="11" width="9" height="10" rx="1" fill="#81EEA5"/>
+          <rect x="0" y="22" width="9" height="10" rx="1" fill="#81EEA5"/>
+          <rect x="40" y="22" width="9" height="10" rx="1" fill="#81EEA5"/>
+        </g>
+      </g>
+      <g transform="translate(318 200)">
+        <rect x="-43" y="-34" width="86" height="68" rx="17" fill="#64889F" stroke="#122C41" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-36" y="-27" width="72" height="54" rx="10" fill="#122C41"/>
+        <g transform="translate(-24 -15)">
+          <rect x="10" y="0" width="9" height="10" rx="1" fill="#48E2DE"/>
+          <rect x="20" y="0" width="9" height="10" rx="1" fill="#48E2DE"/>
+          <rect x="30" y="0" width="9" height="10" rx="1" fill="#48E2DE"/>
+          <rect x="0" y="11" width="9" height="10" rx="1" fill="#48E2DE"/>
+          <rect x="40" y="11" width="9" height="10" rx="1" fill="#48E2DE"/>
+          <rect x="0" y="22" width="9" height="10" rx="1" fill="#48E2DE"/>
+          <rect x="40" y="22" width="9" height="10" rx="1" fill="#48E2DE"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -19,6 +19,10 @@ final readonly class ImageRenderer
             return $source->svg($size);
         }
         if ($source->format === 'svg') {
+            // Downsample the complete composition to keep thin bitmap edges smooth at icon sizes.
+            if ($size > 0 && $size < 512 && str_contains($source->data, '<image ')) {
+                return self::raster($this->png->render($source->data, 512), $size, $format);
+            }
             $png = $this->png->render($source->data, $size);
             if ($format === 'png') {
                 return $png;

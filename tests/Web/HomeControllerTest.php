@@ -24,7 +24,7 @@ final class HomeControllerTest extends WebTestCase
         self::assertSelectorExists('.explainer button[data-copy="embed-code"][form="generator"][hidden]');
 
         $url = $page->filter('#image-url')->text();
-        self::assertStringEndsWith('/comet/avatar.svg?seed=moon%26stars&size=96', $url);
+        self::assertStringEndsWith('/avatar.svg?seed=moon%26stars&size=96', $url);
         self::assertSelectorTextSame(
             '#embed-code',
             '<img src="' . htmlspecialchars($url) . '" alt="Avatar" width="96" height="96">',
@@ -48,8 +48,8 @@ final class HomeControllerTest extends WebTestCase
         $imagePath = $page->filter('[data-generated-image]')->attr('src');
         self::assertNotNull($imagePath);
         $shareUrl = $page->filter('#image-url')->text();
-        self::assertSame('/comet/avatar.png', parse_url($imagePath, PHP_URL_PATH));
-        self::assertSame('/comet/avatar.png', parse_url($shareUrl, PHP_URL_PATH));
+        self::assertSame('/avatar.png', parse_url($imagePath, PHP_URL_PATH));
+        self::assertSame('/avatar.png', parse_url($shareUrl, PHP_URL_PATH));
         $query = parse_url($imagePath, PHP_URL_QUERY);
         self::assertIsString($query);
         self::assertSame($query, parse_url($shareUrl, PHP_URL_QUERY));
@@ -65,7 +65,7 @@ final class HomeControllerTest extends WebTestCase
         $preview = $page->filter('[data-generated-image]')->attr('src');
         self::assertNotNull($preview);
         self::assertSame($preview, $page->filter('[data-generated-download]')->attr('href'));
-        self::assertMatchesRegularExpression('~^/comet/avatar\.jpg\?seed=comet-[0-9a-f]{16}&size=147$~', $preview);
+        self::assertMatchesRegularExpression('~^/avatar\.jpg\?seed=avatar-[0-9a-f]{16}&size=147$~', $preview);
         self::assertSelectorTextContains('#image-url', 'avatar.jpg?seed=&size=147');
         self::assertSelectorTextContains('[data-generated-embed]', 'avatar.jpg?seed=&amp;size=147');
         $next = $client->request('GET', $query);
@@ -99,8 +99,8 @@ final class HomeControllerTest extends WebTestCase
         parse_str($query, $parameters);
         $seed = $parameters['seed'] ?? null;
         self::assertIsString($seed);
-        self::assertMatchesRegularExpression('/\Acomet-[0-9a-f]{16}\z/', $seed);
-        self::assertSame(['style' => 'comet', 'format' => 'png', 'seed' => $seed, 'size' => '147'], $parameters);
+        self::assertMatchesRegularExpression('/\Aavatar-[0-9a-f]{16}\z/', $seed);
+        self::assertSame(['style' => '', 'format' => 'png', 'seed' => $seed, 'size' => '147'], $parameters);
 
         $client->followRedirect();
         self::assertResponseIsSuccessful();

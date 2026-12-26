@@ -19,6 +19,7 @@ final readonly class User
         public int $revision,
         public string $seed,
         public ?string $alias,
+        public ?string $style,
         public array $choices,
         public ?string $pictureFormat,
     ) {
@@ -40,7 +41,8 @@ final readonly class User
             $record['revision'],
             $record['seed'],
             $record['alias'],
-            AvatarSelection::known($choices),
+            $record['style'],
+            $choices,
             $record['picture_format'],
         );
     }

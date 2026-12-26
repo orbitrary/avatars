@@ -1,7 +1,7 @@
 {
     "name": "orbitrary/analemma",
-    "version": "0.2.0",
-    "description": "Analemma generates avatars from text, email addresses and custom SVG styles.",
+    "version": "0.2.2",
+    "description": "Analemma generates avatars from text, email addresses and custom SVG and PNG layers.",
     "license": "MIT",
     "require": {
         "php": ">=8.2",

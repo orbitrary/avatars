@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#D1F6ED"/>
+  <g transform="translate(87 283) scale(1)">
+    <circle cx="0" cy="0" r="49" fill="var(--color-1)" fill-opacity=".26" stroke="#FFFEFA" stroke-width="5"/>
+    <path fill="none" d="M-29-8Q-28-25-10-29" stroke="#FFFEFA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="24" cy="18" r="6" fill="#FFFEFA"/>
+  </g>
+  <g transform="translate(55 175) scale(0.48)">
+    <circle cx="0" cy="0" r="49" fill="var(--color-2)" fill-opacity=".26" stroke="#FFFEFA" stroke-width="5"/>
+    <path fill="none" d="M-29-8Q-28-25-10-29" stroke="#FFFEFA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="24" cy="18" r="6" fill="#FFFEFA"/>
+  </g>
+  <g transform="translate(414 99) scale(1.06)">
+    <circle cx="0" cy="0" r="49" fill="var(--color-1)" fill-opacity=".26" stroke="#FFFEFA" stroke-width="5"/>
+    <path fill="none" d="M-29-8Q-28-25-10-29" stroke="#FFFEFA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="24" cy="18" r="6" fill="#FFFEFA"/>
+  </g>
+  <g transform="translate(470 325) scale(0.6)">
+    <circle cx="0" cy="0" r="49" fill="var(--color-2)" fill-opacity=".26" stroke="#FFFEFA" stroke-width="5"/>
+    <path fill="none" d="M-29-8Q-28-25-10-29" stroke="#FFFEFA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="24" cy="18" r="6" fill="#FFFEFA"/>
+  </g>
+  <g transform="translate(352 33) scale(0.44)">
+    <circle cx="0" cy="0" r="49" fill="var(--color-1)" fill-opacity=".26" stroke="#FFFEFA" stroke-width="5"/>
+    <path fill="none" d="M-29-8Q-28-25-10-29" stroke="#FFFEFA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="24" cy="18" r="6" fill="#FFFEFA"/>
+  </g>
+  <g transform="translate(198 459) scale(1.72)">
+    <circle cx="0" cy="0" r="49" fill="var(--color-2)" fill-opacity=".26" stroke="#FFFEFA" stroke-width="5"/>
+    <path fill="none" d="M-29-8Q-28-25-10-29" stroke="#FFFEFA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="24" cy="18" r="6" fill="#FFFEFA"/>
+  </g>
+  <g transform="translate(23 388) scale(0.4)">
+    <circle cx="0" cy="0" r="49" fill="var(--color-1)" fill-opacity=".26" stroke="#FFFEFA" stroke-width="5"/>
+    <path fill="none" d="M-29-8Q-28-25-10-29" stroke="#FFFEFA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="24" cy="18" r="6" fill="#FFFEFA"/>
+  </g>
+  <g transform="translate(71 82) scale(1.12)">
+    <circle cx="0" cy="0" r="49" fill="var(--color-2)" fill-opacity=".26" stroke="#FFFEFA" stroke-width="5"/>
+    <path fill="none" d="M-29-8Q-28-25-10-29" stroke="#FFFEFA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="24" cy="18" r="6" fill="#FFFEFA"/>
+  </g>
+  <g transform="translate(427 407) scale(0.46)">
+    <circle cx="0" cy="0" r="49" fill="var(--color-1)" fill-opacity=".26" stroke="#FFFEFA" stroke-width="5"/>
+    <path fill="none" d="M-29-8Q-28-25-10-29" stroke="#FFFEFA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="24" cy="18" r="6" fill="#FFFEFA"/>
+  </g>
+  <g transform="translate(215 28) scale(0.36)">
+    <circle cx="0" cy="0" r="49" fill="var(--color-2)" fill-opacity=".26" stroke="#FFFEFA" stroke-width="5"/>
+    <path fill="none" d="M-29-8Q-28-25-10-29" stroke="#FFFEFA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="24" cy="18" r="6" fill="#FFFEFA"/>
+  </g>
+  <g transform="translate(463 211) scale(0.74)">
+    <circle cx="0" cy="0" r="49" fill="var(--color-1)" fill-opacity=".26" stroke="#FFFEFA" stroke-width="5"/>
+    <path fill="none" d="M-29-8Q-28-25-10-29" stroke="#FFFEFA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="24" cy="18" r="6" fill="#FFFEFA"/>
+  </g>
+</svg>

@@ -1,0 +1,325 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect x="0" y="0" width="512" height="512" fill="#FCE5EE"/>
+  <path d="M-20 312Q23 85 239 4L156 0Q57 28 0 102Z" fill="#BD7B8D"/>
+  <path d="M382 12Q455 94 512 290V103L487 44Z" fill="#BD7B8D"/>
+  <g transform="translate(11 -15) scale(0.7)">
+    <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    <g transform="rotate(72)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    </g>
+    <g transform="rotate(144)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    </g>
+    <g transform="rotate(216)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    </g>
+    <g transform="rotate(288)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    </g>
+    <circle cx="0" cy="0" r="12" fill="#EA869B"/>
+  </g>
+  <g transform="translate(98 38) scale(0.95)">
+    <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    <g transform="rotate(72)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    </g>
+    <g transform="rotate(144)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    </g>
+    <g transform="rotate(216)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    </g>
+    <g transform="rotate(288)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    </g>
+    <circle cx="0" cy="0" r="12" fill="#EA869B"/>
+  </g>
+  <g transform="translate(185 91) scale(1.4)">
+    <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    <g transform="rotate(72)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(144)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(216)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(288)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <circle cx="0" cy="0" r="12" fill="#EA869B"/>
+  </g>
+  <g transform="translate(272 13) scale(0.7)">
+    <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    <g transform="rotate(72)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    </g>
+    <g transform="rotate(144)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    </g>
+    <g transform="rotate(216)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    </g>
+    <g transform="rotate(288)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    </g>
+    <circle cx="0" cy="0" r="12" fill="#EA869B"/>
+  </g>
+  <g transform="translate(359 66) scale(0.95)">
+    <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    <g transform="rotate(72)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    </g>
+    <g transform="rotate(144)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    </g>
+    <g transform="rotate(216)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    </g>
+    <g transform="rotate(288)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    </g>
+    <circle cx="0" cy="0" r="12" fill="#EA869B"/>
+  </g>
+  <g transform="translate(446 -12) scale(1.4)">
+    <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    <g transform="rotate(72)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(144)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(216)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(288)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <circle cx="0" cy="0" r="12" fill="#EA869B"/>
+  </g>
+  <g transform="translate(21 41) scale(0.7)">
+    <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    <g transform="rotate(72)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    </g>
+    <g transform="rotate(144)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    </g>
+    <g transform="rotate(216)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    </g>
+    <g transform="rotate(288)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    </g>
+    <circle cx="0" cy="0" r="12" fill="#EA869B"/>
+  </g>
+  <g transform="translate(108 94) scale(0.95)">
+    <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    <g transform="rotate(72)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    </g>
+    <g transform="rotate(144)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    </g>
+    <g transform="rotate(216)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    </g>
+    <g transform="rotate(288)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    </g>
+    <circle cx="0" cy="0" r="12" fill="#EA869B"/>
+  </g>
+  <g transform="translate(195 16) scale(1.4)">
+    <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    <g transform="rotate(72)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(144)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(216)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(288)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <circle cx="0" cy="0" r="12" fill="#EA869B"/>
+  </g>
+  <g transform="translate(282 69) scale(0.7)">
+    <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    <g transform="rotate(72)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    </g>
+    <g transform="rotate(144)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    </g>
+    <g transform="rotate(216)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    </g>
+    <g transform="rotate(288)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    </g>
+    <circle cx="0" cy="0" r="12" fill="#EA869B"/>
+  </g>
+  <g transform="translate(369 -9) scale(0.95)">
+    <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    <g transform="rotate(72)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    </g>
+    <g transform="rotate(144)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    </g>
+    <g transform="rotate(216)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    </g>
+    <g transform="rotate(288)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    </g>
+    <circle cx="0" cy="0" r="12" fill="#EA869B"/>
+  </g>
+  <g transform="translate(456 44) scale(1.4)">
+    <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    <g transform="rotate(72)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(144)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(216)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(288)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <circle cx="0" cy="0" r="12" fill="#EA869B"/>
+  </g>
+  <g transform="translate(31 97) scale(0.7)">
+    <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    <g transform="rotate(72)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    </g>
+    <g transform="rotate(144)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    </g>
+    <g transform="rotate(216)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    </g>
+    <g transform="rotate(288)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    </g>
+    <circle cx="0" cy="0" r="12" fill="#EA869B"/>
+  </g>
+  <g transform="translate(118 19) scale(0.95)">
+    <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    <g transform="rotate(72)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    </g>
+    <g transform="rotate(144)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    </g>
+    <g transform="rotate(216)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    </g>
+    <g transform="rotate(288)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    </g>
+    <circle cx="0" cy="0" r="12" fill="#EA869B"/>
+  </g>
+  <g transform="translate(205 72) scale(1.4)">
+    <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    <g transform="rotate(72)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(144)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(216)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(288)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <circle cx="0" cy="0" r="12" fill="#EA869B"/>
+  </g>
+  <g transform="translate(292 -6) scale(0.7)">
+    <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    <g transform="rotate(72)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    </g>
+    <g transform="rotate(144)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    </g>
+    <g transform="rotate(216)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    </g>
+    <g transform="rotate(288)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFB3C9"/>
+    </g>
+    <circle cx="0" cy="0" r="12" fill="#EA869B"/>
+  </g>
+  <g transform="translate(379 47) scale(0.95)">
+    <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    <g transform="rotate(72)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    </g>
+    <g transform="rotate(144)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    </g>
+    <g transform="rotate(216)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    </g>
+    <g transform="rotate(288)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FECCDA"/>
+    </g>
+    <circle cx="0" cy="0" r="12" fill="#EA869B"/>
+  </g>
+  <g transform="translate(466 100) scale(1.4)">
+    <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    <g transform="rotate(72)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(144)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(216)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <g transform="rotate(288)">
+      <ellipse cx="0" cy="-18" rx="14" ry="19" fill="#FFFEFA"/>
+    </g>
+    <circle cx="0" cy="0" r="12" fill="#EA869B"/>
+  </g>
+  <path d="M0 333Q168 403 297 327Q394 282 512 361V512H0Z" fill="#F9ACC4"/>
+  <g transform="translate(0 123) rotate(0)">
+    <ellipse cx="0" cy="0" rx="9" ry="20" fill="#FFFEFA" opacity=".7"/>
+  </g>
+  <g transform="translate(91 174) rotate(53)">
+    <ellipse cx="0" cy="0" rx="9" ry="20" fill="#FFFEFA" opacity=".7"/>
+  </g>
+  <g transform="translate(182 225) rotate(106)">
+    <ellipse cx="0" cy="0" rx="9" ry="20" fill="#FFFEFA" opacity=".7"/>
+  </g>
+  <g transform="translate(273 276) rotate(159)">
+    <ellipse cx="0" cy="0" rx="9" ry="20" fill="#FFFEFA" opacity=".7"/>
+  </g>
+  <g transform="translate(364 327) rotate(32)">
+    <ellipse cx="0" cy="0" rx="9" ry="20" fill="#FFFEFA" opacity=".7"/>
+  </g>
+  <g transform="translate(455 378) rotate(85)">
+    <ellipse cx="0" cy="0" rx="9" ry="20" fill="#FFFEFA" opacity=".7"/>
+  </g>
+  <g transform="translate(22 429) rotate(138)">
+    <ellipse cx="0" cy="0" rx="9" ry="20" fill="#FFFEFA" opacity=".7"/>
+  </g>
+  <g transform="translate(113 480) rotate(11)">
+    <ellipse cx="0" cy="0" rx="9" ry="20" fill="#FFFEFA" opacity=".7"/>
+  </g>
+  <g transform="translate(204 165) rotate(64)">
+    <ellipse cx="0" cy="0" rx="9" ry="20" fill="#FFFEFA" opacity=".7"/>
+  </g>
+  <g transform="translate(295 216) rotate(117)">
+    <ellipse cx="0" cy="0" rx="9" ry="20" fill="#FFFEFA" opacity=".7"/>
+  </g>
+  <ellipse cx="256" cy="471" rx="113" ry="14" fill="#173442" opacity=".17"/>
+</svg>

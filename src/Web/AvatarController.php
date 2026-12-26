@@ -36,12 +36,12 @@ final readonly class AvatarController
     #[Route(
         '/avatar.{format}',
         name: 'analemma_default',
-        defaults: ['style' => 'comet'],
+        defaults: ['style' => null],
         requirements: ['format' => 'svg|png|jpg'],
         methods: ['GET', 'HEAD'],
         stateless: true,
     )]
-    public function __invoke(Request $request, string $style, string $format): Response
+    public function __invoke(Request $request, ?string $style, string $format): Response
     {
         try {
             $image = AvatarQuery::forImage($request->query->all());
@@ -80,18 +80,20 @@ final readonly class AvatarController
         return $response;
     }
 
-    private function source(string $style, AvatarQuery $image): ImageSource
+    private function source(?string $style, AvatarQuery $image): ImageSource
     {
+        $policy = $this->styles->visibility();
+        if ($style !== null && !$policy->published($style)) {
+            throw new InvalidArgumentException('error.style_missing');
+        }
         $user = $this->portraits->resolve($image);
         if ($user !== null && ($upload = $this->portraits->uploaded($user)) !== null) {
-            if (!in_array($style, $this->styles->names(), true)) {
-                throw new InvalidArgumentException('error.style_missing');
-            }
-
             return $upload;
         }
+        $style ??= $user?->style !== null && $policy->published($user->style) ? $user->style : $policy->default;
+        $choices = $style === $user?->style ? $user->choices : [];
         $seed = $user?->generatedSeed($user->seed) ?? $image->seed;
 
-        return new ImageSource('svg', $this->styles->draw($style, $seed, $user->choices ?? []));
+        return new ImageSource('svg', $this->styles->draw($style, $seed, $choices));
     }
 }

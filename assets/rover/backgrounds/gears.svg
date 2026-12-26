@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect x="0" y="0" width="512" height="512" fill="#697F98"/>
+  <g transform="translate(42 160) rotate(19) scale(1.08)">
+    <circle cx="0" cy="0" r="64" fill="none" stroke="#8297AF" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="rotate(0)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#8297AF"/>
+    </g>
+    <g transform="rotate(45)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#8297AF"/>
+    </g>
+    <g transform="rotate(90)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#8297AF"/>
+    </g>
+    <g transform="rotate(135)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#8297AF"/>
+    </g>
+    <g transform="rotate(180)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#8297AF"/>
+    </g>
+    <g transform="rotate(225)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#8297AF"/>
+    </g>
+    <g transform="rotate(270)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#8297AF"/>
+    </g>
+    <g transform="rotate(315)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#8297AF"/>
+    </g>
+    <circle cx="0" cy="0" r="20" fill="#8297AF"/>
+  </g>
+  <g transform="translate(158 18) rotate(31) scale(0.96)">
+    <circle cx="0" cy="0" r="64" fill="none" stroke="#7F93AC" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="rotate(0)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#7F93AC"/>
+    </g>
+    <g transform="rotate(45)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#7F93AC"/>
+    </g>
+    <g transform="rotate(90)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#7F93AC"/>
+    </g>
+    <g transform="rotate(135)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#7F93AC"/>
+    </g>
+    <g transform="rotate(180)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#7F93AC"/>
+    </g>
+    <g transform="rotate(225)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#7F93AC"/>
+    </g>
+    <g transform="rotate(270)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#7F93AC"/>
+    </g>
+    <g transform="rotate(315)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#7F93AC"/>
+    </g>
+    <circle cx="0" cy="0" r="20" fill="#7F93AC"/>
+  </g>
+  <g transform="translate(402 74) rotate(12) scale(0.9)">
+    <circle cx="0" cy="0" r="64" fill="none" stroke="#8EA7BC" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="rotate(0)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#8EA7BC"/>
+    </g>
+    <g transform="rotate(45)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#8EA7BC"/>
+    </g>
+    <g transform="rotate(90)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#8EA7BC"/>
+    </g>
+    <g transform="rotate(135)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#8EA7BC"/>
+    </g>
+    <g transform="rotate(180)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#8EA7BC"/>
+    </g>
+    <g transform="rotate(225)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#8EA7BC"/>
+    </g>
+    <g transform="rotate(270)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#8EA7BC"/>
+    </g>
+    <g transform="rotate(315)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#8EA7BC"/>
+    </g>
+    <circle cx="0" cy="0" r="20" fill="#8EA7BC"/>
+  </g>
+  <g transform="translate(483 252) rotate(8) scale(1.08)">
+    <circle cx="0" cy="0" r="64" fill="none" stroke="#8297AF" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="rotate(0)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#8297AF"/>
+    </g>
+    <g transform="rotate(45)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#8297AF"/>
+    </g>
+    <g transform="rotate(90)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#8297AF"/>
+    </g>
+    <g transform="rotate(135)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#8297AF"/>
+    </g>
+    <g transform="rotate(180)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#8297AF"/>
+    </g>
+    <g transform="rotate(225)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#8297AF"/>
+    </g>
+    <g transform="rotate(270)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#8297AF"/>
+    </g>
+    <g transform="rotate(315)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#8297AF"/>
+    </g>
+    <circle cx="0" cy="0" r="20" fill="#8297AF"/>
+  </g>
+  <g transform="translate(99 412) rotate(17) scale(1.3)">
+    <circle cx="0" cy="0" r="64" fill="none" stroke="#788EA6" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="rotate(0)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#788EA6"/>
+    </g>
+    <g transform="rotate(45)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#788EA6"/>
+    </g>
+    <g transform="rotate(90)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#788EA6"/>
+    </g>
+    <g transform="rotate(135)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#788EA6"/>
+    </g>
+    <g transform="rotate(180)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#788EA6"/>
+    </g>
+    <g transform="rotate(225)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#788EA6"/>
+    </g>
+    <g transform="rotate(270)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#788EA6"/>
+    </g>
+    <g transform="rotate(315)">
+      <rect x="-15" y="-94" width="30" height="29" rx="5" fill="#788EA6"/>
+    </g>
+    <circle cx="0" cy="0" r="20" fill="#788EA6"/>
+  </g>
+  <rect x="0" y="404" width="512" height="115" fill="#657A92"/>
+  <path d="M89 458H451" fill="none" stroke="#7D91A7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(432 208) scale(1.23)">
+    <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#D8C19D"/>
+  </g>
+  <g transform="translate(99 90) scale(1.17)">
+    <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#DBE3E4"/>
+  </g>
+  <ellipse cx="250" cy="433" rx="158" ry="20" fill="#122C41" opacity=".12"/>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect x="0" y="0" width="512" height="512" fill="#FFCAD8"/>
+  <g transform="translate(44 21) rotate(-30) scale(1.24)">
+    <path d="M0 35C-77-15-19-60 0-23C19-60 77-15 0 35Z" fill="#FFFEFA"/>
+  </g>
+  <g transform="translate(117 110) rotate(13) scale(0.83)">
+    <path d="M0 35C-77-15-19-60 0-23C19-60 77-15 0 35Z" fill="#F692AD"/>
+  </g>
+  <g transform="translate(190 199) rotate(-4) scale(1.24)">
+    <path d="M0 35C-77-15-19-60 0-23C19-60 77-15 0 35Z" fill="#F692AD"/>
+  </g>
+  <g transform="translate(263 288) rotate(-21) scale(0.83)">
+    <path d="M0 35C-77-15-19-60 0-23C19-60 77-15 0 35Z" fill="#FFFEFA"/>
+  </g>
+  <g transform="translate(336 377) rotate(22) scale(1.24)">
+    <path d="M0 35C-77-15-19-60 0-23C19-60 77-15 0 35Z" fill="#F692AD"/>
+  </g>
+  <g transform="translate(409 466) rotate(5) scale(0.83)">
+    <path d="M0 35C-77-15-19-60 0-23C19-60 77-15 0 35Z" fill="#F692AD"/>
+  </g>
+  <g transform="translate(482 84) rotate(-12) scale(1.24)">
+    <path d="M0 35C-77-15-19-60 0-23C19-60 77-15 0 35Z" fill="#FFFEFA"/>
+  </g>
+  <g transform="translate(59 173) rotate(-29) scale(0.83)">
+    <path d="M0 35C-77-15-19-60 0-23C19-60 77-15 0 35Z" fill="#F692AD"/>
+  </g>
+  <g transform="translate(132 262) rotate(14) scale(1.24)">
+    <path d="M0 35C-77-15-19-60 0-23C19-60 77-15 0 35Z" fill="#F692AD"/>
+  </g>
+  <g transform="translate(205 351) rotate(-3) scale(0.83)">
+    <path d="M0 35C-77-15-19-60 0-23C19-60 77-15 0 35Z" fill="#FFFEFA"/>
+  </g>
+  <g transform="translate(278 440) rotate(-20) scale(1.24)">
+    <path d="M0 35C-77-15-19-60 0-23C19-60 77-15 0 35Z" fill="#F692AD"/>
+  </g>
+  <g transform="translate(351 58) rotate(23) scale(0.83)">
+    <path d="M0 35C-77-15-19-60 0-23C19-60 77-15 0 35Z" fill="#F692AD"/>
+  </g>
+  <g transform="translate(424 147) rotate(6) scale(1.24)">
+    <path d="M0 35C-77-15-19-60 0-23C19-60 77-15 0 35Z" fill="#FFFEFA"/>
+  </g>
+  <g transform="translate(497 236) rotate(-11) scale(0.83)">
+    <path d="M0 35C-77-15-19-60 0-23C19-60 77-15 0 35Z" fill="#F692AD"/>
+  </g>
+  <g transform="translate(151 56) scale(0.84)">
+    <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFFEFA"/>
+  </g>
+  <g transform="translate(39 247) scale(0.7)">
+    <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFFEFA"/>
+  </g>
+  <g transform="translate(425 273) scale(0.95)">
+    <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFFEFA"/>
+  </g>
+  <ellipse cx="256" cy="471" rx="113" ry="14" fill="#173442" opacity=".17"/>
+</svg>

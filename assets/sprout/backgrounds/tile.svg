@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect x="0" y="0" width="512" height="512" fill="#E6F3FF"/>
+  <g opacity=".62">
+    <g transform="translate(35 28)">
+      <g transform="rotate(45)">
+        <rect x="-42" y="-42" width="84" height="84" rx="12" fill="var(--color-2)"/>
+      </g>
+      <g transform="translate(0 0) scale(1.08)">
+        <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFF6D9"/>
+      </g>
+    </g>
+    <g transform="translate(35 151)">
+      <g transform="rotate(45)">
+        <rect x="-42" y="-42" width="84" height="84" rx="12" fill="var(--color-1)"/>
+      </g>
+      <g transform="translate(0 0) scale(1.08)">
+        <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFF6D9"/>
+      </g>
+    </g>
+    <g transform="translate(35 274)">
+      <g transform="rotate(45)">
+        <rect x="-42" y="-42" width="84" height="84" rx="12" fill="var(--color-2)"/>
+      </g>
+      <g transform="translate(0 0) scale(1.08)">
+        <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFF6D9"/>
+      </g>
+    </g>
+    <g transform="translate(35 397)">
+      <g transform="rotate(45)">
+        <rect x="-42" y="-42" width="84" height="84" rx="12" fill="var(--color-1)"/>
+      </g>
+      <g transform="translate(0 0) scale(1.08)">
+        <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFF6D9"/>
+      </g>
+    </g>
+    <g transform="translate(35 520)">
+      <g transform="rotate(45)">
+        <rect x="-42" y="-42" width="84" height="84" rx="12" fill="var(--color-2)"/>
+      </g>
+      <g transform="translate(0 0) scale(1.08)">
+        <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFF6D9"/>
+      </g>
+    </g>
+    <g transform="translate(158 28)">
+      <g transform="rotate(45)">
+        <rect x="-42" y="-42" width="84" height="84" rx="12" fill="var(--color-1)"/>
+      </g>
+      <g transform="translate(0 0) scale(1.08)">
+        <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFF6D9"/>
+      </g>
+    </g>
+    <g transform="translate(158 151)">
+      <g transform="rotate(45)">
+        <rect x="-42" y="-42" width="84" height="84" rx="12" fill="var(--color-2)"/>
+      </g>
+      <g transform="translate(0 0) scale(1.08)">
+        <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFF6D9"/>
+      </g>
+    </g>
+    <g transform="translate(158 274)">
+      <g transform="rotate(45)">
+        <rect x="-42" y="-42" width="84" height="84" rx="12" fill="var(--color-1)"/>
+      </g>
+      <g transform="translate(0 0) scale(1.08)">
+        <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFF6D9"/>
+      </g>
+    </g>
+    <g transform="translate(158 397)">
+      <g transform="rotate(45)">
+        <rect x="-42" y="-42" width="84" height="84" rx="12" fill="var(--color-2)"/>
+      </g>
+      <g transform="translate(0 0) scale(1.08)">
+        <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFF6D9"/>
+      </g>
+    </g>
+    <g transform="translate(158 520)">
+      <g transform="rotate(45)">
+        <rect x="-42" y="-42" width="84" height="84" rx="12" fill="var(--color-1)"/>
+      </g>
+      <g transform="translate(0 0) scale(1.08)">
+        <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFF6D9"/>
+      </g>
+    </g>
+    <g transform="translate(281 28)">
+      <g transform="rotate(45)">
+        <rect x="-42" y="-42" width="84" height="84" rx="12" fill="var(--color-2)"/>
+      </g>
+      <g transform="translate(0 0) scale(1.08)">
+        <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFF6D9"/>
+      </g>
+    </g>
+    <g transform="translate(281 151)">
+      <g transform="rotate(45)">
+        <rect x="-42" y="-42" width="84" height="84" rx="12" fill="var(--color-1)"/>
+      </g>
+      <g transform="translate(0 0) scale(1.08)">
+        <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFF6D9"/>
+      </g>
+    </g>
+    <g transform="translate(281 274)">
+      <g transform="rotate(45)">
+        <rect x="-42" y="-42" width="84" height="84" rx="12" fill="var(--color-2)"/>
+      </g>
+      <g transform="translate(0 0) scale(1.08)">
+        <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFF6D9"/>
+      </g>
+    </g>
+    <g transform="translate(281 397)">
+      <g transform="rotate(45)">
+        <rect x="-42" y="-42" width="84" height="84" rx="12" fill="var(--color-1)"/>
+      </g>
+      <g transform="translate(0 0) scale(1.08)">
+        <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFF6D9"/>
+      </g>
+    </g>
+    <g transform="translate(281 520)">
+      <g transform="rotate(45)">
+        <rect x="-42" y="-42" width="84" height="84" rx="12" fill="var(--color-2)"/>
+      </g>
+      <g transform="translate(0 0) scale(1.08)">
+        <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFF6D9"/>
+      </g>
+    </g>
+    <g transform="translate(404 28)">
+      <g transform="rotate(45)">
+        <rect x="-42" y="-42" width="84" height="84" rx="12" fill="var(--color-1)"/>
+      </g>
+      <g transform="translate(0 0) scale(1.08)">
+        <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFF6D9"/>
+      </g>
+    </g>
+    <g transform="translate(404 151)">
+      <g transform="rotate(45)">
+        <rect x="-42" y="-42" width="84" height="84" rx="12" fill="var(--color-2)"/>
+      </g>
+      <g transform="translate(0 0) scale(1.08)">
+        <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFF6D9"/>
+      </g>
+    </g>
+    <g transform="translate(404 274)">
+      <g transform="rotate(45)">
+        <rect x="-42" y="-42" width="84" height="84" rx="12" fill="var(--color-1)"/>
+      </g>
+      <g transform="translate(0 0) scale(1.08)">
+        <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFF6D9"/>
+      </g>
+    </g>
+    <g transform="translate(404 397)">
+      <g transform="rotate(45)">
+        <rect x="-42" y="-42" width="84" height="84" rx="12" fill="var(--color-2)"/>
+      </g>
+      <g transform="translate(0 0) scale(1.08)">
+        <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFF6D9"/>
+      </g>
+    </g>
+    <g transform="translate(404 520)">
+      <g transform="rotate(45)">
+        <rect x="-42" y="-42" width="84" height="84" rx="12" fill="var(--color-1)"/>
+      </g>
+      <g transform="translate(0 0) scale(1.08)">
+        <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFF6D9"/>
+      </g>
+    </g>
+    <g transform="translate(527 28)">
+      <g transform="rotate(45)">
+        <rect x="-42" y="-42" width="84" height="84" rx="12" fill="var(--color-2)"/>
+      </g>
+      <g transform="translate(0 0) scale(1.08)">
+        <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFF6D9"/>
+      </g>
+    </g>
+    <g transform="translate(527 151)">
+      <g transform="rotate(45)">
+        <rect x="-42" y="-42" width="84" height="84" rx="12" fill="var(--color-1)"/>
+      </g>
+      <g transform="translate(0 0) scale(1.08)">
+        <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFF6D9"/>
+      </g>
+    </g>
+    <g transform="translate(527 274)">
+      <g transform="rotate(45)">
+        <rect x="-42" y="-42" width="84" height="84" rx="12" fill="var(--color-2)"/>
+      </g>
+      <g transform="translate(0 0) scale(1.08)">
+        <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFF6D9"/>
+      </g>
+    </g>
+    <g transform="translate(527 397)">
+      <g transform="rotate(45)">
+        <rect x="-42" y="-42" width="84" height="84" rx="12" fill="var(--color-1)"/>
+      </g>
+      <g transform="translate(0 0) scale(1.08)">
+        <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFF6D9"/>
+      </g>
+    </g>
+    <g transform="translate(527 520)">
+      <g transform="rotate(45)">
+        <rect x="-42" y="-42" width="84" height="84" rx="12" fill="var(--color-2)"/>
+      </g>
+      <g transform="translate(0 0) scale(1.08)">
+        <path d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z" fill="#FFF6D9"/>
+      </g>
+    </g>
+  </g>
+  <ellipse cx="256" cy="471" rx="113" ry="14" fill="#173442" opacity=".17"/>
+</svg>

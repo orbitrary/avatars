@@ -25,6 +25,7 @@ updates:
     empty: No release notes provided.
 
 generator:
+    follow: "Automatic"
     headline: "Same seed,"
     accent: "same face."
     introduction: "Enter an email address or any text and pick a style."
@@ -38,6 +39,7 @@ generator:
     download: "Download"
     style: "Style"
     format: "Format"
+    svg_hint: "Orbit and its variants embed PNG images in the SVG. Enlarging them can reveal pixels."
 
 preview:
     title: Avatar preview
@@ -50,7 +52,7 @@ preview:
 explainer:
     title: How it works
     image_text: "The image link works without an account. Generated images are cached temporarily."
-    personal_text: "Your seed is visible in the link. With an account, you can choose an alias or upload your own picture."
+    personal_text: "Your seed is visible in the link. Choose Automatic to follow a profile. With an account, you can choose an alias or upload a picture."
     edit: Edit your avatar
 
 integration:
@@ -73,25 +75,41 @@ login:
     back: Back to Analemma
 
 account:
+    default: "Use default (%name%)"
+    preview: "Update preview and options"
+    pin: "Choose a detail to keep this style even when the site default changes."
+    unavailable: "Your chosen style is temporarily disabled. Your link uses the site default until the style is available again."
     title: Your avatar · Analemma
     avatar: Your avatar
     introduction: "Choose your seed, public link and style."
     sign_out: Sign out
     saved: Your avatar has been saved.
     reset_done: Your avatar has been reset to its generated design.
-    appearance: "Comet details"
+    appearance: "Customize appearance"
     automatic: Automatic
     save: Save avatar
     reset: Reset to generated avatar
     url: Your avatar URL
-    share: "This link follows your saved changes. The style is part of the URL."
+    share: "This link follows your saved avatar, even when you change styles."
     seed: "Custom seed"
     roll: "Roll dice"
+    roll_color: "Randomize %color%"
     seed_hint: "Leave blank to use your email address."
     alias: "Public alias"
     alias_hint: "Use a unique word instead of your email address in the URL. Clear it to release the alias."
+    visor_hint: "The face remains visible through the reflections."
 
 catalog:
+    pose:
+        label: "Head tilt"
+        far-left: "Far left"
+        left: "Left"
+        soft-left: "Slightly left"
+        straight: "Upright"
+        soft-right: "Slightly right"
+        right: "Right"
+        far-right: "Far right"
+        playful: "Playful"
     face:
         label: Face
         face-0: Wink
@@ -115,6 +133,15 @@ catalog:
         face-18: Dazzled
         face-19: Navigator
         face-20: Daydreamer
+        face-21: Spellbound
+        face-22: Dizzy
+        face-23: Night vision
+        face-24: Mischievous
+        face-25: Sunglasses
+        face-26: Moved
+        face-27: Pixel eyes
+        face-28: Thunderstruck
+        face-29: Scout
     palette:
         label: Palette
         peach: Peach
@@ -153,6 +180,24 @@ catalog:
         constellation: Constellation
         dunes: Dunes
         rays: Rays
+        peaks: Peaks
+        clouds: Clouds
+        rain: Rain
+        tide: Tide
+        signal: Signal
+        streaks: Speed lines
+        honeycomb: Honeycomb
+        diamonds: Diamonds
+        canopy: Canopy
+        snow: Snowfall
+        city: Skyline
+        checker: Checkerboard
+        arches: Arches
+        sparks: Sparkles
+        ripples: Ripples
+        pines: Pine forest
+        ribbon: Streamers
+        phases: Moon phases
     symbol:
         label: Symbol
         spark: Spark
@@ -168,7 +213,7 @@ catalog:
         rocket: Rocket
         eclipse: Eclipse
     scarf:
-        label: Scarf
+        label: Accessory
         classic: Classic
         short: Short
         knotted: Knotted
@@ -177,8 +222,464 @@ catalog:
         striped: Striped
         patched: Patched
         ribbon: Ribbon
+        camera: Camera
+        chart: Star chart
+        cocoa: Hot cocoa
+        heart: Heart
+        gamepad: Gamepad
+        mail: Letter
+        lantern: Lantern
+        scope: Telescope
+        pencil: Pencil
+        wrench: Wrench
+        shuttle: Model rocket
+        crystal: Crystal
+
+parts:
+    special:
+        label: "Suit extra"
+    visor:
+        label: "Helmet and visor"
+    body:
+        label: "Character"
+    face:
+        label: "Face"
+    prop:
+        label: "Accessory"
+    background:
+        label: "Background"
+    pose:
+        label: "Pose"
+        straight: "Upright"
+        left: "Tilt left"
+        right: "Tilt right"
+        lean-left: "Lean left"
+        lean-right: "Lean right"
+        look-right: "Look right"
+        look-left: "Look left"
+        down: "Look down"
+    color1:
+        label: "Color 1"
+    color2:
+        label: "Color 2"
+    colors:
+        coral: "Coral"
+        iris: "Iris"
+        mint: "Mint"
+        gold: "Gold"
+        lavender: "Lavender"
+        pink: "Pink"
+        sky: "Sky blue"
+        orange: "Orange"
+        green: "Green"
+        plum: "Plum"
+        indigo: "Indigo"
+        turquoise: "Turquoise"
+        raspberry: "Raspberry"
+        olive: "Olive"
+        caramel: "Caramel"
+        blue: "Blue"
+
+sets:
+    pilot:
+        body:
+            label: "Character"
+            bob: "Bob"
+            braids: "Braids"
+            curls: "Curls"
+            pilot: "Pilot"
+            pixie: "Pixie cut"
+            wave: "Waves"
+        face:
+            label: "Face"
+            adore: "Smitten"
+            awe: "In awe"
+            beam: "Beaming"
+            bliss: "Blissful"
+            braces: "Braces"
+            cat: "Cat"
+            curious: "Curious"
+            daring: "Daring"
+            dizzy: "Dizzy"
+            focus: "Focused"
+            freckles: "Freckles"
+            gasp: "Amazed"
+            grin: "Grinning"
+            grumpy: "Grumpy"
+            imagine: "Daydream"
+            joy: "Cheering"
+            laugh: "Laughing"
+            moustache: "Moustache"
+            oops: "Oops"
+            peaceful: "Sleepy"
+            pout: "Pouting"
+            prism: "Sparkling"
+            rest: "Relaxed"
+            smile: "Smiling"
+            smirk: "Smirking"
+            stellar: "Starry eyes"
+            surprise: "Surprised"
+            tears: "Happy tears"
+            whistle: "Whistling"
+            wink: "Winking"
+        prop:
+            label: "Accessory"
+            aviator: "Aviator goggles"
+            beanie: "Beanie"
+            beret: "Beret"
+            bow: "Bow tie"
+            camera: "Camera"
+            catband: "Cat headphones"
+            collar: "Tie"
+            crown: "Crown"
+            flight: "Flight jacket"
+            flower: "Flowers"
+            glasses: "Glasses"
+            hood: "Hood"
+            medic: "Stethoscope"
+            parka: "Parka"
+            phones: "Headset"
+            sailor: "Sailor collar"
+            satchel: "Satchel"
+            scarf: "Scarf"
+            star: "Star"
+            visor: "Cap"
+        background:
+            label: "Background"
+            arcade: "Arcade"
+            aurora: "Aurora"
+            beams: "Sunbeams"
+            bubbles: "Bubbles"
+            clouds: "Clouds"
+            coast: "Coast"
+            daisies: "Daisies"
+            dunes: "Dunes"
+            eclipse: "Eclipse"
+            festival: "Fireworks"
+            gingham: "Gingham"
+            grove: "Leaves"
+            hills: "Hills"
+            kites: "Kites"
+            lanterns: "Lanterns"
+            meteors: "Meteors"
+            orbit: "Orbit"
+            planets: "Planets"
+            prism: "Prism"
+            rain: "Rain"
+            rainbow: "Rainbow"
+            reef: "Reef"
+            rings: "Rings"
+            skyline: "Skyline"
+            snow: "Snow"
+            split: "Split sky"
+            stripes: "Stripes"
+            summit: "Peaks"
+            suns: "Suns"
+            twilight: "Twilight"
+        pose:
+            label: "Head pose"
+    sprout:
+        body:
+            label: "Plant"
+            berry: "Strawberry"
+            cactus: "Cactus"
+            mushroom: "Mushroom"
+            shoot: "Seedling"
+            sunny: "Sunflower"
+            tide: "Sea bloom"
+        face:
+            label: "Face"
+            blank: "Puzzled"
+            blossom: "Blossom eyes"
+            bookworm: "Reading glasses"
+            brave: "Brave"
+            bubble: "Bubble gum"
+            bucktooth: "Buck teeth"
+            cheeky: "Cheeky"
+            content: "Content"
+            crossed: "Knocked out"
+            dream: "Dreaming"
+            gaze: "Curious"
+            giggles: "Giggling"
+            glow: "Smiling"
+            jam: "Winking"
+            kiss: "Kiss"
+            moved: "Moved"
+            nap: "Napping"
+            pirate: "Pirate"
+            pout: "Pouting"
+            professor: "Professor"
+            shades: "Sunglasses"
+            sly: "Sly"
+            squint: "Laughing"
+            sunbeam: "Starry eyes"
+            treasure: "Gold rush"
+            valentine: "Smitten"
+            whirl: "Dizzy"
+            whiskers: "Whiskers"
+            wonder: "Amazed"
+            yawn: "Yawning"
+        prop:
+            label: "Container"
+            barrel: "Barrel"
+            basket: "Basket"
+            boat: "Paper boat"
+            boot: "Rain boot"
+            eggshell: "Eggshell"
+            honey: "Honey jar"
+            lander: "Lander"
+            mug: "Mug"
+            popcorn: "Popcorn box"
+            porcelain: "Porcelain"
+            present: "Present"
+            rocket: "Rocket"
+            satchel: "Backpack"
+            saucer: "Saucer"
+            shell: "Seashell"
+            submarine: "Submarine"
+            teapot: "Teapot"
+            terracotta: "Terracotta"
+            tram: "Toy car"
+            watering: "Watering can"
+        background:
+            label: "Background"
+            apiary: "Beehive"
+            breeze: "Breeze"
+            city: "City"
+            cliffs: "Cliffs"
+            clouds: "Clouds"
+            dawn: "Dawn"
+            deep: "Deep sea"
+            desert: "Desert"
+            forest: "Forest"
+            greenhouse: "Greenhouse"
+            hearts: "Hearts"
+            jungle: "Jungle"
+            lotus: "Water lilies"
+            meadow: "Meadow"
+            moon: "Moonlight"
+            perseids: "Meteor shower"
+            picnic: "Picnic"
+            pollen: "Pollen"
+            pond: "Koi pond"
+            rain: "Summer rain"
+            rainbow: "Rainbow"
+            reef: "Reef"
+            sakura: "Cherry blossoms"
+            snow: "Snow"
+            succulents: "Succulents"
+            sunlight: "Sunlight"
+            terrace: "Rice terraces"
+            tile: "Tiles"
+            vines: "Vines"
+            windmills: "Windmills"
+        pose:
+            label: "Growth direction"
+    rover:
+        body:
+            label: "Model"
+            axolotl: "Axolotl"
+            bunny: "Bunny"
+            kitten: "Kitten"
+            owl: "Owl"
+            puppy: "Puppy"
+            turtle: "Turtle"
+        face:
+            label: "Optics"
+            aperture: "Aperture"
+            baffled: "Baffled"
+            blink: "Blink"
+            bolt: "Lightning"
+            cool: "Sunglasses"
+            crescent: "Crescent moons"
+            dazzled: "Short circuit"
+            frown: "Determined"
+            glance: "Side glance"
+            laser: "Laser"
+            macro: "Viewfinder"
+            music: "Music"
+            nocturne: "Night vision"
+            pixel: "Pixels"
+            prism: "Prism"
+            pulse: "Hearts"
+            purr: "Content"
+            racing: "Racing visor"
+            radar: "Radar"
+            rainbow: "Rainbow"
+            record: "Recording"
+            scout: "Scout"
+            signal: "Signal"
+            sleep: "Sleepy"
+            sonar: "Sonar"
+            spin: "Spirals"
+            stellar: "Starry eyes"
+            target: "Crosshairs"
+            wag: "Curious"
+            wink: "Wink"
+        prop:
+            label: "Find"
+            ball: "Star ball"
+            beacon: "Radio"
+            bone: "Bone"
+            camera: "Camera"
+            compass: "Compass"
+            crystal: "Crystal"
+            daisy: "Daisy"
+            disk: "Floppy disk"
+            duck: "Rubber duck"
+            gamepad: "Gamepad"
+            gift: "Gift"
+            letter: "Love letter"
+            magnet: "Magnet"
+            mouse: "Mouse"
+            pizza: "Pizza"
+            plant: "Seedling"
+            power: "Battery"
+            rocket: "Rocket"
+            spanner: "Spanner"
+            spool: "Cable reel"
+        background:
+            label: "Background"
+            asteroids: "Asteroids"
+            blueprint: "Blueprint"
+            bubbles: "Bubbles"
+            cave: "Crystal cave"
+            circuit: "Circuit board"
+            crosswalk: "Crosswalk"
+            current: "Current"
+            encore: "Stage"
+            garage: "Garage"
+            gears: "Gears"
+            jungle: "Jungle"
+            lagoon: "Lagoon"
+            launch: "Launch pad"
+            loop: "Race loop"
+            mars: "Mars"
+            meadow: "Lavender"
+            monsoon: "Thunderstorm"
+            neon: "Neon"
+            night: "Constellation"
+            racetrack: "Racetrack"
+            rings: "Rings"
+            satellites: "Satellites"
+            snowfield: "Snowfield"
+            spaceport: "Spaceport"
+            subway: "Subway"
+            sunflower: "Sunflowers"
+            table: "Workbench"
+            twilight: "Twilight"
+            waveform: "Waveform"
+            wild: "Meadow"
+        pose:
+            label: "Head pose"
+
+    orbit:
+        face:
+            label: "Crew member"
+            ada: "Ada"
+            comet: "Comet"
+            emil: "Emil"
+            faye: "Faye · Axolotl"
+            idris: "Idris"
+            imani: "Imani"
+            io: "Io · Android"
+            jun: "Jun"
+            kestrel: "Kestrel · Falcon"
+            lana: "Lana"
+            mochi: "Mochi · Hamster"
+            nia: "Nia"
+            nix: "Nix · Envoy"
+            pip: "Pip · Penguin"
+            ravi: "Ravi"
+            sol: "Sol · Dragon"
+            sora: "Sora · Red panda"
+            tariq: "Tariq"
+            vega: "Vega"
+            yuki: "Yuki · Husky"
+        body:
+            label: "Spacesuit"
+            apollo: "Apollo"
+            apollo-graphite: "Apollo · Graphite"
+            atlas: "Atlas"
+            atlas-graphite: "Atlas · Graphite"
+            beacon: "Beacon"
+            beacon-graphite: "Beacon · Graphite"
+            lynx: "Lynx"
+            lynx-graphite: "Lynx · Graphite"
+            swift: "Swift"
+            swift-graphite: "Swift · Graphite"
+            viper: "Viper"
+            viper-graphite: "Viper · Graphite"
+        visor:
+            label: "Helmet and visor"
+            clear: "Clear visor"
+            bare: "No helmet"
+            amber: "Sunset reflection"
+            aurora: "Aurora reflection"
+            eclipse: "Eclipse reflection"
+            ice: "Earth reflection"
+            rose: "Ringed planet reflection"
+            station: "Space station reflection"
+        prop:
+            label: "Held object"
+            none: "No object"
+            camera: "Camera"
+            compass: "Compass"
+            console: "Handheld console"
+            crystal: "Crystal ball"
+            donut: "Donut"
+            duck: "Rubber duck"
+            espresso: "Espresso"
+            garden: "Mini greenhouse"
+            meteor: "Meteorite"
+            satellite: "Satellite"
+            shuttle: "Shuttle"
+            wrench: "Wrench"
+        special:
+            label: "Suit extra"
+            none: "No extra"
+            life-support: "Life support"
+            polar: "Polar collar"
+            regalia: "Dress uniform"
+            scarf: "Comet’s scarf"
+        background:
+            label: "Background"
+            array: "Solar array"
+            asteroids: "Asteroid field"
+            aurora: "Northern lights"
+            basalt: "Basalt cliffs"
+            binary: "Twin suns"
+            city: "Neon city"
+            comets: "Comet shower"
+            crescent: "Crescent moon"
+            cyclone: "Cyclone"
+            desert: "Dunes"
+            dust: "Cosmic dust"
+            earth: "Earth"
+            eclipse: "Solar eclipse"
+            elevator: "Space elevator"
+            forest: "Pine forest"
+            glacier: "Glacier"
+            lagoon: "Lagoon"
+            launch: "Launch"
+            mars: "Mars"
+            moon: "Lunar surface"
+            nebula: "Nebula"
+            night: "Mountain night"
+            ocean: "Ocean planet"
+            orbitals: "Planetary system"
+            portal: "Stargate"
+            quasar: "Quasar"
+            rings: "Planetary rings"
+            saturn: "Saturn"
+            sunset: "Sunset"
+            volcano: "Volcano"
+        pose:
+            label: "Direction"
 
 error:
+    default_style: "Choose a visible style as the default."
+    style_changed: "The style has changed. Check the new options before saving."
     identifier: Use exactly one of seed and email_hash.
     email_hash: "Use a lowercase hexadecimal MD5 or SHA-256 email digest (32 or 64 characters)."
     seed: "Use up to 4096 UTF-8 bytes without control characters."
@@ -207,17 +708,23 @@ error:
     picture_type: "Use a valid SVG, PNG or JPEG with a matching extension."
     config: "Check your settings, including URLs and storage paths. No changes were saved."
     svg: "Use static SVG shapes with a viewBox. Avoid scripts, stylesheets and external resources. Style layers must be square."
-    zip: "Upload a valid unencrypted ZIP file with regular SVG files."
-    zip_size: "Check duplicate names and limits of 256 files, 256 KB each and 8 MB total after decompression."
-    zip_path: "Use only backgrounds/, bodies/, faces/ and props/ at the archive root. Name SVGs with letters, numbers, hyphens and underscores."
+    zip: "Upload a valid unencrypted ZIP with regular artwork files."
+    zip_size: "Use unique names and up to 256 files. Limits are 10 MiB per ZIP, 12 MiB unpacked, 256 KiB per SVG and 1 MiB per PNG."
+    zip_path: "Keep the folders and file types of the downloaded style. Use letters, digits, hyphens and underscores in filenames."
     minimum_backgrounds: "A style needs at least 10 backgrounds."
     minimum_bodies: "A style needs at least one body."
     minimum_faces: "A style needs at least 10 faces."
     minimum_props: "A style needs at least 10 props."
-    style_name: "Choose a valid style name. Comet is read only."
+    style_name: "Use a valid name of your own. Built-in styles are read only."
     style_conflict: "That style name is taken or the original style no longer exists."
-    style_missing: "This style does not exist."
+    style_missing: "This style is not available."
     mail_base: "Set ANALEMMA_PUBLIC_URL before enabling email delivery. Enter the full HTTPS address of this installation."
+    asset: "Choose a file that matches the selected layer and size limit."
+    upload_limit: "PHP rejected the file size. Check upload_max_filesize and post_max_size."
+    png: "Use a static, square PNG up to 1024 × 1024 pixels and 1 MiB."
+    orbit: "Keep the Orbit folder structure and file types, including visors/clear.svg. The names bare and none are reserved for empty options."
+    suit: "Each suit needs the same filename stem in bodies, frames, primary and secondary. Use a ZIP to add or remove a complete suit."
+    frame: "Use a 0 0 1024 1024 viewBox. Check the glass and collar paths and the port, head and bare rectangles. Remove transforms from these guides and their parent groups."
 
 picture:
     title: "Upload your own image"
@@ -276,10 +783,19 @@ mail:
     ignore: "If you did not request this change, ignore this message."
 
 admin:
+    bundled: "Built in · read only"
+    default_style: "Default style for /avatar.png, .svg and .jpg"
+    visibility: "Visibility of %name%"
+    visible: "Visible"
+    hidden: "Hidden"
+    disabled: "Disabled"
+    visibility_hint: "Hidden styles stay available through existing links and profiles. Disabled styles return 404 on direct links. Profile links use the default until you enable the style again."
+    unavailable: "The configured default is unavailable. The active default is %name%."
+    save_styles: "Save style settings"
+    copy_style: "Download any style except Comet above, edit the layers and upload the ZIP under a new name."
     title: "Administration"
     styles: "Avatar styles"
     settings: "Settings"
-    default: "Built in · read only"
     assets: "Manage assets"
     download: "Download ZIP"
     edit: "Edit %name%"
@@ -291,10 +807,10 @@ admin:
     delete: "Delete style"
     deleted: "Style deleted."
     add: "Add a style"
-    requirements: "Upload a ZIP with square SVG files. Include at least 10 backgrounds, 1 body, 10 faces and 10 props. Keep the four folders from the sample."
+    requirements: "Include at least 10 backgrounds, 1 body, 10 faces and 10 props. Keep the square SVGs in their original folders. Orbit also uses PNGs and matching color masks."
     colors: "Use var(--color-1) and var(--color-2) for independent colors. Repeat a variable to match colors across layers."
-    sample: "Download the example character (ZIP)"
-    archive: "Style archive (ZIP, up to 4 MB)"
+    archive: "Style archive (ZIP, up to 10 MiB)"
+    upload_limit: "PHP currently allows only %size% MiB. For large styles such as Orbit, use upload_max_filesize=10M and post_max_size=12M."
     publish: "Validate and publish"
     published: "The style is live."
     env: "Environment variables take precedence. Leave masked fields blank to keep their current values."
@@ -317,7 +833,7 @@ admin:
     saved: "Settings saved."
     asset_hint: "Upload an SVG to add a layer. Use an existing filename to replace that layer. The preview uses two sample colors."
     group: "Layer"
-    svg: "SVG file (up to 256 KB)"
+    svg: "SVG file (up to 256 KiB)"
     minimum: "Minimum of %count%"
     remove: "Remove"
     backgrounds: "Backgrounds"
@@ -325,4 +841,11 @@ admin:
     faces: "Faces"
     props: "Props"
     authentik: "Avatar URLs for Authentik"
-    authentik_hint: "Paste a URL into the Avatars field in Authentik’s system settings. Authentik fills in the email digest. You can change the extension or append &size=256."
+    authentik_hint: "The first link follows the profile and uses the default style until someone customizes their avatar. Paste the URL in Authentik’s Avatars field. Authentik inserts the email digest. You can change the extension or append &size=256."
+    orbit_hint: "Use the same filename to replace a layer. To add or remove a suit, upload a ZIP including its two color masks and frame. Keep visors/clear.svg for the glass highlights."
+    layer: "SVG (256 KiB) or PNG (1 MiB)"
+    primary: "Color 1 masks"
+    secondary: "Color 2 masks"
+    frames: "Helmet frames"
+    visors: "Visors"
+    specials: "Suit extras"

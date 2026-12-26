@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g data-pose="face">
+    <g transform="translate(30.72 23) scale(.88)">
+      <ellipse cx="196" cy="252" rx="25" ry="28" fill="#FFF6D9" stroke="#173442" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="201" cy="249" r="12" fill="#173442"/>
+      <circle cx="197" cy="244" r="4" fill="#FFFEFA"/>
+      <g transform="translate(512 0) scale(-1 1)">
+        <ellipse cx="196" cy="252" rx="25" ry="28" fill="#FFF6D9" stroke="#173442" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="201" cy="249" r="12" fill="#173442"/>
+        <circle cx="197" cy="244" r="4" fill="#FFFEFA"/>
+      </g>
+      <ellipse cx="256" cy="286" rx="15" ry="19" fill="#173442"/>
+      <circle cx="155" cy="284" r="5" fill="#F16C69"/>
+      <circle cx="169" cy="293" r="5" fill="#F16C69"/>
+      <g transform="translate(512 0) scale(-1 1)">
+        <circle cx="155" cy="284" r="5" fill="#F16C69"/>
+        <circle cx="169" cy="293" r="5" fill="#F16C69"/>
+      </g>
+    </g>
+  </g>
+</svg>

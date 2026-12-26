@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#BFD0F2"/>
+  <g transform="rotate(28 256 256)">
+    <path fill="none" d="M-120 -140v790" stroke="var(--color-1)" stroke-width="10" stroke-dasharray="33 62" stroke-linecap="round" opacity=".8"/>
+    <path fill="none" d="M-57 -79v790" stroke="#FFFEFA" stroke-width="10" stroke-dasharray="51 62" stroke-linecap="round" opacity=".8"/>
+    <path fill="none" d="M6 -18v790" stroke="#FFFEFA" stroke-width="10" stroke-dasharray="13 62" stroke-linecap="round" opacity=".8"/>
+    <path fill="none" d="M69 -95v790" stroke="var(--color-1)" stroke-width="10" stroke-dasharray="33 62" stroke-linecap="round" opacity=".8"/>
+    <path fill="none" d="M132 -34v790" stroke="#FFFEFA" stroke-width="10" stroke-dasharray="51 62" stroke-linecap="round" opacity=".8"/>
+    <path fill="none" d="M195 -111v790" stroke="#FFFEFA" stroke-width="10" stroke-dasharray="13 62" stroke-linecap="round" opacity=".8"/>
+    <path fill="none" d="M258 -50v790" stroke="var(--color-1)" stroke-width="10" stroke-dasharray="33 62" stroke-linecap="round" opacity=".8"/>
+    <path fill="none" d="M321 -127v790" stroke="#FFFEFA" stroke-width="10" stroke-dasharray="51 62" stroke-linecap="round" opacity=".8"/>
+    <path fill="none" d="M384 -66v790" stroke="#FFFEFA" stroke-width="10" stroke-dasharray="13 62" stroke-linecap="round" opacity=".8"/>
+    <path fill="none" d="M447 -5v790" stroke="var(--color-1)" stroke-width="10" stroke-dasharray="33 62" stroke-linecap="round" opacity=".8"/>
+    <path fill="none" d="M510 -82v790" stroke="#FFFEFA" stroke-width="10" stroke-dasharray="51 62" stroke-linecap="round" opacity=".8"/>
+    <path fill="none" d="M573 -21v790" stroke="#FFFEFA" stroke-width="10" stroke-dasharray="13 62" stroke-linecap="round" opacity=".8"/>
+    <path fill="none" d="M636 -98v790" stroke="var(--color-1)" stroke-width="10" stroke-dasharray="33 62" stroke-linecap="round" opacity=".8"/>
+  </g>
+  <path fill="#7CACC6" d="M0 400L91 361L242 392L399 375L512 326V512H0Z"/>
+</svg>

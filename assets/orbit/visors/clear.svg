@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720">
+  <g transform="scale(1 1.125)">
+    <defs>
+      <radialGradient id="glassFade" cx=".5" cy=".49" r=".53">
+        <stop offset=".52" stop-color="#152a56" stop-opacity="0"/>
+        <stop offset=".84" stop-color="#263b68" stop-opacity=".08"/>
+        <stop offset=".96" stop-color="#ffbf9e" stop-opacity=".28"/>
+        <stop offset="1" stop-color="#ffe8b1" stop-opacity=".7"/>
+      </radialGradient>
+      <radialGradient id="sheen">
+        <stop stop-color="#fffece"/>
+        <stop offset=".13" stop-color="#ffdb7d" stop-opacity=".72"/>
+        <stop offset=".56" stop-color="#ff8f31" stop-opacity=".22"/>
+        <stop offset="1" stop-color="#fb7222" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="720" height="640" fill="url(#glassFade)"/>
+    <path d="M248 24Q434-37 594 152Q481 59 378 45L420 42Z" fill="#ffcf8b" opacity=".53"/>
+    <circle cx="566" cy="91" r="127" fill="url(#sheen)"/>
+    <path d="M390 12Q518 31 626 177L572 121 590 150Q508 50 390 12Z" fill="#fff9de" opacity=".91"/>
+    <path d="M659 201L677 258L696 292Q692 239 659 201Z" fill="#fffced" opacity=".8"/>
+    <path d="M116 88Q46 166 31 301L48 234Q63 161 116 88Z" fill="#afdff9" opacity=".56"/>
+    <path d="M711 277Q716 459 545 600L633 490 620 516Q691 442 711 277Z" fill="#ffce91" opacity=".53"/>
+    <path d="M578 89Q678 146 697 254L683 225 685 244Q663 172 578 89Z" fill="#fffff8" opacity=".92"/>
+    <path d="M673 223Q696 264 692 311L685 294L686 274Z" fill="#fff3e7" opacity=".5"/>
+    <path d="M127 109Q157 65 228 49Q186 84 127 109Z" fill="#d6e8fe" opacity=".72"/>
+    <path d="M133 103Q170 66 205 63Q181 86 135 103Z" fill="#fffdf8" opacity=".9"/>
+  </g>
+</svg>

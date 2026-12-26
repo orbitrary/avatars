@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g>
+    <defs>
+      <linearGradient id="space" gradientUnits="userSpaceOnUse" x1="216" y1="46" x2="412" y2="493">
+        <stop offset="0.000" stop-color="#050C1B"/>
+        <stop offset="0.500" stop-color="#071635"/>
+        <stop offset="1" stop-color="#26244A"/>
+      </linearGradient>
+    </defs>
+    <rect x="-100" y="-100" width="712" height="712" fill="url(#space)"/>
+    <g transform="translate(37 101) scale(5 8)">
+      <path d="M0-1Q.08-.09 1 0Q.09.08 0 1Q-.08.09-1 0Q-.08-.09 0-1Z" fill="#FFF4DD"/>
+    </g>
+    <g transform="translate(83 65) scale(1.3 1.352)">
+      <path d="M0-1Q.08-.09 1 0Q.09.08 0 1Q-.08.09-1 0Q-.08-.09 0-1Z" fill="#FFF4DD"/>
+    </g>
+    <g transform="translate(344 56) scale(1.5 1.56)">
+      <path d="M0-1Q.08-.09 1 0Q.09.08 0 1Q-.08.09-1 0Q-.08-.09 0-1Z" fill="#84D3FF"/>
+    </g>
+    <g transform="translate(449 138) scale(4.5 4.68)">
+      <path d="M0-1Q.08-.09 1 0Q.09.08 0 1Q-.08.09-1 0Q-.08-.09 0-1Z" fill="#FFF4DD"/>
+    </g>
+    <g transform="translate(448 240) scale(1.4 2.2399999999999998)">
+      <path d="M0-1Q.08-.09 1 0Q.09.08 0 1Q-.08.09-1 0Q-.08-.09 0-1Z" fill="#FFF4DD"/>
+    </g>
+    <g transform="translate(479 303) scale(5 5.2)">
+      <path d="M0-1Q.08-.09 1 0Q.09.08 0 1Q-.08.09-1 0Q-.08-.09 0-1Z" fill="#84D3FF"/>
+    </g>
+    <g transform="translate(22 246) scale(2.4 2.496)">
+      <path d="M0-1Q.08-.09 1 0Q.09.08 0 1Q-.08.09-1 0Q-.08-.09 0-1Z" fill="#FFF4DD"/>
+    </g>
+    <g transform="translate(104 377) scale(3 3.12)">
+      <path d="M0-1Q.08-.09 1 0Q.09.08 0 1Q-.08.09-1 0Q-.08-.09 0-1Z" fill="#FFF4DD"/>
+    </g>
+    <g transform="translate(398 54) scale(2.3 3.6799999999999997)">
+      <path d="M0-1Q.08-.09 1 0Q.09.08 0 1Q-.08.09-1 0Q-.08-.09 0-1Z" fill="#84D3FF"/>
+    </g>
+    <g transform="translate(139 49) scale(0.9 0.936)">
+      <path d="M0-1Q.08-.09 1 0Q.09.08 0 1Q-.08.09-1 0Q-.08-.09 0-1Z" fill="#FFF4DD"/>
+    </g>
+    <g transform="translate(33 346) scale(1.3 1.352)">
+      <path d="M0-1Q.08-.09 1 0Q.09.08 0 1Q-.08.09-1 0Q-.08-.09 0-1Z" fill="#FFF4DD"/>
+    </g>
+    <g transform="translate(474 180) scale(0.7 0.728)">
+      <path d="M0-1Q.08-.09 1 0Q.09.08 0 1Q-.08.09-1 0Q-.08-.09 0-1Z" fill="#84D3FF"/>
+    </g>
+    <circle cx="371" cy="99" r="0.32" fill="#99BBF4"/>
+    <circle cx="474" cy="37" r="0.43" fill="#FCE4D7"/>
+    <circle cx="6" cy="210" r="0.53" fill="#99BBF4"/>
+    <circle cx="109" cy="259" r="0.64" fill="#FCE4D7"/>
+    <circle cx="212" cy="184" r="0.74" fill="#99BBF4"/>
+    <circle cx="315" cy="344" r="0.85" fill="#FCE4D7"/>
+    <circle cx="418" cy="21" r="0.95" fill="#99BBF4"/>
+    <circle cx="521" cy="292" r="0.32" fill="#FCE4D7"/>
+    <circle cx="53" cy="80" r="0.43" fill="#99BBF4"/>
+    <circle cx="156" cy="103" r="0.53" fill="#FCE4D7"/>
+    <circle cx="259" cy="2" r="0.64" fill="#99BBF4"/>
+    <circle cx="362" cy="136" r="0.74" fill="#FCE4D7"/>
+    <circle cx="465" cy="146" r="0.85" fill="#99BBF4"/>
+    <circle cx="568" cy="32" r="0.95" fill="#FCE4D7"/>
+    <circle cx="100" cy="153" r="0.32" fill="#99BBF4"/>
+    <circle cx="203" cy="150" r="0.43" fill="#FCE4D7"/>
+    <circle cx="306" cy="23" r="0.53" fill="#99BBF4"/>
+    <circle cx="409" cy="131" r="0.64" fill="#FCE4D7"/>
+    <circle cx="512" cy="115" r="0.74" fill="#99BBF4"/>
+    <circle cx="44" cy="334" r="0.85" fill="#FCE4D7"/>
+    <circle cx="147" cy="70" r="0.95" fill="#99BBF4"/>
+    <circle cx="250" cy="41" r="0.32" fill="#FCE4D7"/>
+    <circle cx="353" cy="247" r="0.43" fill="#99BBF4"/>
+    <circle cx="456" cy="329" r="0.53" fill="#FCE4D7"/>
+    <circle cx="559" cy="287" r="0.64" fill="#99BBF4"/>
+    <circle cx="91" cy="121" r="0.74" fill="#FCE4D7"/>
+    <circle cx="194" cy="190" r="0.85" fill="#99BBF4"/>
+    <circle cx="297" cy="135" r="0.95" fill="#FCE4D7"/>
+    <circle cx="400" cy="315" r="0.32" fill="#99BBF4"/>
+    <circle cx="503" cy="12" r="0.43" fill="#FCE4D7"/>
+    <circle cx="35" cy="303" r="0.53" fill="#99BBF4"/>
+    <circle cx="138" cy="111" r="0.64" fill="#FCE4D7"/>
+    <circle cx="241" cy="154" r="0.74" fill="#99BBF4"/>
+    <circle cx="344" cy="73" r="0.85" fill="#FCE4D7"/>
+    <circle cx="447" cy="227" r="0.95" fill="#99BBF4"/>
+    <circle cx="550" cy="257" r="0.32" fill="#FCE4D7"/>
+    <circle cx="82" cy="163" r="0.43" fill="#99BBF4"/>
+    <circle cx="185" cy="304" r="0.53" fill="#FCE4D7"/>
+    <circle cx="288" cy="321" r="0.64" fill="#99BBF4"/>
+    <circle cx="391" cy="214" r="0.74" fill="#FCE4D7"/>
+    <circle cx="494" cy="342" r="0.85" fill="#99BBF4"/>
+    <circle cx="26" cy="346" r="0.95" fill="#FCE4D7"/>
+    <defs>
+      <linearGradient id="limb" gradientUnits="userSpaceOnUse" x1="373" y1="255" x2="515" y2="480">
+        <stop offset="0.000" stop-color="#FADDA9"/>
+        <stop offset="0.333" stop-color="#EE8557"/>
+        <stop offset="0.667" stop-color="#A74C6E"/>
+        <stop offset="1.000" stop-color="#462651"/>
+      </linearGradient>
+    </defs>
+    <defs>
+      <linearGradient id="moon" gradientUnits="userSpaceOnUse" x1="483" y1="183" x2="437" y2="137">
+        <stop offset="0.000" stop-color="#F8ECA8"/>
+        <stop offset="0.500" stop-color="#CF715B"/>
+        <stop offset="1.000" stop-color="#502851"/>
+      </linearGradient>
+    </defs>
+    <defs>
+      <radialGradient id="twi" gradientUnits="userSpaceOnUse" cx="443" cy="322" r="209">
+        <stop offset="0" stop-color="#F46842" stop-opacity="0.39"/>
+        <stop offset="0.44" stop-color="#F46842" stop-opacity="0.12090000000000001"/>
+        <stop offset="1" stop-color="#F46842" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="443" cy="322" r="209" fill="url(#twi)"/>
+    <path d="M419 171A45 45 0 1 0 492 130Q502 166 480 179Q440 203 419 171Z" fill="url(#moon)"/>
+    <circle cx="459" cy="234" r="10" fill="#F9AB86"/>
+    <path d="M159 577Q294 399 533 247" fill="none" stroke="#BD4D4E" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M159 577Q294 399 533 247" fill="none" stroke="#FFAC54" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M159 577Q294 399 533 247V561Z" fill="url(#limb)"/>
+    <path d="M159 577Q294 399 533 247" fill="none" stroke="#FFF4DD" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M306 427L435 333L417 356L520 297L499 316L504 315L445 351L432 355L451 341L395 383L401 370Z M345 462L488 354L471 377L554 339L430 412L444 395Z" fill="#FEAF6E"/>
+    <defs>
+      <radialGradient id="rise" gradientUnits="userSpaceOnUse" cx="442" cy="308" r="59">
+        <stop offset="0" stop-color="#FFA05C" stop-opacity="0.67"/>
+        <stop offset="0.44" stop-color="#FFA05C" stop-opacity="0.20770000000000002"/>
+        <stop offset="1" stop-color="#FFA05C" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="442" cy="308" r="59" fill="url(#rise)"/>
+    <g transform="translate(442 308) rotate(24) scale(1)">
+      <path d="M-54 0L-4-1.6L-25-24L-1.7-5L0-56L1.7-4L21-21L4-1.4L54 0L4 1.4L24 25L1.5 4L0 55L-1.5 4L-22 22L-4 1.7Z" fill="#FFFFF5"/>
+      <circle cx="0" cy="0" r="5.1" fill="#FFFFF5"/>
+    </g>
+  </g>
+</svg>

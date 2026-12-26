@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g data-pose="face">
+    <g transform="translate(30.72 23) scale(.88)">
+      <path fill="none" d="M178 246Q200 273 222 246" stroke="#173442" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <path fill="none" d="M174 264L170 271M185 270L181 277" stroke="#FFFEFA" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(512 0) scale(-1 1)">
+        <path fill="none" d="M178 246Q200 273 222 246" stroke="#173442" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path fill="none" d="M174 264L170 271M185 270L181 277" stroke="#FFFEFA" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <ellipse cx="256" cy="279" rx="12" ry="16" fill="#173442"/>
+    </g>
+  </g>
+</svg>

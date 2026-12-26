@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g transform="translate(256 256) scale(.958) translate(-256 -256)">
+    <g data-pose="face">
+      <path d="M224 197H288" fill="none" stroke="#122C41" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M224 197H288" fill="none" stroke="#64889F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(194 201)">
+        <g transform="translate(0 0) rotate(0) scale(1.03)">
+          <circle cx="0" cy="0" r="42" fill="#B4D2DC" stroke="#122C41" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="0" cy="0" r="37" fill="#122C41"/>
+          <circle cx="0" cy="0" r="30" fill="#3CB6CE"/>
+          <g transform="rotate(0)">
+            <path d="M-12-27L15-26L27-12L4-12Z" fill="#48E2DE"/>
+          </g>
+          <g transform="rotate(60)">
+            <path d="M-12-27L15-26L27-12L4-12Z" fill="#B4D2DC"/>
+          </g>
+          <g transform="rotate(120)">
+            <path d="M-12-27L15-26L27-12L4-12Z" fill="#48E2DE"/>
+          </g>
+          <g transform="rotate(180)">
+            <path d="M-12-27L15-26L27-12L4-12Z" fill="#B4D2DC"/>
+          </g>
+          <g transform="rotate(240)">
+            <path d="M-12-27L15-26L27-12L4-12Z" fill="#48E2DE"/>
+          </g>
+          <g transform="rotate(300)">
+            <path d="M-12-27L15-26L27-12L4-12Z" fill="#B4D2DC"/>
+          </g>
+          <circle cx="0" cy="0" r="13" fill="#122C41"/>
+          <circle cx="-7" cy="-8" r="5" fill="#FDFEF8"/>
+        </g>
+      </g>
+      <g transform="translate(512 0) scale(-1 1)">
+        <g transform="translate(194 201)">
+          <g transform="translate(0 0) rotate(0) scale(1.03)">
+            <circle cx="0" cy="0" r="42" fill="#B4D2DC" stroke="#122C41" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="0" cy="0" r="37" fill="#122C41"/>
+            <circle cx="0" cy="0" r="30" fill="#3CB6CE"/>
+            <g transform="rotate(0)">
+              <path d="M-12-27L15-26L27-12L4-12Z" fill="#48E2DE"/>
+            </g>
+            <g transform="rotate(60)">
+              <path d="M-12-27L15-26L27-12L4-12Z" fill="#B4D2DC"/>
+            </g>
+            <g transform="rotate(120)">
+              <path d="M-12-27L15-26L27-12L4-12Z" fill="#48E2DE"/>
+            </g>
+            <g transform="rotate(180)">
+              <path d="M-12-27L15-26L27-12L4-12Z" fill="#B4D2DC"/>
+            </g>
+            <g transform="rotate(240)">
+              <path d="M-12-27L15-26L27-12L4-12Z" fill="#48E2DE"/>
+            </g>
+            <g transform="rotate(300)">
+              <path d="M-12-27L15-26L27-12L4-12Z" fill="#B4D2DC"/>
+            </g>
+            <circle cx="0" cy="0" r="13" fill="#122C41"/>
+            <circle cx="-7" cy="-8" r="5" fill="#FDFEF8"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

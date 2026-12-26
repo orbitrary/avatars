@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Orbitrary\Analemma\Tests;
 
+use Orbitrary\Analemma\Style\StyleArchive;
 use Orbitrary\Comet\AvatarCatalog;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Translation\Loader\YamlFileLoader;
@@ -26,6 +27,28 @@ final class TranslationCatalogTest extends TestCase
         self::assertIsArray($catalogues);
         foreach ($catalogues as $file) {
             self::assertSame($english, self::placeholdersByMessage($file), basename($file));
+        }
+    }
+
+    public function testTheEditorHasLabelsForAllBundledFilesAndControls(): void
+    {
+        $english = self::placeholdersByMessage(dirname(__DIR__) . '/translations/messages.en.yaml');
+        foreach (array_keys(StyleArchive::BUNDLED) as $style) {
+            foreach (StyleArchive::bundled($style)->options() as $field => $ids) {
+                self::assertArrayHasKey("parts.$field.label", $english);
+                $group = "sets.$style.$field";
+                if (!str_starts_with($field, 'color')) {
+                    self::assertArrayHasKey("$group.label", $english);
+                }
+                $prefix = match ($field) {
+                    'pose' => 'parts.pose',
+                    'color1', 'color2' => 'parts.colors',
+                    default => $group,
+                };
+                foreach ($ids as $id) {
+                    self::assertArrayHasKey("$prefix.$id", $english);
+                }
+            }
         }
     }
 

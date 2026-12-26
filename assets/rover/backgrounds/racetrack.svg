@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect x="0" y="0" width="512" height="512" fill="#EFAE99"/>
+  <path d="M0 0H155L0 271Z" fill="#F5C7A8"/>
+  <path d="M-15 348L63 315L95 122" fill="none" stroke="#FBEAD9" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(512 0) scale(-1 1)">
+    <path d="M0 0H155L0 271Z" fill="#F5C7A8"/>
+    <path d="M-15 348L63 315L95 122" fill="none" stroke="#FBEAD9" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <rect x="62" y="33" width="62" height="37" fill="#F6D3AB"/>
+  <rect x="186" y="33" width="62" height="37" fill="#F6D3AB"/>
+  <rect x="310" y="33" width="62" height="37" fill="#F6D3AB"/>
+  <rect x="434" y="33" width="62" height="37" fill="#F6D3AB"/>
+  <rect x="0" y="70" width="62" height="37" fill="#F6D3AB"/>
+  <rect x="124" y="70" width="62" height="37" fill="#F6D3AB"/>
+  <rect x="248" y="70" width="62" height="37" fill="#F6D3AB"/>
+  <rect x="372" y="70" width="62" height="37" fill="#F6D3AB"/>
+  <rect x="496" y="70" width="62" height="37" fill="#F6D3AB"/>
+  <rect x="62" y="107" width="62" height="37" fill="#F6D3AB"/>
+  <rect x="186" y="107" width="62" height="37" fill="#F6D3AB"/>
+  <rect x="310" y="107" width="62" height="37" fill="#F6D3AB"/>
+  <rect x="434" y="107" width="62" height="37" fill="#F6D3AB"/>
+  <rect x="0" y="144" width="62" height="37" fill="#F6D3AB"/>
+  <rect x="124" y="144" width="62" height="37" fill="#F6D3AB"/>
+  <rect x="248" y="144" width="62" height="37" fill="#F6D3AB"/>
+  <rect x="372" y="144" width="62" height="37" fill="#F6D3AB"/>
+  <rect x="496" y="144" width="62" height="37" fill="#F6D3AB"/>
+  <rect x="0" y="316" width="512" height="204" fill="#BB858C"/>
+  <path d="M0 346L197 319L0 368ZM512 347L300 319L512 375Z" fill="#F5DCD0"/>
+  <path d="M182 467H355" fill="none" stroke="#E4B890" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="250" cy="433" rx="158" ry="20" fill="#122C41" opacity=".12"/>
+</svg>

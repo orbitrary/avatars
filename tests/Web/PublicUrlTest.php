@@ -6,6 +6,7 @@ namespace Orbitrary\Analemma\Tests\Web;
 
 use Orbitrary\Analemma\Account\Accounts;
 use Orbitrary\Analemma\Database;
+use Orbitrary\Analemma\Style\StyleArchive;
 use Orbitrary\Analemma\Tests\Account\BrowserCase;
 use PHPUnit\Framework\Attributes\TestWith;
 
@@ -52,7 +53,7 @@ final class PublicUrlTest extends BrowserCase
         self::assertSelectorExists('footer .footer-brand img[alt="Orbitrary"]');
         self::assertSelectorExists('script[src="/gallery/assets/analemma.js"]');
         self::assertSelectorExists('link[href="/gallery/assets/analemma.css"]');
-        $path = '/comet/avatar.png?seed=orbit&size=512';
+        $path = '/avatar.png?seed=orbit&size=512';
         self::assertSame('/gallery' . $path, $page->filter('[data-generated-image]')->attr('src'));
         self::assertSelectorTextSame('#image-url', $base . $path);
         self::assertSelectorExists('#image-url[readonly][aria-label="Bild-URL"]');
@@ -66,13 +67,17 @@ final class PublicUrlTest extends BrowserCase
         $this->setupAdmin();
         self::assertSelectorExists('#ANALEMMA_PUBLIC_URL[disabled]');
         self::assertSelectorTextSame(
+            '#authentik_root',
+            'https://public.example.test/photos/avatar.png?email_hash=%(mail_hash)s',
+        );
+        self::assertSelectorTextSame(
             '#authentik-comet',
             'https://public.example.test/photos/comet/avatar.png?email_hash=%(mail_hash)s',
         );
         $this->client->request('GET', '/account');
         self::assertSelectorTextSame(
             '#account-url',
-            'https://public.example.test/photos/comet/avatar.png?seed=' . self::EMAIL,
+            'https://public.example.test/photos/avatar.png?seed=' . self::EMAIL,
         );
     }
 
@@ -81,6 +86,25 @@ final class PublicUrlTest extends BrowserCase
         $this->start('', 'null://null');
         $this->setupAdmin();
         self::assertSelectorTextContains('#settings [role=alert]', 'ANALEMMA_PUBLIC_URL');
+    }
+
+    public function testStyleOverridesFromTheEnvironmentLockBothControls(): void
+    {
+        $_ENV['ANALEMMA_DEFAULT_STYLE'] = 'sprout';
+        $_ENV['ANALEMMA_STYLE_VISIBILITY'] = 'comet:disabled,rover:hidden';
+        $this->start('https://public.example.test/photos/');
+        $this->setupAdmin();
+        self::assertSelectorExists('#ANALEMMA_DEFAULT_STYLE[disabled] option[value=sprout][selected]');
+        self::assertSelectorCount(1 + count(StyleArchive::BUNDLED), 'select[form="style-settings"][disabled]');
+        self::assertSelectorExists('select[name="ANALEMMA_STYLE_VISIBILITY[orbit]"][disabled]');
+        self::assertSelectorExists('button[form="style-settings"][disabled]');
+        $this->client->request('GET', '/');
+        self::assertSelectorNotExists('#style option[value=comet], #style option[value=rover]');
+        $url = '/avatar.svg?seed=test';
+        self::assertSame($this->image('/sprout' . $url), $this->image($url));
+        $this->image('/rover' . $url);
+        $this->client->request('GET', '/comet' . $url);
+        self::assertResponseStatusCodeSame(404);
     }
 
     #[TestWith([''])]

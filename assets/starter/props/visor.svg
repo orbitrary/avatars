@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <g fill="var(--color-2)" stroke="#192943" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M119 118Q140 23 264 50Q353 58 386 119Z"/>
-    <path d="M119 118Q243 90 423 116Q447 143 391 145L119 140Z"/>
-    <circle cx="257" cy="81" r="17" fill="#fffefa" stroke-width="6"/>
+  <g data-pose="head" fill="var(--color-2)" stroke="#192943" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M101 123Q112 20 263 28Q374 28 406 123Z"/>
+    <path d="M101 118Q243 90 423 116Q455 145 391 145L101 140Z"/>
+    <path d="M155 104Q171 57 218 46" fill="none" stroke-width="6" opacity=".38"/>
+    <circle cx="257" cy="73" r="19" fill="#fffefa" stroke-width="6"/>
   </g>
 </svg>

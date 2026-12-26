@@ -41,13 +41,14 @@ final class PictureTest extends BrowserCase
             self::assertResponseRedirects('/account', 303);
             $page = $this->client->followRedirect();
             $delete = $page->selectButton('Remove picture')->form();
-            self::assertSelectorTextContains('#account-url', '/comet/avatar.' . $format . '?seed=');
+            self::assertSelectorTextContains('#account-url', '/avatar.' . $format . '?seed=');
             $svg = $this->image($url . '&size=131');
             self::assertStringContainsString('width="131" height="131"', $svg);
             self::assertSame($format === 'svg', str_contains($svg, '<rect'));
             self::assertStringNotContainsString('Comet', $svg);
             foreach (['png' => 'image/png', 'jpg' => 'image/jpeg'] as $type => $mime) {
                 $data = $this->image("/comet/avatar.$type?size=131&seed=" . self::EMAIL, $mime);
+                self::assertSame($data, $this->image("/avatar.$type?size=131&seed=" . self::EMAIL, $mime));
                 $bitmap = imagecreatefromstring($data);
                 self::assertNotFalse($bitmap);
                 self::assertSame(131, imagesx($bitmap));
@@ -72,7 +73,10 @@ final class PictureTest extends BrowserCase
 
     public function testDownloadedCometAndCustomStyleSvgsCanBeReusedAsProfilePictures(): void
     {
-        $drawings = [Avatar::svg('sample'), StyleArchive::sample()->draw('sample')];
+        $drawings = [Avatar::svg('sample')];
+        foreach (array_keys(StyleArchive::BUNDLED) as $style) {
+            $drawings[] = StyleArchive::bundled($style)->draw('sample');
+        }
         foreach ($drawings as $drawing) {
             $path = $this->file($drawing);
             try {

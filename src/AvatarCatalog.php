@@ -10,7 +10,18 @@ use RuntimeException;
 /** Renders the versioned portrait catalog used by the web service. */
 final class AvatarCatalog
 {
-    public const VERSION = 'v2';
+    public const VERSION = 'v3';
+
+    private const TILTS = [
+        'far-left' => -18, 'left' => -11, 'soft-left' => -6, 'straight' => 0,
+        'soft-right' => 6, 'right' => 12, 'far-right' => 17, 'playful' => 21,
+    ];
+
+    private const PROPS = [
+        'camera' => 'Camera', 'chart' => 'Star chart', 'cocoa' => 'Hot cocoa', 'heart' => 'Heart',
+        'gamepad' => 'Gamepad', 'mail' => 'Letter', 'lantern' => 'Lantern', 'scope' => 'Telescope',
+        'pencil' => 'Pencil', 'wrench' => 'Wrench', 'shuttle' => 'Model rocket', 'crystal' => 'Crystal',
+    ];
 
     /**
      * The order of each list determines the automatic selection. Keep the lists stable within this version.
@@ -25,6 +36,9 @@ final class AvatarCatalog
             'face-12' => 'Smitten', 'face-13' => 'Curious', 'face-14' => 'Sleepy', 'face-15' => 'Stargazer',
             'face-16' => 'Fierce', 'face-17' => 'Quizzical', 'face-18' => 'Dazzled',
             'face-19' => 'Navigator', 'face-20' => 'Daydreamer',
+            'face-21' => 'Spellbound', 'face-22' => 'Dizzy', 'face-23' => 'Night vision',
+            'face-24' => 'Mischievous', 'face-25' => 'Sunglasses', 'face-26' => 'Moved',
+            'face-27' => 'Pixel eyes', 'face-28' => 'Thunderstruck', 'face-29' => 'Scout',
         ],
         'palette' => [
             'peach' => 'Peach', 'sky' => 'Sky blue', 'aqua' => 'Aqua', 'lilac' => 'Lilac',
@@ -38,6 +52,12 @@ final class AvatarCatalog
             'halo' => 'Halo', 'slope' => 'Slope', 'beam' => 'Beam', 'horizon' => 'Horizon',
             'split' => 'Split', 'ring' => 'Ring', 'eclipse' => 'Eclipse', 'orbits' => 'Orbits',
             'aurora' => 'Aurora', 'constellation' => 'Constellation', 'dunes' => 'Dunes', 'rays' => 'Rays',
+            'peaks' => 'Peaks', 'clouds' => 'Clouds', 'rain' => 'Rain', 'tide' => 'Tide',
+            'signal' => 'Signal', 'streaks' => 'Speed lines', 'honeycomb' => 'Honeycomb',
+            'diamonds' => 'Diamonds', 'canopy' => 'Canopy', 'snow' => 'Snowfall', 'city' => 'Skyline',
+            'checker' => 'Checkerboard', 'arches' => 'Arches', 'sparks' => 'Sparkles',
+            'ripples' => 'Ripples', 'pines' => 'Pine forest', 'ribbon' => 'Streamers',
+            'phases' => 'Moon phases',
         ],
         'symbol' => [
             'spark' => 'Spark', 'moon' => 'Moon', 'planet' => 'Planet', 'arrow' => 'Arrow',
@@ -47,6 +67,10 @@ final class AvatarCatalog
         'scarf' => [
             'classic' => 'Classic', 'short' => 'Short', 'knotted' => 'Knotted', 'trailing' => 'Trailing',
             'flight' => 'Flight', 'striped' => 'Striped', 'patched' => 'Patched', 'ribbon' => 'Ribbon',
+        ] + self::PROPS,
+        'pose' => [
+            'far-left' => 'Far left', 'left' => 'Left', 'soft-left' => 'Slightly left', 'straight' => 'Upright',
+            'soft-right' => 'Slightly right', 'right' => 'Right', 'far-right' => 'Far right', 'playful' => 'Playful',
         ],
     ];
 
@@ -84,14 +108,20 @@ final class AvatarCatalog
         $face = self::artwork($selection['face']);
         $pattern = self::artwork('patterns/' . $selection['pattern']);
         $symbol = self::artwork('symbols/' . $selection['symbol']);
-        $scarf = self::artwork('scarves/' . $selection['scarf']);
+        // Held objects sit in front of the mask, with the classic scarf behind it.
+        $accessory = $selection['scarf'];
+        $held = isset(self::PROPS[$accessory]);
+        $scarf = self::artwork('scarves/' . ($held ? 'classic' : $accessory));
         $pose = hash('sha256', "comet/avatar/" . self::VERSION . "/pose\0" . $seed, true);
-        $tilt = [-18, -11, -6, 0, 6, 12, 17, 21][ord($pose[0]) % 8];
+        $tilt = self::TILTS[$choices['pose'] ?? ''] ?? array_values(self::TILTS)[ord($pose[0]) % count(self::TILTS)];
         $flip = ord($pose[1]) % 2 === 0 ? 1 : -1;
         $symbolPosition = ord($pose[2]) % 2 === 0 ? '105 125' : '531 125';
         $x = 384 + ord($pose[3]) % 41 - 20;
         $y = 363 + ord($pose[4]) % 43;
         $scarfOffset = $y - 334;
+        $foreground = $held
+            ? '<g transform="translate(0 ' . $scarfOffset . ')">' . self::artwork('props/' . $accessory) . '</g>'
+            : '';
 
         return <<<SVG
         <svg xmlns="http://www.w3.org/2000/svg" width="768" height="768" viewBox="0 0 768 768"
@@ -107,6 +137,7 @@ final class AvatarCatalog
         </g>
         <g stroke-linecap="round" stroke-linejoin="round"
            transform="translate($x $y) rotate($tilt) scale($flip 1) scale(1.38) translate(-260 -220)">$face</g>
+        $foreground
         </svg>
         SVG;
     }

@@ -6,20 +6,29 @@ Use the generator anonymously, sign in to edit your portrait or [publish a new s
 
 On the home page, **Image API** takes you to the avatar preview. Select the copy icon at the end of the **Image URL** field to copy the full link. **Download** saves the image shown in the preview. For a complete image tag, expand **Show HTML** under **How it works**. Without JavaScript, submit the form and copy the URL or HTML manually.
 
-Use `GET /{style}/avatar.{format}?seed={seed}&size={size}`. The built-in style is `comet`. The short form `/avatar.png` also uses Comet, as do `/avatar.svg` and `/avatar.jpg`.
+Choose **Automatic** to generate a link such as `/avatar.png?seed=nova%40example.org`. It works before the owner creates an account. The same link follows later changes to their portrait.
+
+| Request | Selection |
+| --- | --- |
+| `GET /avatar.{format}?seed={seed}&size={size}` | Use the owner's uploaded image first, then their saved style and features, then the [site default](#default-style-and-visibility). |
+| `GET /{style}/avatar.{format}?seed={seed}&size={size}` | Use the named generator. An uploaded image still takes priority. Saved features apply only when the selected style matches the URL. |
+
+Both routes accept `HEAD`. Try `/comet/avatar.png?seed=nova`, `/pilot/avatar.png?seed=nova`, `/sprout/avatar.png?seed=nova`, `/rover/avatar.png?seed=nova` and `/orbit/avatar.png?seed=nova` to compare the supplied styles.
 
 | Input | Meaning |
 | --- | --- |
-| `style` | Use `comet` or the name of a published style. The name is part of the URL. |
+| `style` | Optional path segment. Use the name of a published style to select its generator. |
 | `format` | `svg` returns `image/svg+xml`, `png` returns `image/png` and `jpg` returns `image/jpeg`. |
 | `seed` | A URL-encoded email address, public alias or other UTF-8 string up to 4096 bytes without ASCII control characters. An empty seed or a request without either identifier makes a fresh random draw each time. |
 | `email_hash` | An alternative to `seed` for email lookup. Use 32 lowercase hexadecimal digits for MD5 or 64 for SHA-256. Sending both identifiers returns `400`, even with `seed=`. |
 | `size` | Square side length from 1 to 1024 pixels. Use one to four decimal digits without a unit. Defaults to 512. |
 
+Every generator supports all three formats. [Orbit](Orbit.md) and its copies embed static PNG layers in the SVG. The file is self-contained, including when a profile switches to Orbit at an existing `/avatar.svg` URL. Increasing the SVG display size cannot add detail to the embedded PNGs. For a client that strips embedded images, choose `.png` or `.jpg`.
+
 For a 256-pixel profile picture on a high-density screen, use the default 512-pixel output and display it at half size. Replace `https://portraits.example.org` in the examples with the [public address](#public-address) of your installation.
 
 ~~~html
-<img src="https://portraits.example.org/comet/avatar.png?seed=nova%40example.org" width="256" height="256" alt="Profile avatar">
+<img src="https://portraits.example.org/avatar.png?seed=nova%40example.org" width="256" height="256" alt="Profile avatar">
 ~~~
 
 An external service can insert the email address into `seed` directly. URL-encode the value, including any `+` as `%2B`. For example, `nova+work@example.org` becomes `nova%2Bwork%40example.org`. Email addresses are trimmed and lowercased.
@@ -34,7 +43,7 @@ An address or alias resolves to its owner's uploaded picture or saved generator 
 
 - Images allow cross-origin embedding and anonymous CORS. `HEAD` returns headers without rasterization. A fixed request includes a weak `ETag`. Clients must revalidate before reuse. `If-None-Match` can return `304` while the underlying image is unchanged.
 - Random requests skip both the server cache and HTTP storage. For fixed inputs, the server caches each combination of source artwork, output format and size for 24 hours. Changing the artwork gives it a new cache key.
-- Invalid input returns `400`, an unknown style or extension returns `404` and a rasterizer failure returns `503` with `Retry-After: 30`. A mismatched personal image format is a successful blank image, as described below.
+- Invalid input returns `400`, an unknown or disabled style or an unknown extension returns `404` and a rasterizer failure returns `503` with `Retry-After: 30`. A mismatched personal image format is a successful blank image, as described below.
 
 ## Run locally
 
@@ -45,14 +54,15 @@ composer install
 symfony serve --no-tls --port=8000
 ~~~
 
-Open the address printed by Symfony CLI. Copied image links automatically use that address. Try an arbitrary seed, an email and a fresh random JPEG.
+Open the address printed by Symfony CLI. The project [php.ini](../php.ini) sets the upload limits for this local server. Copied image links automatically use that address. Try an arbitrary seed, an email and a fresh random JPEG.
 
 ~~~sh
 curl -fsSG --data-urlencode 'seed=Moon base / 42' --data 'size=128' \
   http://127.0.0.1:8000/comet/avatar.svg -o /tmp/avatar.svg
 curl -fsSG --data-urlencode 'seed=nova+test@example.org' \
-  http://127.0.0.1:8000/comet/avatar.png -o /tmp/avatar.png
-curl -fsS 'http://127.0.0.1:8000/comet/avatar.jpg?size=96' -o /tmp/avatar.jpg
+  http://127.0.0.1:8000/avatar.png -o /tmp/avatar.png
+curl -fsS 'http://127.0.0.1:8000/rover/avatar.jpg?size=96' -o /tmp/avatar.jpg
+curl -fsS 'http://127.0.0.1:8000/orbit/avatar.svg?seed=starlight-8' -o /tmp/orbit.svg
 ~~~
 
 ## First administrator
@@ -72,6 +82,8 @@ Set options in `/admin` or provide them through the environment or `.env.local`.
 | `APP_ENV`, `APP_DEBUG` | Ship as `dev` and `0`. Use `prod` and `0` in production. |
 | `APP_SECRET` | Automatically generated unless supplied. Keep the same value between releases. |
 | `ANALEMMA_PUBLIC_URL` | Empty. Detect the current address for image links. Set an explicit [public address](#public-address) for mail. |
+| `ANALEMMA_DEFAULT_STYLE` | `comet`. Name of a visible supplied or custom style for automatic links. |
+| `ANALEMMA_STYLE_VISIBILITY` | Empty. All styles are visible. See [default style and visibility](#default-style-and-visibility) for overrides. |
 | `ANALEMMA_REGISTRATION` | `1`. Set to `0` to disable local registration and pending signup confirmations. Existing local credentials, first setup and OIDC sign-in remain available. |
 | `MAILER_DSN`, `MAILER_FROM` | Empty by default. See [confirmation mail](#confirmation-mail). |
 | `OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `OIDC_REDIRECT_URI` | Supply all four to enable [SSO](#openid-connect). |
@@ -82,6 +94,25 @@ Set options in `/admin` or provide them through the environment or `.env.local`.
 | `ANALEMMA_DB_PATH` | `var/storage/analemma.sqlite`. Use a persistent absolute path outside `public/`. |
 
 Changing the database path in the admin form creates a snapshot in a new `.sqlite` file and leaves the original intact. Pause other writes during this change. A path supplied in the environment directly selects that database, so copy it first when moving an existing installation. Use the same settings for PHP-FPM and console jobs.
+
+### Default style and visibility
+
+Open **Administration → Avatar styles**. Choose a visible default, set each style's availability and save the changes together. Changes take effect on the next request, including requests with a previous `ETag`. An account with its own design keeps that design when the site default changes.
+
+| Setting | New selections | Named image URL | Profile using this style |
+| --- | --- | --- | --- |
+| Visible | Available | Works | Keeps its design |
+| Hidden | Omitted | Works for anyone who knows the URL | Keeps its design and can still edit it |
+| Disabled | Omitted | Returns `404` | Uses the default until reactivation or a new selection |
+
+Administrators can still preview all styles and [export the style packs](Styles.md#publish-a-copy). The same settings can be supplied in `.env.local`.
+
+~~~dotenv
+ANALEMMA_DEFAULT_STYLE=sprout
+ANALEMMA_STYLE_VISIBILITY=pilot:hidden,rover:disabled
+~~~
+
+Separate entries with commas. Omitted styles remain visible. If an environment override names an unavailable default, Analemma uses the first visible style, starting with Comet. The form requires a visible default. If an environment override hides or disables every style, Analemma restores Comet so automatic links keep working.
 
 ### Public address
 
@@ -98,9 +129,11 @@ Use HTTPS in production. For local mail tests on port 8000, use `http://127.0.0.
 ## Accounts and pictures
 
 - Use `/register` to select a language and local password. Passwords must contain at least 10 characters and at most 72 bytes. Use `/profile` to change a password, email address or language, or to follow the browser language. An SSO-linked address can only be changed at the provider. A signed-in SSO user can add a local password.
-- In `/account` type a custom seed, leave the input to preview it or roll the dice. An empty field restores the email-derived seed. The style selector changes the preview and share URL. Comet also supports individual feature choices. Save to publish the changes.
+- In `/account` type a custom seed and leave the input to preview it, or roll the dice. An empty field restores the email-derived seed. A custom seed applies across styles. Changes stay private until you save.
+- Choose a style and any individual details. Pilot, Sprout and Rover each offer a character, expression, prop, background, pose and two independent colors. [Orbit](Orbit.md) offers a crew member, suit, helmet, object, suit extra, scene, direction and two colors. The mirrored visors keep the face visible. The die beside a color changes only that color. [Custom sets](Styles.md#plan-the-editor-controls) expose the options their files support. Without JavaScript, use **Update preview and options** after changing styles.
+- A saved style or any explicit feature keeps that style when the default changes. Leave the style at **Use default** and all features on **Automatic** to follow the site default. **Reset to generated avatar** clears the custom seed, style and features while keeping the alias. The profile link below the preview always points to the saved portrait.
 - A public alias replaces the email in the share URL. The email continues to work. Aliases are unique, trimmed, lowercased, at most 128 UTF-8 bytes and exclude `@` and ASCII control characters. Clear the field and save to release the alias.
-- Upload an SVG, PNG or JPEG up to 1 MiB and 1024 × 1024 pixels. Rectangular uploads are center-cropped. Use the [static SVG subset](Styles.md#export-static-svg) with literal colors. An uploaded picture overrides generation across published styles. SVG uploads support all output formats. PNG uploads require `.png` and JPEG uploads require `.jpg`. Other extensions return a blank SVG, transparent PNG or white JPEG at the requested size. Delete the upload to restore the saved generator settings.
+- Upload an SVG, PNG or JPEG up to 1 MiB and 1024 × 1024 pixels. Rectangular uploads are center-cropped. Use the [static SVG subset](Styles.md#export-static-svg) with literal colors. You can upload exported Orbit SVGs within the same limits. An uploaded picture overrides generation across published styles. SVG uploads support all output formats. PNG uploads require `.png` and JPEG uploads require `.jpg`. Other extensions return a blank SVG, transparent PNG or white JPEG at the requested size. Delete the upload to restore the saved generator settings.
 - A change to credentials or a new identity link invalidates old sessions. Sessions expire after one hour. Signing out ends the local session.
 
 ## Confirmation mail
@@ -126,9 +159,9 @@ ANALEMMA_UPDATE_CHANNEL=dev
 ANALEMMA_UPDATE_URL=https://docs.aavion.dev/versions.json
 ~~~
 
-For example, version 0.2.0 on the dev channel appends `?check=Analemma__v0.2.0-dev` to the URL. The query contains only the project name, installed version and channel. The image endpoints and standalone generator work independently of the feed.
+For example, version 0.2.2 on the dev channel appends `?check=Analemma__v0.2.2-dev` to the URL. The query contains only the project name, installed version and channel. The image endpoints and standalone generator work independently of the feed.
 
-- Set `ANALEMMA_UPDATE_CHANNEL=stable` or leave the value empty to query the stable release (for example, `Analemma__v0.2.0`). The channel is independent of `APP_ENV`.
+- Set `ANALEMMA_UPDATE_CHANNEL=stable` or leave the value empty to query the stable release (for example, `Analemma__v0.2.2`). The channel is independent of `APP_ENV`.
 - Set `ANALEMMA_UPDATE_URL` to the new HTTPS endpoint without the `check` parameter when it is ready. An empty value disables checks. Use the same schema 1 format as Asterism. The feed must identify the project as `Analemma`.
 - Automatic checks share a result for eight hours. Manual checks share a result for 30 seconds. On failure, the site keeps the last known release and retries automatically on the next visit after five minutes. An unknown project is a failed check.
 
@@ -174,10 +207,10 @@ An authenticated SSO user can set a password directly in the profile. A signed-o
 
 ### Authentik avatar URL
 
-Copy a style's URL from **Administration → Avatar URLs for Authentik** to [Authentik's Avatars setting](https://docs.goauthentik.io/sys-mgmt/settings/#avatars). This works independently of OIDC. For Comet, use the following template.
+Copy the first URL from **Administration → Avatar URLs for Authentik** to [Authentik's Avatars setting](https://docs.goauthentik.io/sys-mgmt/settings/#avatars). It follows the user's profile and works independently of OIDC. To request a particular generator, choose its named URL instead.
 
 ~~~text
-https://portraits.example.org/comet/avatar.png?email_hash=%(mail_hash)s
+https://portraits.example.org/avatar.png?email_hash=%(mail_hash)s
 ~~~
 
 Authentik's [custom URL formatter](https://github.com/goauthentik/authentik/blob/main/authentik/lib/avatars.py) inserts the MD5 digest of the lowercase email address. Analemma uses it for public image lookup only. Authentication and account linking require separate credentials. Use the same extension as a personal bitmap upload, or an SVG upload for all formats. Authentik probes the URL with `HEAD`, so make sure the service is reachable from its server.
@@ -194,12 +227,12 @@ For an existing account, the guide also describes adding a mandatory **Account C
 
 ## Deploy Analemma
 
-If you ran the Avatars preview, replace the `AVATAR_` prefix with `ANALEMMA_` in your environment and deployment configuration. Review the [defaults](#configuration), especially automatic URL detection and the new database path. The earlier `avatar-preferences.sqlite` file can be kept as a backup. Its anonymous selections are not imported into user accounts.
+Analemma loads the read-only styles `comet`, `pilot`, `sprout`, `rover` and `orbit` directly from `assets/`. SQLite stores custom styles and personal uploads.
 
 1. Install the [runtime requirements](#run-locally) and allow PHP to launch resvg through `proc_open`. Set `APP_ENV=prod` and `APP_DEBUG=0`. Keep `composer.json`, `config/`, `assets/`, `templates/` and `translations/` in the deployment.
-2. Serve static files from `public/` only. Route other requests, including image URLs, to `public/index.php`. Preserve query parameters and cache headers. Configure HTTPS and allow multipart uploads up to the 4 MiB style limit. For example, use `upload_max_filesize=4M` and `post_max_size=6M` with a corresponding web server limit.
+2. Serve static files from `public/` only. Route other requests, including image URLs, to `public/index.php`. Preserve query parameters and cache headers. Configure HTTPS and allow multipart uploads up to the 10 MiB style limit. Set `upload_max_filesize=10M` and `post_max_size=12M` in the serving PHP configuration and allow at least 12 MiB per request in the web server and reverse proxy. The administration page warns about lower PHP file limits.
 3. Give the application owner write access to `var/` and the SQLite directory. Persist `var/storage/`, any custom database path and active mail templates across deployments. Back up these files together. Settings can contain SMTP and provider credentials. SQLite stores accounts, addresses, password hashes, selected options, uploaded pictures and styles.
-4. Install locked dependencies and rebuild the container under the deployment identity.
+4. Install locked dependencies and clear the Symfony cache under the deployment identity. This also refreshes the validated style packs after an update.
 
    ~~~sh
    composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
@@ -211,7 +244,7 @@ If you ran the Avatars preview, replace the `AVATAR_` prefix with `ANALEMMA_` in
 
    ~~~sh
    curl -fsSG --data-urlencode "seed=deployment-check-$(date +%s)" \
-     --data 'size=145' "${ANALEMMA_PUBLIC_URL%/}/comet/avatar.png" | file -
+     --data 'size=145' "${ANALEMMA_PUBLIC_URL%/}/avatar.png" | file -
    ~~~
 
 The `analemma.image_cache` pool stores all three formats for 24 hours. Schedule `php bin/console cache:pool:prune` to remove expired entries. Clear the pool after a rasterizer change. Set a filesystem budget and limit requests to the image routes at the web server if needed. No generated avatar files need to be backed up.
@@ -221,6 +254,7 @@ The `analemma.image_cache` pool stores all three formats for 24 hours. Schedule 
 ~~~sh
 composer validate --strict --no-check-version
 composer audit --locked
+APP_ENV=test php bin/console cache:clear
 composer check
 php bin/console lint:container --resolve-env-vars
 php bin/console lint:twig templates

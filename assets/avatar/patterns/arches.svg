@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768">
+  <g fill="none" stroke="currentColor" stroke-width="32">
+    <path d="M21 768V394a363 363 0 0 1 726 0V768"/>
+    <path d="M97 768V394a287 287 0 0 1 574 0V768"/>
+    <path d="M173 768V394a211 211 0 0 1 422 0V768"/>
+    <path d="M249 768V394a135 135 0 0 1 270 0V768"/>
+    <path d="M325 768V394a59 59 0 0 1 118 0V768"/>
+  </g>
+</svg>

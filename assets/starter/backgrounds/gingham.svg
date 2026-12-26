@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#FFF1EA"/>
+  <g transform="rotate(21 256 256)">
+    <g opacity="0.21">
+      <path fill="var(--color-1)" d="M-117-120v760h42v-760ZM-30-120v760h42v-760ZM57-120v760h42v-760ZM144-120v760h42v-760ZM231-120v760h42v-760ZM318-120v760h42v-760ZM405-120v760h42v-760ZM492-120v760h42v-760ZM579-120v760h42v-760Z"/>
+    </g>
+    <g opacity="0.26">
+      <path fill="var(--color-2)" d="M-120 -117h760v42h-760ZM-120 -30h760v42h-760ZM-120 57h760v42h-760ZM-120 144h760v42h-760ZM-120 231h760v42h-760ZM-120 318h760v42h-760ZM-120 405h760v42h-760ZM-120 492h760v42h-760ZM-120 579h760v42h-760Z"/>
+    </g>
+  </g>
+  <g transform="translate(431 183) scale(1)">
+    <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+  <g transform="translate(471 304) scale(0.78)">
+    <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+  <g transform="translate(149 64) scale(0.78)">
+    <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+  <g transform="translate(55 271) scale(1.3)">
+    <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+</svg>

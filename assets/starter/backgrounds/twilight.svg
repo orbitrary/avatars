@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#F8B5AA"/>
+  <circle cx="386" cy="130" r="86" fill="#FFE298"/>
+  <path fill="#CA8392" d="M0 231L77 151L166 219L253 168L365 252L459 166L512 199V512H0Z"/>
+  <path fill="#865787" d="M0 318L122 221L218 271L344 252L420 300L512 214V512H0Z"/>
+  <g opacity="0.39">
+    <path fill="var(--color-2)" d="M0 323H512V512H0Z"/>
+  </g>
+  <path fill="#534E80" d="M0 391L144 302L338 374L471 316L512 350V512H0Z"/>
+  <g transform="translate(142 71) scale(0.52)">
+    <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+  <g transform="translate(79 119) scale(0.84)">
+    <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+  <g transform="translate(278 25) scale(0.4)">
+    <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+  <g transform="translate(474 99) scale(0.9)">
+    <path fill="#FFFEFA" d="M0-22Q3-3 21 0Q3 3 0 22Q-3 3-21 0Q-3-3 0-22Z"/>
+  </g>
+</svg>

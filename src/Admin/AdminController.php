@@ -51,7 +51,9 @@ final class AdminController extends AbstractController
 
         $this->addFlash('success', 'admin.saved');
 
-        return $this->redirectToRoute('admin', ['_fragment' => 'settings'], 303);
+        $section = $request->request->has('display') ? 'styles' : 'settings';
+
+        return $this->redirectToRoute('admin', ['_fragment' => $section], 303);
     }
 
     #[Route('/styles', name: 'admin_styles', methods: ['POST'])]
@@ -98,10 +100,14 @@ final class AdminController extends AbstractController
                 $source = null;
                 if ($request->request->getString('action') !== 'remove') {
                     $file = $request->files->get('asset');
-                    if (!$file instanceof UploadedFile || !$file->isValid() || $file->getSize() > StylePack::MAX_FILE) {
-                        throw new InvalidArgumentException('error.svg');
+                    if (!$file instanceof UploadedFile || !$file->isValid()) {
+                        throw new InvalidArgumentException('error.asset');
                     }
                     $path = $request->request->getString('group') . '/' . $file->getClientOriginalName();
+                    StylePack::validatePath($path);
+                    if ($file->getSize() > StylePack::maxFile($path)) {
+                        throw new InvalidArgumentException('error.zip_size');
+                    }
                     $source = $file->getContent();
                 }
                 $this->styles->save($style, $pack->update($path, $source), $style);
@@ -116,26 +122,47 @@ final class AdminController extends AbstractController
         return $this->render('admin_assets.html.twig', [
             'style' => $style,
             'pack' => $pack,
-            'minimum' => StylePack::MINIMUM,
+            'minimum' => $pack->minimum(),
             'error' => $error,
         ], new Response(status: $error ? 422 : 200));
     }
 
-    #[Route('/example.zip', name: 'admin_sample', methods: ['GET'])]
+    #[Route(
+        '/styles/{style}/preview',
+        name: 'admin_style_preview',
+        requirements: ['style' => Styles::NAME],
+        methods: ['GET'],
+    )]
+    public function preview(string $style): Response
+    {
+        $this->session->requireUser(true);
+        try {
+            $svg = $this->styles->draw($style, 'style-preview');
+        } catch (InvalidArgumentException) {
+            throw $this->createNotFoundException();
+        }
+
+        return new Response($svg, headers: ['Content-Type' => 'image/svg+xml']);
+    }
+
     #[Route(
         '/styles/{style}/download',
         name: 'admin_download',
         requirements: ['style' => Styles::NAME],
         methods: ['GET'],
     )]
-    public function download(?string $style = null): Response
+    public function download(string $style): Response
     {
         $this->session->requireUser(true);
-        $pack = $style === null ? StyleArchive::sample() : $this->editablePack($style);
+        try {
+            $pack = $this->styles->load($style);
+        } catch (InvalidArgumentException) {
+            throw $this->createNotFoundException();
+        }
 
         return new Response(StyleArchive::download($pack), headers: [
             'Content-Type' => 'application/zip',
-            'Content-Disposition' => 'attachment; filename="' . ($style ?? 'starter') . '.zip"',
+            'Content-Disposition' => 'attachment; filename="' . $style . '.zip"',
         ]);
     }
 
@@ -153,6 +180,9 @@ final class AdminController extends AbstractController
     private function pack(Request $request, string $previous): StylePack
     {
         $file = $request->files->get('archive');
+        if ($file instanceof UploadedFile && $file->getError() === UPLOAD_ERR_INI_SIZE) {
+            throw new InvalidArgumentException('error.upload_limit');
+        }
         if ($previous !== '') {
             Styles::editable($previous);
             if ($file === null) {
@@ -183,7 +213,9 @@ final class AdminController extends AbstractController
             'fields' => $this->settings->fields(),
             'missing_mail_url' => $this->settings->missingMailUrl(),
             'urls' => $this->urls,
-            'styles' => $this->styles->names(),
+            'policy' => $this->styles->visibility(),
+            'upload_limit' => UploadedFile::getMaxFilesize() < StyleArchive::MAX_UPLOAD
+                ? UploadedFile::getMaxFilesize() / 1_048_576 : null,
             'error' => $error?->getMessage(),
             'invalid_layer' => $error instanceof InvalidLayer ? $error->path : null,
         ], new Response(status: $error ? 422 : 200));

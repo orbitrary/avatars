@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768">
+  <g opacity="0.6">
+    <path d="M0 216Q48 158 96 216T192 216T288 216T384 216T480 216T576 216T672 216T768 216V768H0Z"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="31">
+    <path d="M-36 304q50-60 100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0"/>
+    <path d="M-36 424q50-60 100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0"/>
+    <path d="M-36 544q50-60 100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0"/>
+    <path d="M-36 664q50-60 100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0"/>
+  </g>
+</svg>
