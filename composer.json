@@ -1,18 +1,23 @@
 {
-    "name": "orbitrary/avatars",
-    "version": "0.1.1",
-    "description": "Deterministic Comet portraits and a deployable avatar service.",
+    "name": "orbitrary/analemma",
+    "version": "0.2.0",
+    "description": "Analemma generates avatars from text, email addresses and custom SVG styles.",
     "license": "MIT",
     "require": {
         "php": ">=8.2",
+        "ext-dom": "*",
+        "ext-gd": "*",
+        "ext-mbstring": "*",
         "ext-openssl": "*",
         "ext-pdo": "*",
         "ext-pdo_sqlite": "*",
+        "ext-zip": "*",
         "firebase/php-jwt": "^7.3",
         "symfony/console": "7.4.*",
         "symfony/dotenv": "7.4.*",
         "symfony/framework-bundle": "7.4.*",
         "symfony/http-client": "7.4.*",
+        "symfony/mailer": "7.4.*",
         "symfony/process": "7.4.*",
         "symfony/runtime": "7.4.*",
         "symfony/security-csrf": "7.4.*",
@@ -28,13 +33,14 @@
         "symfony/css-selector": "7.4.*"
     },
     "autoload": {
+        "classmap": ["src/Avatar.php", "src/AvatarCatalog.php"],
         "psr-4": {
-            "Orbitrary\\Comet\\": "src/"
+            "Orbitrary\\Analemma\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Orbitrary\\Comet\\Tests\\": "tests/"
+            "Orbitrary\\Analemma\\Tests\\": "tests/"
         }
     },
     "config": {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Orbitrary\Comet\Tests\Web;
+namespace Orbitrary\Analemma\Tests\Web;
 
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Translation\Loader\YamlFileLoader;
@@ -45,20 +45,20 @@ final class LocalizationTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('html[lang="de"]');
-        self::assertBrowserCookieValueSame('AVATAR_LANG', 'de');
+        self::assertBrowserCookieValueSame('ANALEMMA_LANG', 'de');
         self::assertBrowserNotHasCookie('MOCKSESSID');
         self::assertInputValueSame('seed', 'orbít &+');
         self::assertInputValueSame('size', '147');
         self::assertSame($image, $german->filter('[data-generated-image]')->attr('src'));
 
-        $client->request('GET', '/?size=769', server: ['HTTP_ACCEPT_LANGUAGE' => 'en']);
+        $client->request('GET', '/?size=1025', server: ['HTTP_ACCEPT_LANGUAGE' => 'en']);
         self::assertResponseStatusCodeSame(400);
         self::assertSelectorExists('html[lang="de"]');
-        self::assertSelectorTextContains('[data-server-errors]', '32 und 768 Pixel');
+        self::assertSelectorTextContains('[data-server-errors]', '1 und 1024 Pixel');
 
         $client->request('GET', '/?lang=en', server: ['HTTP_ACCEPT_LANGUAGE' => 'de']);
         self::assertSelectorExists('html[lang="en"]');
-        self::assertBrowserCookieValueSame('AVATAR_LANG', 'en');
+        self::assertBrowserCookieValueSame('ANALEMMA_LANG', 'en');
     }
 
     public function testInvalidLocaleIsIgnored(): void
@@ -87,10 +87,10 @@ final class LocalizationTest extends WebTestCase
         self::assertResponseStatusCodeSame(304);
         self::assertResponseNotHasHeader('Set-Cookie');
 
-        $client->request('GET', '/avatar.png?seed=orbit&size=769');
+        $client->request('GET', '/avatar.png?seed=orbit&size=1025');
         self::assertResponseStatusCodeSame(400);
         self::assertResponseHeaderSame('Content-Language', 'de');
-        self::assertStringContainsString('32 und 768 Pixel', (string) $client->getResponse()->getContent());
+        self::assertStringContainsString('1 und 1024 Pixel', (string) $client->getResponse()->getContent());
         self::assertResponseNotHasHeader('Set-Cookie');
     }
 }

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Orbitrary\Comet\Web;
+namespace Orbitrary\Analemma\Web;
 
 use InvalidArgumentException;
 use Symfony\Component\HttpKernel\Exception\ServiceUnavailableHttpException;

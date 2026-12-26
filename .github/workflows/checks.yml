@@ -19,7 +19,7 @@ jobs:
             - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
               with:
                   php-version: ${{ matrix.php }}
-                  extensions: pdo_sqlite
+                  extensions: dom, gd, mbstring, pdo_sqlite, zip
                   coverage: none
                   tools: composer:v2
             - name: Install resvg
@@ -28,7 +28,7 @@ jobs:
                   curl -fsSLo resvg.tar.gz https://github.com/linebender/resvg/releases/download/v0.51.0/resvg-linux-x86_64.tar.gz
                   printf '%s  %s\n' e2a3e1fd663fe4d1bb9569b8080dd86115194a47cdf3462c98bdcb2f1c453bb8 resvg.tar.gz | sha256sum --check
                   tar -xzf resvg.tar.gz resvg
-                  echo "AVATAR_RESVG_BINARY=$RUNNER_TEMP/resvg" >> "$GITHUB_ENV"
+                  echo "ANALEMMA_RESVG_BINARY=$RUNNER_TEMP/resvg" >> "$GITHUB_ENV"
             - run: composer validate --strict --no-check-version
             - run: composer install --no-interaction --prefer-dist
             - run: composer audit --locked
@@ -37,5 +37,5 @@ jobs:
                   php bin/console lint:container --resolve-env-vars
                   php bin/console lint:twig templates
                   php bin/console lint:yaml config translations .github/workflows
-                  node --check public/assets/avatars.js
+                  node --check public/assets/analemma.js
             - run: composer check

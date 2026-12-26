@@ -2,30 +2,23 @@
 
 declare(strict_types=1);
 
-namespace Orbitrary\Comet\Web;
+namespace Orbitrary\Analemma\Web;
 
-use Orbitrary\Comet\Account\AccountSession;
-use Orbitrary\Comet\Account\OidcProvider;
-use Orbitrary\Comet\Update\UpdateFeed;
-use Symfony\Component\HttpFoundation\RedirectResponse;
+use Orbitrary\Analemma\Account\AccountSession;
+use Orbitrary\Analemma\Style\Styles;
+use Orbitrary\Analemma\Update\UpdateFeed;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpFoundation\Session\FlashBagAwareSessionInterface;
-use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
-use Twig\Environment;
 
-#[AsController]
-final readonly class HomeController
+final class HomeController extends AbstractController
 {
     public function __construct(
-        private Environment $twig,
-        private UrlGeneratorInterface $urls,
-        private OidcProvider $oidc,
-        private AccountSession $account,
-        private string $publicUrl,
-        private UpdateFeed $updates,
+        private readonly PublicUrls $urls,
+        private readonly AccountSession $account,
+        private readonly Styles $styles,
+        private readonly UpdateFeed $updates,
     ) {
     }
 
@@ -34,38 +27,36 @@ final readonly class HomeController
     {
         $manual = $request->isMethod('POST') && ($request->request->all()['check'] ?? null) === 'updates';
         $query = $request->query->all();
-        if (($query['surprise'] ?? null) === '1') {
-            return $this->randomAvatar($query['size'] ?? null);
+        $user = $this->account->current();
+        $query['seed'] ??= $user->alias ?? $user->email ?? 'nova@example.org';
+        [$avatar, $errors] = AvatarQuery::forPlayground($query);
+        $styles = $this->styles->names();
+        $style = $query['style'] ?? 'comet';
+        $format = $query['format'] ?? $user->pictureFormat ?? 'png';
+        if (!in_array($style, $styles, true) || !is_string($format) || !isset(ImageSource::TYPES[$format])) {
+            $errors[] = 'error.choice';
+            $style = 'comet';
+            $format = 'png';
+        }
+        $params = ['style' => $style, 'format' => $format, 'seed' => $avatar->seed, 'size' => $avatar->size];
+        $preview = $params;
+        $roll = ($query['surprise'] ?? null) === '1';
+        if ($roll || $avatar->seed === '') {
+            // A download must reproduce the preview even when the embed deliberately stays random.
+            $preview['seed'] = $style . '-' . bin2hex(random_bytes(8));
+            if ($roll) {
+                return $this->redirectToRoute('home', $preview);
+            }
         }
 
-        [$avatar, $errors] = AvatarQuery::forPlayground($query);
-        $imagePath = $this->urls->generate('avatar_png', ['seed' => $avatar->seed, 'size' => $avatar->size]);
-        $session = $request->hasPreviousSession() ? $request->getSession() : null;
-        $html = $this->twig->render('home.html.twig', [
+        return $this->render('home.html.twig', $params + [
             'updates' => $this->updates->enabled() ? $this->updates->check($manual) : null,
             'manual_check' => $manual,
-            'seed' => $avatar->seed,
-            'size' => $avatar->size,
-            'image_url' => $imagePath,
-            'embed_url' => rtrim($this->publicUrl, '/') . $imagePath,
+            'styles' => $styles,
+            'formats' => array_keys(ImageSource::TYPES),
+            'image_url' => $this->generateUrl('analemma_image', $preview),
+            'embed_url' => $this->urls->image($params),
             'errors' => $errors,
-            'sso_enabled' => $this->oidc->enabled(),
-            'signed_in' => $this->account->emailHash($request) !== null,
-            'flashes' => $session instanceof FlashBagAwareSessionInterface ? $session->getFlashBag()->all() : [],
-        ]);
-
-        return new Response($html, $errors ? Response::HTTP_BAD_REQUEST : Response::HTTP_OK, [
-            'Cache-Control' => 'private, no-store',
-        ]);
-    }
-
-    private function randomAvatar(mixed $size): RedirectResponse
-    {
-        [$avatar] = AvatarQuery::forPlayground(['size' => $size]);
-
-        return new RedirectResponse($this->urls->generate('home', [
-            'seed' => 'comet-' . bin2hex(random_bytes(8)),
-            'size' => $avatar->size,
-        ]), headers: ['Cache-Control' => 'private, no-store']);
+        ], new Response(status: $errors ? 400 : 200));
     }
 }

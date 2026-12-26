@@ -2,35 +2,67 @@
 
 declare(strict_types=1);
 
-namespace Orbitrary\Comet\Account;
+namespace Orbitrary\Analemma\Account;
 
 use RuntimeException;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\RequestStack;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
+use Symfony\Component\Security\Csrf\CsrfToken;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
-final class AccountSession
+final readonly class AccountSession
 {
-    private const AUTHORIZED = 'avatar.account';
-    private const ATTEMPT = 'avatar.login';
-    private const LIFETIME = 3600;
+    private const AUTHORIZED = 'analemma.account';
+    private const ATTEMPT = 'analemma.login';
+    private const SETUP = 'analemma.setup';
 
-    public function emailHash(Request $request): ?string
+    public function __construct(
+        private Accounts $accounts,
+        private CsrfTokenManagerInterface $tokens,
+        private RequestStack $requests,
+    ) {
+    }
+
+    /** The account revision invalidates other sessions after credential changes. */
+    public function current(): ?User
     {
-        if (!$request->hasPreviousSession()) {
+        $request = $this->requests->getCurrentRequest();
+        if (!$request || !$request->hasPreviousSession()) {
+            return null;
+        }
+        $session = $request->getSession();
+        $record = $session->get(self::AUTHORIZED);
+        if (!is_array($record) || !is_int($record['id'] ?? null)) {
             return null;
         }
 
-        $account = $request->getSession()->get(self::AUTHORIZED);
-        if (!is_array($account) || !is_string($account['hash'] ?? null) || !is_int($account['expires'] ?? null)) {
-            return null;
-        }
-
-        if ($account['expires'] <= time()) {
-            $request->getSession()->remove(self::AUTHORIZED);
+        $user = $this->accounts->find($record['id']);
+        if (!$user || ($record['expires'] ?? 0) <= time() || $user->revision !== ($record['revision'] ?? null)) {
+            $session->remove(self::AUTHORIZED);
 
             return null;
         }
 
-        return $account['hash'];
+        return $user;
+    }
+
+    public function requireUser(bool $admin = false): User
+    {
+        $user = $this->current();
+        if (!$user || ($admin && !$user->admin)) {
+            throw new AccessDeniedHttpException();
+        }
+
+        return $user;
+    }
+
+    public function check(Request $request, string $action): void
+    {
+        $token = $request->request->all()['_token'] ?? null;
+        if (!is_string($token) || !$this->tokens->isTokenValid(new CsrfToken($action, $token))) {
+            throw new AccessDeniedHttpException();
+        }
     }
 
     public function startAttempt(Request $request, LoginAttempt $attempt): void
@@ -43,19 +75,41 @@ final class AccountSession
         if (!$request->hasPreviousSession()) {
             return null;
         }
-
         $attempt = $request->getSession()->remove(self::ATTEMPT);
 
         return $attempt instanceof LoginAttempt ? $attempt : null;
     }
 
-    public function signIn(Request $request, string $emailHash): void
+    public function startSetup(Request $request, string $email): void
     {
-        $session = $request->getSession();
-        if (!$session->invalidate()) {
-            throw new RuntimeException('Cannot regenerate the avatar account session.');
+        $this->renew($request);
+        $request->getSession()->set(self::SETUP, ['email' => $email, 'expires' => time() + 600]);
+    }
+
+    public function setupEmail(Request $request): string
+    {
+        $record = $request->getSession()->get(self::SETUP);
+        if (!is_array($record) || $record['expires'] <= time() || $this->accounts->hasAdmin()) {
+            throw new AccessDeniedHttpException();
         }
 
-        $session->set(self::AUTHORIZED, ['hash' => $emailHash, 'expires' => time() + self::LIFETIME]);
+        return $record['email'];
+    }
+
+    public function signIn(Request $request, User $user): void
+    {
+        $this->renew($request);
+        $request->getSession()->set(self::AUTHORIZED, [
+            'id' => $user->id,
+            'revision' => $user->revision,
+            'expires' => time() + 3600,
+        ]);
+    }
+
+    private function renew(Request $request): void
+    {
+        if (!$request->getSession()->invalidate()) {
+            throw new RuntimeException('Cannot regenerate the Analemma account session.');
+        }
     }
 }

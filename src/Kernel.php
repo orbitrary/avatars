@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Orbitrary\Comet;
+namespace Orbitrary\Analemma;
 
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
 use Symfony\Component\HttpKernel\Kernel as BaseKernel;

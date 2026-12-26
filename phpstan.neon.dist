@@ -6,4 +6,5 @@ parameters:
         - config
         - public/index.php
         - bin/console
+        - bin/analemma
     tmpDir: var/cache/phpstan

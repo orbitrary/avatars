@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Orbitrary\Comet\Tests\Account;
+namespace Orbitrary\Analemma\Tests\Account;
 
-use Orbitrary\Comet\Account\EmailAvatar;
-use Orbitrary\Comet\Account\LoginAttempt;
-use Orbitrary\Comet\Account\OidcException;
+use Orbitrary\Analemma\Account\EmailAvatar;
+use Orbitrary\Analemma\Account\LoginAttempt;
+use Orbitrary\Analemma\Account\OidcException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -123,6 +123,22 @@ final class OidcProviderTest extends TestCase
         $headers = $fixture->userInfoResponse?->getRequestOptions()['headers'] ?? null;
         self::assertIsArray($headers);
         self::assertContains('Authorization: Bearer synthetic-access-token', $headers);
+    }
+
+    public function testUserInfoCanProveOwnershipEvenWhenVerificationIsOptional(): void
+    {
+        $fixture = new OidcFixture();
+        $attempt = LoginAttempt::start();
+        $fixture->nonce = $attempt->nonce;
+        $fixture->claims = ['email_verified' => null];
+        $fixture->userInfo = [
+            'sub' => 'synthetic-user',
+            'email' => OidcFixture::EMAIL,
+            'email_verified' => true,
+        ];
+        $login = $fixture->provider(requireVerifiedEmail: '0')->authenticate('code', $attempt, null);
+        self::assertTrue($login->verified);
+        self::assertSame(OidcFixture::EMAIL, $login->email);
     }
 
     public function testAcceptsEmailInIdTokenWhenVerificationIsDisabled(): void

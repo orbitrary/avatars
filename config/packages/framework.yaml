@@ -1,15 +1,20 @@
+parameters:
+    analemma.mail_disabled: 'null://null'
+
 framework:
     secret: '%env(APP_SECRET)%'
     csrf_protection: true
+    mailer:
+        dsn: '%env(default:analemma.mail_disabled:MAILER_DSN)%'
     session:
-        name: ORBIT_AVATARS
+        name: ORBIT_ANALEMMA
         cookie_secure: auto
         cookie_httponly: true
         cookie_samesite: lax
     cache:
-        directory: '%env(resolve:AVATAR_CACHE_DIR)%'
+        directory: '%env(resolve:ANALEMMA_CACHE_DIR)%'
         pools:
-            avatar.png_cache:
+            analemma.image_cache:
                 adapter: cache.adapter.filesystem
                 default_lifetime: 86400
 
@@ -17,7 +22,8 @@ twig:
     file_name_pattern: '*.twig'
     strict_variables: true
     globals:
-        avatar_build: '@Orbitrary\Comet\Version'
+        analemma_session: '@Orbitrary\Analemma\Account\AccountSession'
+        analemma_build: '@Orbitrary\Analemma\Version'
 
 when@dev:
     twig:
@@ -33,5 +39,7 @@ when@test:
         auto_reload: true
     framework:
         test: true
+        mailer:
+            dsn: 'null://null'
         session:
             storage_factory_id: session.storage.factory.mock_file

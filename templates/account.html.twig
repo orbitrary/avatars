@@ -1,26 +1,21 @@
 {% extends 'base.html.twig' %}
-{% set signed_in = true %}
-
 {% block title %}{{ 'account.title'|trans }}{% endblock %}
-
 {% block content %}
-    <section class="shell account" aria-labelledby="account-title">
+    {% set rejected = error and app.request.attributes.get('_route') == 'account_save' %}
+    {% set seed = rejected ? app.request.request.getString('seed') : user.seed %}
+    {% set alias = rejected ? app.request.request.getString('alias') : user.alias %}
+    <section class="shell workspace" aria-labelledby="account-title">
         <div class="account-intro">
             <div>
                 <h1 id="account-title">{{ 'account.avatar'|trans }}</h1>
                 <p class="lead">{{ 'account.introduction'|trans }}</p>
             </div>
-            <form action="{{ path('account_logout') }}" method="post">
-                <input type="hidden" name="_token" value="{{ csrfLogout }}">
-                <button class="button button--outline" type="submit">{{ 'account.sign_out'|trans }}</button>
-            </form>
+            {% include '_logout.html.twig' %}
         </div>
         {% if error %}
             <p class="notice notice--error" role="alert">{{ error|trans }}</p>
-        {% elseif status == 'saved' %}
-            <p class="notice notice--success" role="status">{{ 'account.saved'|trans }}</p>
-        {% elseif status == 'reset' %}
-            <p class="notice notice--success" role="status">{{ 'account.reset_done'|trans }}</p>
+        {% elseif status in ['saved', 'reset'] %}
+            <p class="notice notice--success" role="status">{{ (status == 'reset' ? 'account.reset_done' : 'account.saved')|trans }}</p>
         {% endif %}
         <div class="account-layout">
             <figure class="portrait" data-account-result
@@ -31,21 +26,44 @@
                     <span class="spark spark--red" aria-hidden="true"></span>
                     <span class="spark spark--blue" aria-hidden="true"></span>
                     <span class="satellite" aria-hidden="true"></span>
-                    <img class="portrait-image portrait-image--main" src="{{ path('account_preview', choices) }}"
-                        data-account-image alt="{{ 'preview.account_alt'|trans }}" width="256" height="256">
+                    <img class="portrait-image portrait-image--main" src="{{ path('account_preview', choices|merge({style: style, seed: seed})) }}"
+                        data-account-image alt="{{ 'preview.account_alt'|trans }}" width="512" height="512">
                 </div>
                 <figcaption class="portrait-caption">
                     <strong>{{ 'preview.title'|trans }}</strong>
-                    <span class="image-meta">{{ 'preview.dimensions'|trans({'%size%': 256}) }}</span>
+                    <div class="style-select">
+                        <label for="style">{{ 'generator.style'|trans }}</label>
+                        <select name="style" id="style" form="avatar-form">
+                            {% for name in styles %}
+                                <option value="{{ name }}"{% if name == style %} selected{% endif %}>{{ name == 'comet' ? 'Comet' : name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
                 </figcaption>
             </figure>
-
-            <div class="editor">
-                <form action="{{ path('account_save') }}" method="post" data-account-editor
-                    data-preview-endpoint="{{ path('account_preview') }}">
-                    <input type="hidden" name="_token" value="{{ csrfSave }}">
-                    <fieldset>
-                        <legend>{{ 'account.appearance'|trans }}</legend>
+            <div class="editor stack">
+                <form id="avatar-form" class="stack" action="{{ path('account_save') }}" method="post" data-account-editor
+                      data-preview-endpoint="{{ path('account_preview') }}" data-picture="{{ user.pictureFormat }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('account_save') }}">
+                    {% if user.pictureFormat %}
+                        <p class="notice notice--success">{{ 'picture.active'|trans({'%format%': user.pictureFormat|upper}) }}</p>
+                    {% endif %}
+                    <div class="field">
+                        <label for="seed">{{ 'account.seed'|trans }}</label>
+                        <div class="inline-field">
+                            <input id="seed" name="seed" value="{{ seed }}" placeholder="{{ user.email }}" maxlength="4096"
+                                spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="seed-hint">
+                            <button type="button" class="button button--outline" data-roll hidden>{{ 'account.roll'|trans }}</button>
+                        </div>
+                        <span class="field-hint" id="seed-hint">{{ 'account.seed_hint'|trans }}</span>
+                    </div>
+                    <div class="field">
+                        <label for="alias">{{ 'account.alias'|trans }}</label>
+                        <input id="alias" name="alias" value="{{ alias }}" maxlength="128" spellcheck="false" autocomplete="off" aria-describedby="alias-hint">
+                        <span class="field-hint" id="alias-hint">{{ 'account.alias_hint'|trans }}</span>
+                    </div>
+                    <details class="fold" data-comet{% if choices %} open{% endif %}>
+                        <summary>{{ 'account.appearance'|trans }}</summary>
                         <div class="editor-fields">
                             {% for name, entries in options %}
                                 <div class="field">
@@ -59,33 +77,43 @@
                                 </div>
                             {% endfor %}
                         </div>
-                    </fieldset>
-                    <p class="field-hint">{{ 'account.hint'|trans }}</p>
+                    </details>
                     <p class="notice notice--error" data-account-error role="alert" hidden></p>
-                    <p class="sr-only" data-account-status role="status"></p>
+                    <span class="sr-only" data-account-status role="status"></span>
                     <button class="button button--primary" type="submit">{{ 'account.save'|trans }}</button>
                 </form>
-                {% if choices is not empty %}
-                    <form class="reset" action="{{ path('account_reset') }}" method="post">
-                        <input type="hidden" name="_token" value="{{ csrfReset }}">
+                {% if choices or user.seed is not same as('') %}
+                    <form class="stack" action="{{ path('account_reset') }}" method="post">
+                        <input type="hidden" name="_token" value="{{ csrf_token('account_reset') }}">
+                        <input type="hidden" name="style" value="{{ style }}" data-shared-style>
                         <button class="button button--outline" type="submit">{{ 'account.reset'|trans }}</button>
                     </form>
                 {% endif %}
             </div>
         </div>
-    </section>
-
-    <section class="shell integration" aria-labelledby="profile-link-title">
-        <div class="integration-copy">
-            <h2 id="profile-link-title">{{ 'account.url'|trans }}</h2>
+        <section class="workspace-section stack">
+            <h2>{{ 'picture.title'|trans }}</h2>
+            <p>{{ 'picture.hint'|trans }}</p>
+            <form method="post" action="{{ path('account_picture') }}" class="inline-field" enctype="multipart/form-data">
+                <input type="hidden" name="_token" value="{{ csrf_token('account_picture') }}">
+                <input type="hidden" name="style" value="{{ style }}" data-shared-style>
+                <div class="field">
+                    <label class="sr-only" for="picture">{{ 'picture.title'|trans }}</label>
+                    <input type="file" id="picture" name="picture" accept=".png,.jpg,.jpeg,.svg" required>
+                </div>
+                <button class="button button--primary">{{ 'picture.upload'|trans }}</button>
+                {% if user.pictureFormat %}
+                    <button class="button button--outline" type="submit" formnovalidate name="action" value="remove">{{ 'picture.remove'|trans }}</button>
+                {% endif %}
+            </form>
+        </section>
+        <section class="workspace-section stack">
+            <h2>{{ 'account.url'|trans }}</h2>
             <p>{{ 'account.share'|trans }}</p>
-        </div>
-        <div class="snippet">
-            <div class="snippet-header">
-                <span>{{ 'integration.url'|trans }}</span>
-                <button class="button button--quiet" type="button" data-copy="account-url" data-copied="{{ 'copy.link_done'|trans }}" hidden>{{ 'copy.url'|trans }}</button>
+            <div class="inline-field">
+                <code class="share-link" id="account-url">{{ share_url }}</code>
+                <button class="button button--outline" type="button" data-copy="account-url" data-copied="{{ 'copy.link_done'|trans }}" hidden>{{ 'copy.url'|trans }}</button>
             </div>
-            <pre><code id="account-url">{{ share_url }}</code></pre>
-        </div>
+        </section>
     </section>
 {% endblock %}

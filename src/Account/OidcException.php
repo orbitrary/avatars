@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Orbitrary\Comet\Account;
+namespace Orbitrary\Analemma\Account;
 
 use RuntimeException;
 

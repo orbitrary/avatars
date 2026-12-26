@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Orbitrary\Comet\Update;
+namespace Orbitrary\Analemma\Update;
 
 /** One available build with the approved changes since the installed version. */
 final readonly class UpdateNotice

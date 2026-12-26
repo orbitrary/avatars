@@ -2,147 +2,161 @@
 
 declare(strict_types=1);
 
-namespace Orbitrary\Comet\Account;
+namespace Orbitrary\Analemma\Account;
 
 use InvalidArgumentException;
-use Orbitrary\Comet\AvatarCatalog;
-use Orbitrary\Comet\Web\PngRenderer;
+use Orbitrary\Analemma\Style\Styles;
+use Orbitrary\Analemma\Web\AvatarQuery;
+use Orbitrary\Analemma\Web\ImageRenderer;
+use Orbitrary\Analemma\Web\ImageSource;
+use Orbitrary\Analemma\Web\PublicUrls;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Security\Csrf\CsrfToken;
-use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
 final class AccountController extends AbstractController
 {
     public function __construct(
-        private readonly AvatarPreferences $preferences,
+        private readonly Portraits $portraits,
         private readonly AccountSession $account,
-        private readonly CsrfTokenManagerInterface $tokens,
-        private readonly PngRenderer $renderer,
-        private readonly string $publicUrl,
-        private readonly TranslatorInterface $translator,
+        private readonly Styles $styles,
+        private readonly ImageRenderer $renderer,
+        private readonly PublicUrls $urls,
     ) {
     }
 
     #[Route('/account', name: 'account_editor', methods: ['GET'])]
     public function editor(Request $request): Response
     {
-        $emailHash = $this->account->emailHash($request);
-        if ($emailHash === null) {
-            return $this->redirectToRoute('account_login', status: 303)->setCache(['no_store' => true]);
+        $user = $this->account->current();
+        if (!$user) {
+            return $this->redirectToRoute('account_login', status: 303);
         }
 
-        $status = $request->query->get('status');
-
-        return $this->page($emailHash, is_string($status) ? $status : '');
+        return $this->page($user, $request);
     }
 
     #[Route('/account', name: 'account_save', methods: ['POST'])]
     public function save(Request $request): Response
     {
-        $emailHash = $this->authorized($request, 'account_save');
-        if ($emailHash === null) {
-            return $this->forbidden();
-        }
-
+        $user = $this->account->requireUser();
+        $this->account->check($request, 'account_save');
         try {
-            $choices = AvatarSelection::fromForm($request->request->all());
+            $this->portraits->save(
+                $user,
+                $request->request->getString('seed'),
+                $request->request->getString('alias'),
+                AvatarSelection::fromForm($request->request->all()),
+            );
         } catch (InvalidArgumentException $exception) {
-            return $this->page($emailHash, error: $exception->getMessage());
+            return $this->page($user, $request, $exception->getMessage());
         }
 
-        $this->preferences->save($emailHash, $choices);
-
-        return $this->redirectToRoute('account_editor', ['status' => 'saved'], 303)->setCache(['no_store' => true]);
+        return $this->toEditor($request, 'saved');
     }
 
     #[Route('/account/reset', name: 'account_reset', methods: ['POST'])]
     public function reset(Request $request): Response
     {
-        $emailHash = $this->authorized($request, 'account_reset');
-        if ($emailHash === null) {
-            return $this->forbidden();
+        $user = $this->account->requireUser();
+        $this->account->check($request, 'account_reset');
+        $this->portraits->save($user, '', $user->alias ?? '', []);
+
+        return $this->toEditor($request, 'reset');
+    }
+
+    #[Route('/account/picture', name: 'account_picture', methods: ['POST'])]
+    public function picture(Request $request): Response
+    {
+        $user = $this->account->requireUser();
+        $this->account->check($request, 'account_picture');
+        try {
+            $remove = $request->request->getString('action') === 'remove';
+            $source = $remove ? null : PictureUpload::read($request->files->get('picture'));
+            $this->portraits->picture($user, $source);
+        } catch (InvalidArgumentException $exception) {
+            return $this->page($user, $request, $exception->getMessage());
         }
+        $this->addFlash('success', $remove ? 'picture.removed' : 'picture.uploaded');
 
-        $this->preferences->reset($emailHash);
-
-        return $this->redirectToRoute('account_editor', ['status' => 'reset'], 303)->setCache(['no_store' => true]);
+        return $this->toEditor($request);
     }
 
     #[Route('/logout', name: 'account_logout', methods: ['POST'])]
     public function logout(Request $request): Response
     {
-        if ($this->authorized($request, 'account_logout') === null) {
-            return $this->forbidden();
-        }
-
+        $this->account->requireUser();
+        $this->account->check($request, 'account_logout');
         $request->getSession()->invalidate();
 
-        return $this->redirectToRoute('home', status: 303)->setCache(['no_store' => true]);
+        return $this->redirectToRoute('home', status: 303);
     }
 
     #[Route('/account/preview', name: 'account_preview', methods: ['GET'])]
     public function preview(Request $request): Response
     {
-        $emailHash = $this->account->emailHash($request);
-        if ($emailHash === null) {
-            return $this->forbidden();
+        $user = $this->account->requireUser();
+        $format = $user->pictureFormat ?? 'png';
+        $source = $this->portraits->uploaded($user);
+        if (!$source) {
+            try {
+                $choices = AvatarSelection::fromForm($request->query->all());
+                $seed = $user->generatedSeed(AvatarQuery::seed($request->query->getString('seed')));
+                $source = new ImageSource('svg', $this->styles->draw($this->style($request), $seed, $choices));
+            } catch (InvalidArgumentException) {
+                return new Response(status: 400);
+            }
         }
 
-        try {
-            $choices = AvatarSelection::fromForm($request->query->all());
-        } catch (InvalidArgumentException) {
-            return new Response($this->translator->trans('error.choice'), 400, ['Cache-Control' => 'no-store']);
-        }
-
-        $svg = AvatarCatalog::svg(EmailAvatar::seed($emailHash), $choices);
-
-        return new Response($this->renderer->render($svg, 256), headers: [
-            'Content-Type' => 'image/png',
-            'Cache-Control' => 'no-store',
+        return new Response($this->renderer->render($source, $format, AvatarQuery::DEFAULT_SIZE), headers: [
+            'Content-Type' => ImageSource::TYPES[$format],
             'Cross-Origin-Resource-Policy' => 'same-origin',
-            'X-Content-Type-Options' => 'nosniff',
         ]);
     }
 
-    private function page(string $emailHash, string $status = '', ?string $error = null): Response
+    private function toEditor(Request $request, ?string $status = null): Response
     {
-        $imagePath = $this->generateUrl('avatar_png', ['email_hash' => $emailHash, 'size' => 256]);
+        $params = $status ? ['status' => $status] : [];
+        $style = $this->style($request);
+        if ($style !== 'comet') {
+            $params['style'] = $style;
+        }
+
+        return $this->redirectToRoute('account_editor', $params, 303);
+    }
+
+    private function style(Request $request): string
+    {
+        $input = $request->isMethod('POST') ? $request->request : $request->query;
+        $style = $input->getString('style', 'comet');
+
+        return in_array($style, $this->styles->names(), true) ? $style : 'comet';
+    }
+
+    private function page(User $user, Request $request, ?string $error = null): Response
+    {
+        $style = $this->style($request);
+        $format = $user->pictureFormat ?? 'png';
+        $shareUrl = $this->urls->image([
+            'style' => $style,
+            'format' => $format,
+            'seed' => $user->alias ?? $user->email,
+        ]);
+        $choices = $user->choices;
+        if ($error && $request->attributes->get('_route') === 'account_save') {
+            $choices = AvatarSelection::known($request->request->all());
+        }
 
         return $this->render('account.html.twig', [
-            'emailHash' => $emailHash,
-            'share_url' => rtrim($this->publicUrl, '/') . $imagePath,
-            'options' => AvatarCatalog::options(),
-            'choices' => $this->preferences->find($emailHash),
-            'csrfSave' => $this->tokens->getToken('account_save')->getValue(),
-            'csrfReset' => $this->tokens->getToken('account_reset')->getValue(),
-            'csrfLogout' => $this->tokens->getToken('account_logout')->getValue(),
-            'status' => in_array($status, ['saved', 'reset'], true) ? $status : '',
+            'user' => $user,
+            'style' => $style,
+            'styles' => $this->styles->names(),
+            'share_url' => $shareUrl,
+            'choices' => $choices,
+            'options' => \Orbitrary\Comet\AvatarCatalog::options(),
+            'status' => $request->query->getString('status'),
             'error' => $error,
-        ], new Response(status: $error === null ? 200 : 422, headers: [
-            'Cache-Control' => 'no-store',
-            'Referrer-Policy' => 'no-referrer',
-        ]));
-    }
-
-    private function authorized(Request $request, string $action): ?string
-    {
-        $emailHash = $this->account->emailHash($request);
-        $token = $request->request->all()['_token'] ?? null;
-        if ($emailHash === null || !is_string($token) || !$this->tokens->isTokenValid(new CsrfToken($action, $token))) {
-            return null;
-        }
-
-        return $emailHash;
-    }
-
-    private function forbidden(): Response
-    {
-        return new Response($this->translator->trans('error.forbidden'), 403, [
-            'Cache-Control' => 'no-store',
-        ]);
+        ], new Response(status: $error ? 422 : 200));
     }
 }

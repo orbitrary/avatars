@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Orbitrary\Comet\Web;
+namespace Orbitrary\Analemma\Web;
 
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
@@ -15,6 +15,15 @@ final class ResponseHeaders
         $headers = $event->getResponse()->headers;
         $headers->set('X-Content-Type-Options', 'nosniff');
         $headers->set('Referrer-Policy', 'no-referrer');
+        if (!$event->getRequest()->attributes->get('_stateless')) {
+            $headers->set('Cache-Control', 'private, no-store');
+        }
+        if ($headers->get('Content-Type') === 'image/svg+xml') {
+            $headers->set('Content-Security-Policy', "default-src 'none'; sandbox; frame-ancestors 'none'");
+
+            return;
+        }
+
         $headers->set(
             'Content-Security-Policy',
             "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; "

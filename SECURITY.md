@@ -6,7 +6,7 @@
 ## Supported versions
 
 > [!IMPORTANT]
-> The Avatars project is in active development. Versions below 1.0.0, including `-dev`,
+> The Analemma project is in active development. Versions below 1.0.0, including `-dev`,
 > have no maintained release branch. Please report suspected vulnerabilities
 > in the current development build privately.
 
@@ -17,14 +17,14 @@
 ## Reporting a vulnerability
 
 Keep security and privacy reports private. Choose **Report a vulnerability**
-on the [GitHub security page](https://github.com/orbitrary/avatars/security/advisories)
+on the [GitHub security page](https://github.com/orbitrary/analemma/security/advisories)
 when available. You can also use the
 [private contact form](https://www.orbitrary.net/contact) or
 [report@orbitrary.net](mailto:report@orbitrary.net).
 
 ## Obtaining support
 
-Use [GitHub issues](https://github.com/orbitrary/avatars/issues) for public
+Use [GitHub issues](https://github.com/orbitrary/analemma/issues) for public
 questions, bug reports and suggestions. For private support use the
 [contact form](https://www.orbitrary.net/contact) or
 [support@orbitrary.net](mailto:support@orbitrary.net).

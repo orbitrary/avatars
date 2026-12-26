@@ -6,8 +6,6 @@
 /.env.local.php
 /.env.*.local
 /config/secrets/*/*.decrypt.private.php
-!/config/secrets/dev/dev.decrypt.private.php
-!/config/secrets/test/test.decrypt.private.php
 /public/bundles/
 /var/
 /vendor/
@@ -17,8 +15,16 @@
 /.symfony.local.yaml
 ###< symfony/framework-bundle ###
 
-# Only use the dev and test exceptions above for intentionally shared keys.
-# Keep Symfony CLI entry points in bin/ and public encryption keys in config/.
+###> Analemma local data and CLI examples ###
+*.sqlite
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
+/profile.svg
+/from-stdin.svg
+/avatars/comet-*.svg
+/profiles/comet-*.svg
+###< Analemma local data and CLI examples ###
 
 ###> phpunit/phpunit ###
 /phpunit.xml
@@ -43,6 +49,8 @@ phpstan.neon
 ###< Additional PHP tools ###
 
 ###> Local settings and credentials ###
+/mail-template.html
+/mail-template.*.html
 *.local
 *.local.*
 .env
@@ -100,7 +108,7 @@ node_modules/
 /.cache/
 /tmp/
 /temp/
-###> Build output ###
+###< Build output ###
 
 ###> Python environments, bytecode and packaging ###
 .venv/

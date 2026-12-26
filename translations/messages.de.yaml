@@ -3,12 +3,13 @@ language:
     label: Sprache wechseln
 
 site:
-    title: Avatare · Orbitrary
-    description: Erstelle aus einem Namen oder einer ID einen Comet-Avatar, lade ihn als PNG herunter oder binde ihn auf deiner Website ein.
+    title: Analemma · Orbitrary
+    description: "Erstelle einen Avatar aus einer E-Mail-Adresse oder einem beliebigen Text. Lade ihn als SVG, PNG oder JPEG herunter oder binde ihn ein."
     skip: Zum Inhalt springen
     navigation: Hauptnavigation
     api: Bild-API
     source: Quellcode
+    menu: "Menü"
 
 updates:
     hint: Klicke hier, um nach Updates zu suchen
@@ -17,80 +18,78 @@ updates:
     checked: Um %time% UTC nach Updates gesucht.
     failed: Die Update-Prüfung ist nicht verfügbar. Versuche es später erneut.
     stale: Die Update-Prüfung ist nicht verfügbar. Du siehst die letzte bekannte Version.
-    available: Avatars v%version% ist verfügbar
+    available: Analemma v%version% ist verfügbar
     installed: Du verwendest v%version%.
     download: Herunterladen
     changes: Was ist neu?
     empty: Für diese Version liegen keine Hinweise vor.
 
 generator:
-    headline: Gleiche ID,
-    accent: gleiche Katze.
-    introduction: Mach aus einem Namen oder einer ID ein Porträt von Comet. Lade das PNG herunter oder nutze den Link für dein Profilbild.
-    seed: Avatar-ID
+    headline: "Gleicher Seed,"
+    accent: "gleiches Gesicht."
+    introduction: "Gib eine E-Mail-Adresse oder einen Text ein und wähle einen Stil."
+    seed: "E-Mail-Adresse oder Seed"
     size: Größe (px)
-    hint: Nutze einen öffentlichen Namen oder eine ID. Leerzeichen sowie Groß- und Kleinschreibung zählen.
-    seed_error: Die ID darf höchstens 256 UTF-8-Bytes lang sein.
+    hint: "Ohne Seed wechselt der Avatar bei jedem Aufruf."
+    seed_error: "Verwende höchstens 4096 UTF-8-Bytes."
     generate: Avatar erstellen
     random: Zufalls-ID
     examples: Beispiele
-    download: PNG herunterladen
+    download: "Herunterladen"
+    style: "Stil"
+    format: "Format"
 
 preview:
     title: Avatar-Vorschau
-    generated_alt: Generierter Comet-Avatar
-    account_alt: Vorschau deines Comet-Avatars
-    dimensions: '%size% × %size% PNG'
+    generated_alt: "Generierter Avatar"
+    account_alt: "Vorschau deines Avatars"
+    dimensions: "%size% × %size% %format%"
     failed: Der Avatar konnte nicht erstellt werden. Bitte versuche es erneut.
     updated: Avatar-Vorschau aktualisiert.
 
 explainer:
     title: So funktioniert’s
-    seed_title: Eine feste ID wählen
-    seed_text: Aus demselben Text entsteht immer dasselbe Comet-Porträt. Dafür eignen sich ein öffentlicher Benutzername oder eine feste ID.
-    png_title: Das PNG überall nutzen
-    png_text: Du kannst Avatare ohne Konto erstellen und einbinden. Wir erzeugen die Bilder bei Bedarf und speichern sie vorübergehend im Cache.
-    personal_title: Den Avatar anpassen
-    personal_text: Wähle das Porträt für deine E-Mail-Adresse.
+    image_text: "Der Bildlink funktioniert auch ohne Konto. Erzeugte Bilder bleiben nur kurz im Cache."
+    personal_text: "Dein Seed ist im Link sichtbar. Mit einem Konto kannst du einen Alias wählen oder ein eigenes Bild hochladen."
     edit: Avatar bearbeiten
-    disabled: Auf Websites mit Single Sign-on kannst du den Avatar für deine E-Mail-Adresse anpassen.
 
 integration:
-    title: PNG einbinden
-    introduction: Nutze die PNG-URL in Profilen, die Bildlinks unterstützen, oder kopiere den HTML-Code für deine Website. Die Größe ist von 32 bis 768 Pixeln frei wählbar.
-    email: Für einen Avatar zu einer E-Mail-Adresse entfernst du Leerzeichen am Anfang und Ende und wandelst die Adresse in Kleinbuchstaben um. Verwende dann ihren kleingeschriebenen SHA-256-Hash als %hash% anstelle von %seed%.
-    url: PNG-URL
-    html: HTML
-    alt: Comet-Avatar
+    url: Bild-URL
+    html: HTML-Code anzeigen
+    alt: "Avatar"
 
 copy:
+    link: Link kopieren
     url: URL kopieren
     html: HTML kopieren
-    url_done: URL kopiert
     html_done: HTML kopiert
     link_done: Link kopiert
     fallback: Text markiert. Kopiere ihn über deinen Browser.
 
 login:
-    title: Anmelden · Orbitrary Avatare
+    title: Anmelden · Analemma
     sign_in: Anmelden
     retry: Erneut anmelden
-    back: Zurück zu den Avataren
+    back: Zurück zu Analemma
 
 account:
-    title: Dein Avatar · Orbitrary
+    title: Dein Avatar · Analemma
     avatar: Dein Avatar
-    introduction: Lege fest, wie Comet überall dort aussieht, wo die Avatar-URL deiner E-Mail-Adresse verwendet wird.
+    introduction: "Wähle Seed, öffentlichen Link und Stil."
     sign_out: Abmelden
     saved: Dein Avatar wurde gespeichert.
     reset_done: Dein Avatar wurde auf das generierte Motiv zurückgesetzt.
-    appearance: Aussehen
+    appearance: "Comet anpassen"
     automatic: Automatisch
-    hint: Speichere deine Auswahl, damit sie unter deiner öffentlichen Avatar-URL erscheint.
     save: Avatar speichern
     reset: Generierten Avatar wiederherstellen
     url: Deine Avatar-URL
-    share: Binde diesen Link auf einer Website oder in einem Profil als Bild ein. Änderungen, die du hier speicherst, erscheinen unter derselben URL.
+    share: "Der Link zeigt deine gespeicherten Änderungen. Der Stil ist Teil der URL."
+    seed: "Eigener Seed"
+    roll: "Würfeln"
+    seed_hint: "Ohne eigenen Seed verwenden wir deine E-Mail-Adresse."
+    alias: "Eigener Link"
+    alias_hint: "Lege einen eindeutigen Alias für die URL fest. Leer lassen, um den Alias freizugeben."
 
 catalog:
     face:
@@ -181,9 +180,9 @@ catalog:
 
 error:
     identifier: Gib entweder seed oder email_hash an.
-    email_hash: Verwende den SHA-256-Hash der E-Mail-Adresse mit 64 hexadezimalen Zeichen in Kleinbuchstaben.
-    seed: Gib eine Avatar-ID mit 1 bis 256 UTF-8-Bytes ohne Steuerzeichen ein.
-    size: Gib eine ganze Zahl zwischen 32 und 768 Pixeln ein.
+    email_hash: "Verwende den MD5- oder SHA-256-Hash der E-Mail-Adresse mit 32 oder 64 hexadezimalen Zeichen in Kleinbuchstaben."
+    seed: "Verwende höchstens 4096 UTF-8-Bytes ohne Steuerzeichen."
+    size: "Gib eine ganze Zahl zwischen 1 und 1024 Pixeln ein."
     choice: Wähle für jedes Merkmal eine der verfügbaren Optionen aus.
     forbidden: Du musst angemeldet sein und eine gültige Anfrage senden.
     login_unavailable: Die Anmeldung ist vorübergehend nicht verfügbar. Bitte versuche es später erneut.
@@ -192,3 +191,138 @@ error:
     login_invalid: Der Anbieter hat ungültige Anmeldedaten zurückgegeben. Bitte versuche es erneut.
     login_failed: Die Anmeldung ist fehlgeschlagen. Prüfe deine Kontoeinstellungen und versuche es erneut.
     login_disabled: Die Anmeldung ist derzeit nicht verfügbar.
+    email: "Gib eine gültige E-Mail-Adresse ein."
+    email_taken: "Diese Adresse ist bereits vergeben oder das Konto wurde geändert. Bitte melde dich erneut an."
+    alias: "Wähle einen Alias ohne @ oder Steuerzeichen mit höchstens 128 UTF-8-Bytes."
+    alias_taken: "Dieser Link ist schon vergeben. Wähle einen anderen Alias."
+    sso_email: "Ändere die E-Mail-Adresse bei deinem SSO-Anbieter."
+    password: "Wähle ein eigenes Passwort mit mindestens 10 Zeichen und höchstens 72 UTF-8-Bytes."
+    repeat: "Die Passwörter stimmen nicht überein."
+    credentials: "Überprüfe E-Mail-Adresse und Passwort."
+    language: "Wähle eine verfügbare Sprache."
+    expired: "Dieser Bestätigungslink ist abgelaufen oder wurde bereits verwendet."
+    mail_failed: "Die Bestätigungsmail konnte nicht versendet werden. Bitte versuche es später erneut."
+    throttle: "Zu viele Versuche. Bitte warte zehn Minuten."
+    picture_size: "Wähle ein Bild mit maximal 1024 × 1024 Pixeln und 1 MB."
+    picture_type: "Nutze eine gültige SVG-, PNG- oder JPEG-Datei mit passender Endung."
+    config: "Prüfe die Einstellungen, insbesondere URLs und Speicherpfade. Es wurden keine Änderungen gespeichert."
+    svg: "Nutze statische SVG-Formen mit viewBox. Verzichte auf Skripte, Stylesheets und externe Ressourcen. Stil-Ebenen müssen quadratisch sein."
+    zip: "Lade ein gültiges, unverschlüsseltes ZIP mit regulären SVG-Dateien hoch."
+    zip_size: "Prüfe doppelte Namen und die Grenzen von 256 Dateien, 256 KB pro SVG und insgesamt 8 MB nach dem Entpacken."
+    zip_path: "Verwende im ZIP nur die Ordner backgrounds/, bodies/, faces/ und props/. Benenne SVGs mit Buchstaben, Ziffern, Bindestrichen und Unterstrichen."
+    minimum_backgrounds: "Ein Stil braucht mindestens 10 Hintergründe."
+    minimum_bodies: "Ein Stil braucht mindestens einen Körper."
+    minimum_faces: "Ein Stil braucht mindestens 10 Gesichter."
+    minimum_props: "Ein Stil braucht mindestens 10 Accessoires."
+    style_name: "Wähle einen gültigen Stilnamen. Comet ist schreibgeschützt."
+    style_conflict: "Der Stilname ist vergeben oder der ursprüngliche Stil existiert nicht mehr."
+    style_missing: "Dieser Stil existiert nicht."
+    mail_base: "Lege vor dem E-Mail-Versand die vollständige HTTPS-Adresse dieser Installation in ANALEMMA_PUBLIC_URL fest."
+
+picture:
+    title: "Eigenes Bild hochladen"
+    hint: "SVG, PNG oder JPG mit höchstens 1024 × 1024 Pixeln und 1 MB. Ein SVG funktioniert mit allen drei Endungen. Ein PNG oder JPG erscheint nur unter der passenden Endung. Die übrigen Links liefern ein leeres Bild."
+    active: "Dein hochgeladenes Bild (%format%) ersetzt den Generator für alle Stile. Lösche das Bild, um wieder den Generator zu nutzen."
+    upload: "Hochladen"
+    uploaded: "Dein Bild ist jetzt aktiv."
+    remove: "Bild löschen"
+    removed: "Der Generator ist wieder aktiv."
+
+auth:
+    login: "Anmelden"
+    login_submit: "Anmelden"
+    sso: "Über SSO anmelden"
+    register: "Konto erstellen"
+    register_submit: "Konto erstellen"
+    email: "E-Mail-Adresse"
+    password: "Passwort"
+    new_password: "Neues Passwort"
+    repeat: "Passwort wiederholen"
+    password_hint: "Verwende mindestens 10 Zeichen und höchstens 72 UTF-8-Bytes."
+    first: "Erste Einrichtung? Melde dich mit deiner E-Mail-Adresse und dem APP_SECRET der Installation an."
+    setup: "Admin-Passwort festlegen"
+    setup_hint: "Wähle für %email% ein eigenes Passwort. Damit kannst du dich auch bei einem SSO-Ausfall anmelden."
+    setup_submit: "Einrichtung abschließen"
+    sent: "Posteingang prüfen"
+    sent_hint: "Öffne den Bestätigungslink in deiner E-Mail innerhalb einer Stunde."
+    confirm: "E-Mail-Adresse bestätigen"
+    confirm_hint: "Wir schicken dir einen Bestätigungslink, bevor du dich anmelden kannst."
+    confirm_submit: "Adresse bestätigen"
+    invalid: "Bestätigung fehlgeschlagen"
+    confirmed: "Deine E-Mail-Adresse ist bestätigt. Melde dich jetzt an."
+
+profile:
+    title: "Profil"
+    sso: "Dein SSO-Anbieter verwaltet diese Adresse. Ändere sie dort und melde dich erneut über SSO an."
+    confirm: "Die bisherige Adresse bleibt aktiv, bis du die neue bestätigst."
+    current: "Aktuelles Passwort"
+    change_email: "E-Mail-Adresse ändern"
+    change_password: "Passwort speichern"
+    fallback: "Mit einem eigenen Passwort kannst du dich auch ohne SSO anmelden."
+    saved: "Dein Profil wurde aktualisiert."
+    password_saved: "Dein Passwort wurde gespeichert. Andere Sitzungen wurden beendet."
+    language: "Bevorzugte Sprache"
+    language_hint: "Gilt für die Website und deine Bestätigungsmails."
+    browser: "Browsersprache verwenden"
+    save_language: "Sprache speichern"
+
+mail:
+    subject: "Bestätige deine E-Mail-Adresse für Analemma"
+    register: "Bestätige diese Adresse mit deinem gewählten Passwort, um dein Konto einzurichten."
+    change: "Bestätige deine neue E-Mail-Adresse, um sie für deinen Avatar und die Anmeldung zu nutzen."
+    link: "Bestätige nur, wenn du dich gerade über SSO angemeldet hast und diesen Zugang mit der Adresse verknüpfen möchtest."
+    action: "E-Mail-Adresse bestätigen"
+    expiry: "Dieser Link ist eine Stunde gültig."
+    ignore: "Falls du die Änderung nicht angefordert hast, ignoriere diese Nachricht."
+
+admin:
+    title: "Verwaltung"
+    styles: "Avatar-Stile"
+    settings: "Einstellungen"
+    default: "Systemstandard · schreibgeschützt"
+    assets: "Bausteine verwalten"
+    download: "ZIP herunterladen"
+    edit: "%name% bearbeiten"
+    name: "Stilname in der URL"
+    name_hint: "Beginne mit einem Kleinbuchstaben. Erlaubt sind bis zu 48 Kleinbuchstaben, Ziffern, Bindestriche oder Unterstriche."
+    replace: "Alle Bausteine per ZIP ersetzen (optional)"
+    apply: "Stil speichern"
+    delete_hint: "Ich möchte %name% löschen. Bestehende Links zu diesem Stil werden ungültig."
+    delete: "Stil löschen"
+    deleted: "Stil gelöscht."
+    add: "Stil hinzufügen"
+    requirements: "Lade ein ZIP mit quadratischen SVGs hoch. Du brauchst mindestens 10 Hintergründe, 1 Körper, 10 Gesichter und 10 Accessoires. Behalte die vier Ordner aus dem Beispiel bei."
+    colors: "Nutze var(--color-1) und var(--color-2) für unabhängige Farben. Wiederhole eine Variable für dieselbe Farbe auf mehreren Ebenen."
+    sample: "Beispielfigur herunterladen (ZIP)"
+    archive: "Stilarchiv (ZIP, bis 4 MB)"
+    publish: "Prüfen und veröffentlichen"
+    published: "Der Stil ist veröffentlicht."
+    env: "Umgebungsvariablen haben Vorrang. Lass verdeckte Felder leer, um den bisherigen Wert zu behalten."
+    service: "Webseite und Registrierung"
+    service_hint: "Ohne öffentliche URL verwenden Bildlinks die aktuelle Adresse. Gib für eine andere Adresse den vollständigen Pfad zu Analemma an. Bestehende Konten können sich auch bei deaktivierter Registrierung anmelden."
+    mail: "Bestätigungsmails"
+    mail_hint: "Lege für Bestätigungsmails die öffentliche URL und eine SMTP- oder SMTPS-DSN fest. Ohne Absender verwendet Analemma noreply unter der öffentlichen Domain."
+    oidc: "Single Sign-on"
+    oidc_hint: "Verwende den exakten Issuer und die URL mit /login/callback. Für das Admin-Konto muss der Anbieter die Adresse immer bestätigen."
+    updates: "Update-Prüfung"
+    updates_hint: "Lege Kanal und HTTPS-Quelle fest. Eine leere URL deaktiviert die Update-Prüfung."
+    storage: "Rendering und Speicher"
+    storage_hint: "Verwende absolute Pfade außerhalb von public/. Ein neuer .sqlite-Pfad kopiert die Datenbank. Pausiere während des Wechsels andere Schreibzugriffe. Sichere das Secret."
+    locked: "Per Umgebung festgelegt"
+    yes: "Aktiviert"
+    no: "Deaktiviert"
+    configured: "Bereits gesetzt"
+    clear: "Gespeicherten Wert entfernen"
+    save: "Einstellungen speichern"
+    saved: "Einstellungen gespeichert."
+    asset_hint: "Lade eine SVG als neuen Baustein hoch. Mit demselben Dateinamen ersetzt du einen vorhandenen Baustein. Die Vorschau verwendet zwei Beispielfarben."
+    group: "Ebene"
+    svg: "SVG-Datei (bis 256 KB)"
+    minimum: "Mindestens %count% erforderlich"
+    remove: "Entfernen"
+    backgrounds: "Hintergründe"
+    bodies: "Körper"
+    faces: "Gesichter"
+    props: "Accessoires"
+    authentik: "Avatar-URLs für Authentik"
+    authentik_hint: "Füge die URL unter „Avatare“ in den Systemeinstellungen von Authentik ein. Authentik setzt den E-Mail-Hash ein. Du kannst die Endung ändern oder &size=256 anhängen."

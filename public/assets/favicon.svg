@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img" aria-label="Analemma">
+<style>
+@supports (color: var(--orb-test)) {
+[data-analemma] [data-fill="primary"]{fill:var(--orb-primary,#F33E2E)}
+[data-analemma] [data-fill="accent"]{fill:var(--orb-accent,#1559E9)}
+}
+@media (prefers-color-scheme: dark) {
+  :root { --orb-primary:#FF5041; --orb-accent:#76B8FF; }
+}
+</style>
+<g data-analemma="">
+<path fill="#F33E2E" data-fill="primary" d="M50 25 Q45 25 40 26 C36 21 29 15 24 13 C22 12 20 13 19 15 Q10 29 12 49 Q8 49 4 46 Q3 54 10 60 Q6 61 2 60 Q6 78 25 86 Q27 77 35.8 72.6 Q37.06 72.04 36 70.78286 A20 20 0 0 1 50 36.5 A20 20 0 0 1 64 70.78286 Q62.94 72.04 64.2 72.6 Q73 77 75 86 Q94 78 98 60 Q94 61 90 60 Q97 54 96 46 Q92 49 88 49 Q90 29 81 15 C80 13 78 12 76 13 C71 15 64 21 60 26 Q55 25 50 25Z"/>
+<circle fill="#1559E9" data-fill="accent" cx="50" cy="56.5" r="10.5"/>
+</g>
+</svg>

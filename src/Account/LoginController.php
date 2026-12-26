@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Orbitrary\Comet\Account;
+namespace Orbitrary\Analemma\Account;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -15,16 +15,18 @@ final class LoginController extends AbstractController
     public function __construct(
         private readonly OidcProvider $provider,
         private readonly AccountSession $account,
+        private readonly Confirmations $confirmations,
+        private readonly IdentityLinker $linker,
     ) {
     }
 
-    #[Route('/login', name: 'account_login', methods: ['GET'])]
+    #[Route('/login/sso', name: 'account_sso', methods: ['GET'])]
     public function login(Request $request): Response
     {
         if (!$this->provider->enabled()) {
             return $this->unavailable();
         }
-        if ($this->account->emailHash($request) !== null) {
+        if ($this->account->current() !== null) {
             return $this->toEditor();
         }
 
@@ -71,12 +73,18 @@ final class LoginController extends AbstractController
         }
 
         try {
-            $hash = $this->provider->authenticatedEmailHash($code, $attempt, $issuer);
+            $login = $this->provider->authenticate($code, $attempt, $issuer, $this->confirmations->enabled());
+            $user = $this->linker->signIn($login, $request->attributes->getString('_language_preference'));
         } catch (OidcException) {
             return $this->error('error.login_failed', 401);
+        } catch (\InvalidArgumentException $exception) {
+            return $this->error($exception->getMessage(), 422);
         }
 
-        $this->account->signIn($request, $hash);
+        if (!$user) {
+            return $this->render('auth.html.twig', ['mode' => 'sent', 'error' => null]);
+        }
+        $this->account->signIn($request, $user);
 
         return $this->toEditor();
     }

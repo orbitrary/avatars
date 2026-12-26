@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Orbitrary\Comet\Update;
+namespace Orbitrary\Analemma\Update;
 
 /** Preserve the previous release and validator when a refresh fails. */
 final readonly class UpdateResult

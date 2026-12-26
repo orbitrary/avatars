@@ -1,0 +1,47 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use Orbitrary\Comet\Avatar;
+
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
+
+require_once dirname(__DIR__) . '/src/Avatar.php';
+
+if (($argv[1] ?? '') !== '--batch') {
+    $seed = $argv[1] ?? rtrim((string) stream_get_contents(STDIN), "\r\n");
+    echo Avatar::svg($seed);
+    exit;
+}
+
+$directory = $argv[2] ?? 'avatars';
+$count = max(1, min(10000, (int) ($argv[3] ?? 250)));
+if (!is_dir($directory) && !@mkdir($directory, 0755, true)) {
+    fwrite(STDERR, "Cannot create destination.\n");
+    exit(1);
+}
+
+$seen = [];
+for ($written = 0, $seed = 0; $written < $count; ++$seed) {
+    $svg = Avatar::svg('sample-' . $seed);
+    $id = hash('sha256', $svg);
+    if (isset($seen[$id])) {
+        continue;
+    }
+    $seen[$id] = true;
+    $path = $directory . '/' . sprintf('comet-%04d.svg', ++$written);
+    $file = @fopen($path, 'xb');
+    if (!$file) {
+        fwrite(STDERR, "Choose an empty, writable directory.\n");
+        exit(1);
+    }
+    $bytes = @fwrite($file, $svg);
+    if (!fclose($file) || $bytes !== strlen($svg)) {
+        fwrite(STDERR, "Could not write portrait.\n");
+        exit(1);
+    }
+}

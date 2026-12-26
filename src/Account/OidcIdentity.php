@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Orbitrary\Comet\Account;
+namespace Orbitrary\Analemma\Account;
 
 use DomainException;
 use Firebase\JWT\JWK;
@@ -50,21 +50,27 @@ final readonly class OidcIdentity
         return new self($subject, $claims->email ?? null, $claims->email_verified ?? null);
     }
 
-    public function needsUserInfo(bool $requireVerifiedEmail = true): bool
+    /** Verified claims still matter for account linking when a new identity may sign in without one. */
+    public function needsUserInfo(): bool
     {
-        if (!$requireVerifiedEmail) {
-            return $this->email === null;
-        }
-
-        return ($this->emailVerified === null || $this->email === null) && $this->emailVerified !== false;
+        return $this->email === null || $this->emailVerified === null;
     }
 
     /** @param array<array-key, mixed> $userInfo */
-    public function emailHash(array $userInfo = [], bool $requireVerifiedEmail = true): string
+    public function login(string $issuer, array $userInfo, bool $requireVerifiedEmail): ProviderLogin
     {
         $email = $this->resolveEmail($userInfo, $requireVerifiedEmail);
+        $verified = $this->emailVerified === true && $email === $this->email;
+        if ($this->emailVerified !== false && ($userInfo['sub'] ?? null) === $this->subject) {
+            $verified = $verified || (($userInfo['email_verified'] ?? null) === true
+                && ($userInfo['email'] ?? null) === $email);
+        }
         try {
-            return EmailAvatar::hash($email);
+            return new ProviderLogin(
+                hash('sha256', $issuer . "\0" . $this->subject),
+                EmailAvatar::normalize($email),
+                $verified,
+            );
         } catch (InvalidArgumentException) {
             throw new OidcException('The provider returned an unsupported email address.');
         }

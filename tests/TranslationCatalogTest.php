@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Orbitrary\Comet\Tests;
+namespace Orbitrary\Analemma\Tests;
 
 use Orbitrary\Comet\AvatarCatalog;
 use PHPUnit\Framework\TestCase;

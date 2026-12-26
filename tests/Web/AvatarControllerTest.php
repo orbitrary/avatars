@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Orbitrary\Comet\Tests\Web;
+namespace Orbitrary\Analemma\Tests\Web;
 
-use Orbitrary\Comet\Web\PngRenderer;
+use Orbitrary\Analemma\Web\PngRenderer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
@@ -22,7 +22,7 @@ final class AvatarControllerTest extends WebTestCase
         self::assertResponseHeaderSame('Cross-Origin-Resource-Policy', 'cross-origin');
         self::assertResponseNotHasHeader('Set-Cookie');
         $response = $client->getResponse();
-        self::assertSame(86400, $response->getMaxAge());
+        self::assertSame(0, $response->getMaxAge());
         $png = $response->getContent();
         self::assertIsString($png);
         $info = getimagesizefromstring($png);
@@ -47,7 +47,7 @@ final class AvatarControllerTest extends WebTestCase
         $client->request('GET', '/avatar.png?email_hash=' . hash('sha256', 'avatar-test@example.invalid'));
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Content-Type', 'image/png');
-        self::assertSame(60, $client->getResponse()->getMaxAge());
+        self::assertSame(0, $client->getResponse()->getMaxAge());
         self::assertResponseNotHasHeader('Set-Cookie');
     }
 
@@ -55,8 +55,8 @@ final class AvatarControllerTest extends WebTestCase
     {
         $client = self::createClient();
         $client->disableReboot();
-        self::getContainer()->set('avatar.png_cache', new ArrayAdapter());
-        self::getContainer()->set(PngRenderer::class, new PngRenderer('/nonexistent/avatars-resvg-test'));
+        self::getContainer()->set('analemma.image_cache', new ArrayAdapter());
+        self::getContainer()->set(PngRenderer::class, new PngRenderer('/nonexistent/analemma-resvg-test'));
         $url = '/avatar.png?seed=unavailable-renderer&size=173';
 
         $client->request('HEAD', $url);
@@ -83,16 +83,16 @@ final class AvatarControllerTest extends WebTestCase
     /** @return iterable<string, array{string}> */
     public static function invalidQueries(): iterable
     {
-        yield 'missing id' => [''];
         yield 'two id types' => ['?seed=a&email_hash=' . str_repeat('a', 64)];
-        yield 'empty id' => ['?seed='];
         yield 'array id' => ['?seed%5B%5D=a'];
         yield 'invalid encoding' => ['?seed=%FF'];
         yield 'control character' => ['?seed=foo%0A'];
-        yield 'seed too large' => ['?seed=' . str_repeat('a', 257)];
+        yield 'seed too large' => ['?seed=' . str_repeat('a', 4097)];
         yield 'raw email' => ['?email_hash=user%40example.invalid'];
-        yield 'oversized PNG' => ['?seed=a&size=769'];
-        yield 'undersized PNG' => ['?seed=a&size=31'];
+        yield 'invalid digest size' => ['?email_hash=' . str_repeat('a', 48)];
+        yield 'invalid digest characters' => ['?email_hash=' . str_repeat('z', 32)];
+        yield 'oversized PNG' => ['?seed=a&size=1025'];
+        yield 'undersized PNG' => ['?seed=a&size=0'];
         yield 'fractional size' => ['?seed=a&size=32.5'];
         yield 'array size' => ['?seed=a&size%5B%5D=32'];
     }
