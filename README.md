@@ -5,30 +5,51 @@
 
 # Analemma
 
-Generate a square SVG, PNG or JPEG from an email address or any text. Use `/avatar.png?seed=nova%40example.org` for a profile link that follows the site default and later changes by the account owner. To keep the generator fixed, include the style name in the path. A [personal upload](docs/Web-service.md#accounts-and-pictures) takes priority on both routes.
-
-| Style | Example URL | Artwork |
-| --- | --- | --- |
-| [Comet](docs/Generator.md#customize-comet-in-php) | `/comet/avatar.png?seed=nova` | A ninja cat with 30 expressions, 30 backgrounds, 20 accessories, 22 palettes and 12 sky symbols. |
-| [Pilot](docs/Styles.md#customize-pilot) | `/pilot/avatar.png?seed=nova` | Six characters with eight head poses, 30 expressions, 30 backgrounds and 20 accessories. |
-| [Sprout](docs/Styles.md#customize-sprout) | `/sprout/avatar.png?seed=nova` | Six garden characters with eight poses, 30 expressions, 30 backgrounds and 20 containers. |
-| [Rover](docs/Styles.md#customize-rover) | `/rover/avatar.png?seed=nova` | Six robotic companions with eight poses, 30 expressions, 30 backgrounds and 20 finds. |
-| [Orbit](docs/Orbit.md) | `/orbit/avatar.svg?seed=starlight-8` | 20 crew members, 30 scenes, 12 suit variants with eight helmet options each, 12 objects, four suit extras and two directions. |
-
-All five supplied styles are read-only. Administrators can [choose the default and control visibility](docs/Web-service.md#default-style-and-visibility) for each style. Download Pilot, Sprout, Rover or Orbit as a ZIP and [publish an edited copy](docs/Styles.md#publish-a-copy) under a new name.
-
-Sign in to [customize your avatar](docs/Web-service.md#accounts-and-pictures). Choose individual features and leave the rest on **Automatic**. Pilot, Sprout, Rover and Orbit each offer two independent colors. Comet uses coordinated palettes.
+Analemma is a self-hosted avatar generator. Turn an email address or any other text into a square SVG, PNG or JPEG without signing in.
 
 <p>
-  <img src="examples/comet-0016.svg" width="104" alt="Comet on peach">
-  <img src="examples/comet-0003.svg" width="104" alt="Comet on periwinkle">
-  <img src="examples/comet-0007.svg" width="104" alt="Comet on yellow">
-  <img src="examples/comet-0010.svg" width="104" alt="Comet on mint">
-  <img src="examples/comet-0012.svg" width="104" alt="Comet on pink">
-  <img src="examples/comet-0011.svg" width="104" alt="Comet on sky blue">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/styles-dark.webp">
+    <img src="docs/images/styles-light.webp" width="1200" alt="Twenty avatars in five columns showing Comet the ninja cat, Pilot portraits, Sprout plants and fungi, Rover robots and the Orbit space crew.">
+  </picture>
 </p>
 
-[Original Comet samples](examples/) · [Current Comet catalogue](docs/Generator.md#customize-comet-in-php) · [Orbit PHP example](docs/Orbit.md#render-in-php)
+The first three rows compare the seeds `mint`, `mira` and `delta` across all five styles. The **Custom** row pairs `mint` with [choices from the editor](docs/Web-service.md#accounts-and-pictures), including Comet’s graphite helmet and red scarf in Orbit.
+
+<details>
+<summary>Recreate the five custom avatars</summary>
+
+Sign in, open `/account` and enter `mint` as the **Custom seed**. Pick a style and set its options in the order shown in the English editor.
+
+| Style | Selections |
+| --- | --- |
+| Comet | Starry, Midnight, Sparkles, Automatic, Crystal, Right |
+| Pilot | Curls, Freckles, Glasses, Reef, Lean left, Orange, Blue |
+| Sprout | Mushroom, Reading glasses, Teapot, Jungle, Tilt right, Plum, Mint |
+| Rover | Axolotl, Wink, Rubber duck, Snowfield, Tilt left, Pink, Iris |
+| Orbit | Comet, Viper · Graphite, Clear visor, No object, Comet’s scarf, Mountain night, Look left, Indigo, Coral |
+
+</details>
+
+## Embed an avatar
+
+Try `/rover/avatar.png?seed=mira` on your Analemma instance for the robot dog holding a daisy. Change `rover` to `sprout` for the sunflower.
+
+For a profile link, use `/avatar.png` with an email address or public alias. The image follows the site default until the owner picks a style or uploads a picture. On the same host as Analemma, use a relative URL.
+
+~~~html
+<img src="/avatar.png?seed=nova%40example.org&amp;size=512"
+     width="256" height="256" alt="Profile avatar">
+~~~
+
+For another site, copy the **Image URL** below the preview or select **Show HTML** under **How it works**.
+
+- **Reuse a seed** for repeatable results. The seed is visible in the URL. Choose **Random seed** or set a public alias to keep your email address out of shared links.
+- **Get a fresh avatar** on every request by leaving `seed` empty or omitting both `seed` and `email_hash`.
+- **Set the edge length** with `size` in pixels, from 1 to 1024. The default is 512.
+- **Choose a format** with `.svg`, `.png` or `.jpg`. Orbit SVGs embed PNG layers, so enlarging them can reveal pixels.
+
+A personal upload takes priority with or without a style in the URL. For a PNG or JPEG upload, use the matching extension. See the [image API](docs/Web-service.md#image-api) for email hashes, caching and error responses.
 
 ## Run the website
 
@@ -39,35 +60,37 @@ composer install
 symfony serve
 ~~~
 
-Open the address printed by Symfony CLI. Try the generator in English or German. You can [add a language](docs/Web-service.md#add-a-language) with a YAML catalogue. The public image endpoint needs no account. For an image on the same host at the site root, use a relative URL.
+Open the address printed by Symfony CLI. The website supports English and German. To [add a language](docs/Web-service.md#add-a-language), translate a YAML catalogue.
 
-~~~html
-<img src="/avatar.png?seed=nova%40example.org&amp;size=512" alt="Profile avatar" width="256" height="256">
-~~~
+1. [Set up the first administrator](docs/Web-service.md#first-administrator) at `/login` with your email address and `APP_SECRET`. If you leave `APP_SECRET` unset, Analemma generates it in `var/storage/settings.json` on first use. Choose a separate password to finish setup.
+2. Open `/admin` to configure OAuth, the default style and the [public address](docs/Web-service.md#public-address). Image links use the current address unless you set `ANALEMMA_PUBLIC_URL`.
+3. Local registration is enabled by default. Before going public, set `ANALEMMA_PUBLIC_URL` and configure [confirmation mail](docs/Web-service.md#confirmation-mail), or disable registration with `ANALEMMA_REGISTRATION=0`.
 
-For other sites, use the copy icon in the **Image URL** field below the avatar or expand **Show HTML** under **How it works** to copy the image tag. Analemma detects the current address. Set [`ANALEMMA_PUBLIC_URL`](docs/Web-service.md#public-address) in `/admin` or `.env.local` to use a fixed public address. This setting is required for confirmation emails.
+Analemma caches generated images for up to 24 hours and stores custom styles and personal uploads in SQLite. The [web service guide](docs/Web-service.md) covers deployment, configuration, updates and checks. See [open decisions](docs/Open-decisions.md) for staging work.
 
-The [image API](docs/Web-service.md#image-api) supports `.svg`, `.png` and `.jpg` for every generator. Orbit SVGs embed the transparent PNG layers and their color masks. They work offline and retain the original resolution of the bitmap details. Personal PNG and JPEG uploads require the matching URL extension.
+## Customize an avatar
 
-Set `size` to a value from 1 to 1024 pixels. The default is 512. Use `?seed=` on its own or omit both `seed` and `email_hash` for a fresh draw on every request. Choose **Random seed** for a repeatable link or set a public alias in your account to keep your email address out of shared URLs. Analemma caches generated images for up to 24 hours and stores custom styles and personal uploads in SQLite.
+Sign in to choose a style and individual features. Leave any field on **Automatic** to let the seed decide. Comet uses coordinated palettes. The other four styles let you choose two colors independently.
 
-For Authentik, copy the [avatar URL template](docs/Web-service.md#authentik-avatar-url) for the automatic link or a specific style.
+- [Comet](docs/Generator.md#customize-comet-in-php) has 30 expressions, 30 backgrounds, 20 accessories, 22 palettes and 12 sky symbols. Browse the [original Comet samples](examples/).
+- [Pilot](docs/Styles.md#customize-pilot) combines six characters with hats, glasses and headphones that follow the head pose.
+- [Sprout](docs/Styles.md#customize-sprout) pairs six plants and fungi with containers ranging from teapots to rockets.
+- [Rover](docs/Styles.md#customize-rover) gives six robotic animals different expressions and objects to carry.
+- [Orbit](docs/Orbit.md) combines 20 crew members and 30 scenes with six suits in light and graphite finishes. Choose from eight helmet options, 12 objects, four suit extras and two directions.
 
-For the [first administrator](docs/Web-service.md#first-administrator), open `/login` with your email address and `APP_SECRET`. The application generates it in `var/storage/settings.json` on first use if you do not supply one. Set a separate password to finish setup. Use `/admin` to configure Authentik and manage [custom styles](docs/Styles.md).
+Pilot, Sprout and Rover each have eight poses, 30 expressions, 30 backgrounds and 20 accessories.
 
-Local registration is enabled by default. Before opening the service to the public, configure [confirmation mail](docs/Web-service.md#confirmation-mail) or disable local registration with `ANALEMMA_REGISTRATION=0`.
+Administrators can [choose the default and control visibility](docs/Web-service.md#default-style-and-visibility) for all five built-in styles. The originals are read-only. Download Pilot, Sprout, Rover or Orbit as a ZIP and [publish an edited copy](docs/Styles.md#publish-a-copy) under a new name.
 
-The [web service guide](docs/Web-service.md) covers the API, accounts, configuration, updates, deployment and checks. See [open decisions](docs/Open-decisions.md) for staging work.
+## Render Comet from the command line
 
-## Create an avatar
-
-The standalone Comet renderer requires only PHP 8 and produces 768 × 768 SVGs. Run the following in the directory containing this README.
+The standalone Comet renderer requires only PHP 8 and produces 768 × 768 SVGs. Run this command from the repository root.
 
 ~~~sh
 php bin/analemma person-0042 > profile.svg
 ~~~
 
-Open `profile.svg` in a browser. Change the ID to try another portrait. To render a layered style after installing the web dependencies, try [the Orbit example](docs/Orbit.md#render-in-php).
+Open `profile.svg` in a browser. Change the ID to try another portrait. The [generator guide](docs/Generator.md) covers standard input, sample batches and verification. For a layered style, install the web dependencies and try the [Orbit example](docs/Orbit.md#render-in-php).
 
 ## Use it in PHP
 
@@ -81,13 +104,9 @@ $svg = \Orbitrary\Comet\Avatar::svg('person-0042');
 file_put_contents(__DIR__ . '/profile.svg', $svg);
 ~~~
 
-To include the renderer in another project, keep [src/Avatar.php](src/Avatar.php), [src/AvatarCatalog.php](src/AvatarCatalog.php) and the complete [assets/avatar/](assets/avatar/) directory in the same relative locations. The PHP namespace is `Orbitrary\Comet`. The renderer works independently of any theme.
+To include the renderer in another project, keep [src/Avatar.php](src/Avatar.php), [src/AvatarCatalog.php](src/AvatarCatalog.php) and the complete [assets/avatar/](assets/avatar/) directory in the same relative locations.
 
-## Choose a stable ID
-
-Use an internal account ID that stays the same when someone changes their display name. Different IDs can produce the same portrait. Use your account ID to identify a person and the SVG for display.
-
-The [generator guide](docs/Generator.md) covers standard input, sample batches, file layout and verification.
+Use an internal account ID that stays the same when someone changes their display name. Different IDs can produce the same portrait.
 
 ## Support and license
 
